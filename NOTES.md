@@ -1,0 +1,39 @@
+# Portfolio de Juan A. Calero (c4lero.github.io)
+
+Portfolio de Game Designer & Producer publicado con GitHub Pages desde la rama `main`
+(cada push a `main` actualiza la web en https://c4lero.github.io).
+
+## Estructura
+
+- `index.html`: toda la web en una sola página (HTML + CSS + JS, sin build ni dependencias).
+  Tres bloques ("cards") en la portada: `#sheet` (CV), `#writings` (artículos) y `#shelf` (Projects),
+  cada uno con su vista ampliada. Diálogo estilo RPG con la silueta (`assets/silueta.png`).
+- `data.js`: todo el contenido. Se edita aquí, no en el HTML.
+  - `projects`: fichas de proyecto (`kind`: game | jam | misc → franja de color del banner;
+    `featured`, `stats`, `dialogue`, `links`, `facts`, `contributions`...). Los comentarios
+    al principio del archivo explican cada campo.
+  - `articles`: artículos de Writings (HTML en `content`).
+  - `profile`: datos del CV.
+  - `vault`: diálogo de la vista con todos los proyectos.
+- `assets/<proyecto>/`: imágenes de cada proyecto (`dorothy`, `diescend`, `guard-my-hive`...),
+  `assets/logos`, `assets/images`.
+- `pdf/`: los dos CV (Designer y Producer). Los PDF `*MEMORIA*` están en `.gitignore`: no subirlos.
+
+## Estilo
+
+- Estilo plano: fondo azul, negro/blanco, rojo de acento y cian. Las variables de color y
+  tipografía (Anton, Barlow Condensed, Inter) están en `:root` al principio de `index.html`.
+- Textos de la web en inglés; comentarios del código y commits en español.
+- Las fichas se escriben en primera persona en los `dialogue`.
+
+## Estado / pendiente (a 4 dic 2026)
+
+- Proyectos en `data.js`: Dorothy's Job (destacado), Diescend, Guard My Hive, Crisis Sim Game,
+  Ready, Steadicam!, Walking Time, Miscellaneous y el enlace a itch.io.
+- Últimas fichas trabajadas a fondo: Dorothy's Job y Diescend (con visor de imágenes en la página).
+- **Guard My Hive**: borrador (proyecto aún sin anunciar). Solo lo básico: nada de presupuesto,
+  nombres, calendario ni lista de fichas. Los textos de los roles son provisionales.
+
+## Para probar en local
+
+Abrir `index.html` en el navegador (no hace falta servidor).
