@@ -137,7 +137,7 @@ const projects = [
     },
     {
         id: 'diescend', kind: 'jam', year: '2026', title: 'Diescend',
-        banner: 'assets/images/diescend-banner.png', logo: 'assets/images/diescend-logo.png',
+        banner: 'assets/images/diescend-banner.jpg', logo: 'assets/images/diescend-logo.png',
         heroLogo: 'assets/diescend/brand-logo.png',   // logo grande (con la torre de dados) solo para la cabecera de la ficha
         // mismo esquema de etiquetas que Dorothy's Job: tipo de proyecto · genero · motor
         tags: ['Roguelike Dice Strategy', 'Godot'],   // sin etiqueta de jam: ya lo indica el sello amarillo
@@ -324,7 +324,7 @@ const projects = [
     },
     {
         id: 'steadicam', kind: 'jam', year: '2025', title: 'Ready, Steadicam!',
-        banner: 'assets/images/steadicam-banner.png', logo: 'assets/images/steadicam-logo.png',
+        banner: 'assets/images/steadicam-banner.jpg', logo: 'assets/images/steadicam-logo.png',
         tags: ['Hackathon 11 · 2nd best game award', 'Local Coop Experience', 'Godot'],
         summary: 'Local coop mini game experience about sightseeing and taking photos!',
         dialogue: "A local co-op photo adventure. My team won 2nd best game at Madrid Hackathon 11 with it!",
@@ -332,7 +332,7 @@ const projects = [
     },
     {
         id: 'walking-time', kind: 'game', year: '2024', title: 'Walking Time',
-        banner: 'assets/images/walking-time-banner.png', logo: 'assets/images/walking-time-logo.png',
+        banner: 'assets/images/walking-time-banner.jpg', logo: 'assets/images/walking-time-logo.png',
         tags: ['Game', 'Educational & Resource management', 'Unity'],
         summary: 'Educational strategic puzzle game about excentric characters exploring an island!',
         dialogue: "An educational puzzle game full of eccentric island explorers. A classic of the shop!",
@@ -372,7 +372,7 @@ const projects = [
     },
     {
         id: 'itch', year: '2025', title: 'My Itch.io',
-        banner: 'assets/images/itch-banner.png',
+        banner: 'assets/images/itch-banner.jpg',
         tags: ['The rest of my Jam Projects'],
         summary: 'Link to my itch.io profile, where all my little projects and jams are stored.',
         dialogue: "Looking for the small stuff? All my jam games live on my itch.io page.",
@@ -388,7 +388,7 @@ const projects = [
 const articles = [
     {
         title: '"Her Story" and the Power of Non-linear Narrative',
-        image: 'assets/images/herstory-banner.png',
+        image: 'assets/images/herstory-banner.jpg',
         tag: 'Game Analysis', topic: 'Narrative', readTime: '5 min read', date: '14 Nov 2024',
         summary: "An in-depth analysis of Sam Barlow's FMV masterpiece. Exploring non-linear storytelling, mechanic-narrative integration, and dynamic player engagement.",
         dialogue: "My deep dive into Her Story and non-linear narrative. Five minutes, I promise!",
@@ -407,7 +407,7 @@ const articles = [
             <p>That was the most magical part of <em>Her Story</em> to me, and what constitutes nonlinear storytelling based on ambiguity: nobody confirms or denies if you are on the right path to a conclusion, if what you are thinking is correct or not, or if you have misunderstood a video. Maybe a quote you thought meant nothing suddenly gains new meaning when you later watch a video that opens up a new possibility.</p>
             <p>Even after all the conclusions you may reach, nobody will tell you if they are correct or not. Maybe you have already watched all the videos and still haven't figured out the whole story and the resolution of the murder, and that's when this type of narrative comes to shine: when you are the one who makes up the story, so what you think about it is correct for you.</p>
 
-            <figure><img src="assets/images/herstory-notes.png" alt="My handwritten notes while playing Her Story"><figcaption>My sheet of notes after finishing the game.</figcaption></figure>
+            <figure><img src="assets/images/herstory-notes.jpg" alt="My handwritten notes while playing Her Story"><figcaption>My sheet of notes after finishing the game.</figcaption></figure>
 
             <h3>I felt like a true detective</h3>
             <p>Little by little, my sheet of paper filled up with notes until it ended up as seen in the photo above, and when I noticed I couldn't help but think about the experience I'd had during the two hours it took me to play it. It was something that had never happened to me before. I felt like a true detective, who considered the case closed when I could think of a story that, for me, made sense.</p>
@@ -448,7 +448,7 @@ const articles = [
     {
         // ARTICULO DE EJEMPLO
         title: '48 Hours, One Die: Lessons from GMTK Jam',
-        image: 'assets/images/diescend-banner.png',
+        image: 'assets/images/diescend-banner.jpg',
         tag: 'Game Jam', topic: 'Jams', readTime: '4 min read', date: 'Coming soon',
         summary: "Designing Diescend in a weekend: picking a core mechanic fast, cutting features without mercy and what a top 1000 finish taught me.",
         dialogue: "Game jams are my favourite design gym. Here's what Diescend taught me. Coming soon!",
