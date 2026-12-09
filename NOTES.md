@@ -33,7 +33,7 @@ Cada push a `main` actualiza la web.
   Ready, Steadicam!, Walking Time, Miscellaneous y el enlace a itch.io.
 - Últimas fichas trabajadas a fondo: Dorothy's Job y Diescend (con visor de imágenes en la página).
 - **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
-  datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My role" que solo menciona los tres roles. Nada de
+  datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My work on the project" que solo menciona los tres roles. Nada de
   presupuesto, nombres, calendario ni lista de fichas. Cuando se anuncie, ampliar con la misma
   estructura que Dorothy's Job (puntos por rol, highlights, galerías, mecánicas descartadas, vídeo).
 

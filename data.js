@@ -3,6 +3,7 @@
 // - stats (opcional): cifras clave que se ven en la tarjeta destacada.
 // - dialogue: lo que digo yo (en primera persona) al pasar el raton por encima o al abrirlo.
 // - details (opcional): texto HTML que se ve al abrir el proyecto.
+// - about / aboutPoints (opcional): texto de "About the game" y, debajo, una lista de puntos (HTML) con las partes del juego.
 // - external (opcional): si existe, la tarjeta abre ese enlace en vez del panel.
 // - kind: tipo de proyecto (game | jam | misc): sale en la franja vertical de color de cada banner.
 const projects = [
@@ -230,44 +231,49 @@ const projects = [
         facts: [
             ['Studio', 'Mochuelo Games'],
             ['Status', 'In development · playable prototype'],
-            ['Team', '8 people'],
-            ['Roles', 'Producer · UX Designer & UI Artist · Game Designer'],
-            ['Platform', 'PC'],
-            ['Engine', 'Unity']
+            ['Roles', 'Producer · UX Designer & UI Artist · Game Designer']
         ],
-        about: "Guard My Hive is a PvE tower defense with auto-chess mechanics. You protect <b>Queen Beeatriz</b> from hordes of wasps from a hive made of hexagonal cells, and if the queen falls, you lose.<br><br>Every round has two phases: in <b>planning</b> you buy, merge and place your pieces, and in <b>combat</b> the pieces you placed defend the hive on their own. Honey is the currency for everything, merging two equal pieces levels them up, and class synergies reward thinking about where each piece goes, not just which ones you own.",
+        about: "Guard My Hive is a PvE tower defense with auto-chess mechanics. You protect <b>Queen Beeatriz</b> from hordes of wasps from a hive made of hexagonal cells, and if the queen falls, you lose.",
+        aboutPoints: [
+            '<b>Planning phase</b>: buy, merge and place your pieces on the hexagonal cells of the hive.',
+            '<b>Combat phase</b>: the pieces you placed defend the hive on their own against the waves of wasps.',
+            '<b>Honey</b>: the currency for everything you buy.',
+            '<b>Merging</b>: two equal pieces combine into a stronger, higher-level one.',
+            '<b>Synergies</b>: piece classes reward thinking about where each piece goes, not just which ones you own.'
+        ],
         // proyecto sin anunciar: un solo bloque que solo menciona mis roles, sin entrar en detalle
         contributions: [
             {
-                role: 'My role',
-                intro: "The game is still in development and hasn't been announced yet, so for now I can only share the basics. In a part-time team of 8, I wear three hats:",
+                role: 'My work on the project',
+                // bullets: true = cada rol como punto con flecha; <b class="sec"> = rol secundario (flecha en azul en vez de rojo)
+                bullets: true,
                 points: [
-                    '<b>Producer</b>: planning and coordination of the team.',
-                    '<b>UX Designer & UI Artist</b>: the interface of the game and its accessibility.',
-                    '<b>Game Designer</b>: support on the design of the core systems.'
+                    "<b>Producer</b>, throughout the whole development since the game concept. I'm in charge of the organisational side of both the project and the studio: I build and maintain the timelines, budgets and deadlines, break the work down into tasks and keep everything tracked and documented with Excel, Asana, ClickUp and Notion.",
+                    '<b class="sec">UX Designer & UI Artist</b>: the interface of the game and its accessibility.',
+                    '<b class="sec">Game Designer</b>: support on the design of the core systems.'
                 ],
                 groups: [
                     {
                         // row: captura a la izquierda y piezas a la derecha, todo bajo un mismo apartado
-                        title: 'Work in progress',
+                        title: 'Sneak peek',
                         row: [
                             {
-                                // wip: true = marca de agua "Work in progress · Not final" encima de la imagen
+                                // wip: true = marca de agua "Work in progress · Not final" encima de la imagen (sin pie de foto a proposito)
                                 title: 'In-game',
                                 fit: true,
-                                images: [ { src: 'assets/guard-my-hive/wip-combat.jpg', r: 1.33, wip: true, caption: 'Combat phase: the wasps attack while the pieces placed on the hive defend the queen.' } ]
+                                images: [ { src: 'assets/guard-my-hive/wip-combat.jpg', r: 1.33, wip: true, alt: 'Combat phase of Guard My Hive' } ]
                             },
                             {
                                 // badge: logo del juego en la esquina de cada pieza; wip: etiqueta "WIP · Not final" en cada una
-                                title: 'Characters & pieces · art by the team',
+                                title: 'Characters, enemies & pieces · art by the team',
                                 tiles: true,
                                 badge: 'assets/guard-my-hive/logo.png', wip: true,
                                 images: [
-                                    { src: 'assets/guard-my-hive/queen.png', caption: 'Queen Beeatriz' },
-                                    { src: 'assets/guard-my-hive/enemy.png', caption: 'Base enemy' },
-                                    { src: 'assets/guard-my-hive/tower-forge.png', caption: 'Forge' },
-                                    { src: 'assets/guard-my-hive/tower-honey-cannon.png', caption: 'Honey Cannon' },
-                                    { src: 'assets/guard-my-hive/tower-telescope.png', caption: 'Telescope' }
+                                    { src: 'assets/guard-my-hive/queen.png', caption: 'Queen Beeatriz · the queen you protect' },
+                                    { src: 'assets/guard-my-hive/enemy.png', caption: 'Wasp · base enemy' },
+                                    { src: 'assets/guard-my-hive/tower-forge.png', caption: 'Forge · piece' },
+                                    { src: 'assets/guard-my-hive/tower-honey-cannon.png', caption: 'Honey Cannon · piece' },
+                                    { src: 'assets/guard-my-hive/tower-telescope.png', caption: 'Telescope · piece' }
                                 ]
                             }
                         ]

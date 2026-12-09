@@ -544,6 +544,10 @@
         .d-sum { margin: 0; max-width: 620px; font-size: 15px; color: #d9dbe4; }
         .d-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; padding: 26px 32px 0; }
         .d-main p { margin: 0 0 12px; }
+        /* lista de "About the game" con las partes del juego */
+        .about-points { display: grid; gap: 7px; margin: 0 0 14px; }
+        .about-points li { position: relative; padding-left: 20px; }
+        .about-points li::before { content: '▸'; position: absolute; left: 2px; top: 0; color: var(--accent); }
         .d-h { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 22px 0 12px; display: flex; align-items: center; gap: 12px; }
         .d-h:first-child { margin-top: 0; }
         .d-h::after { content: ''; flex: 1; height: 4px; background: linear-gradient(90deg, var(--accent), transparent); transform: skewX(-30deg); }
@@ -555,6 +559,11 @@
         .contrib ul { margin: 0 0 10px; padding-left: 18px; }
         .contrib li { margin-bottom: 4px; }
         .contrib li::marker { color: var(--pop); }
+        /* bullets: true = puntos con flecha (p. ej. los roles de Guard My Hive); sec = rol secundario, con la flecha en azul */
+        .contrib ul.c-bullets { padding-left: 0; display: grid; gap: 8px; }
+        .contrib ul.c-bullets li { position: relative; padding-left: 20px; margin: 0; }
+        .contrib ul.c-bullets li::before { content: '▸'; position: absolute; left: 2px; top: 0; color: var(--accent); }
+        .contrib ul.c-bullets li:has(> .sec)::before { color: var(--pop); }
         /* capturas del desarrollo dentro de cada rol */
         .c-shots { display: grid; gap: 12px; margin: 6px 0 14px; }
         .c-shots.n1 { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
@@ -1556,12 +1565,12 @@
             const wipTag = im => im.wip ? `<span class="wip-mark" aria-hidden="true"><span>Work in progress</span></span><span class="wip-tag">Work in progress · Not final</span>` : '';
             // badge en un grupo de piezas = logo pequeno en la esquina de cada miniatura
             const badge = g => (g.badge ? `<img class="tile-badge" src="${g.badge}" alt="" aria-hidden="true">` : '') + (g.wip ? '<span class="wip-tag mini">WIP · Not final</span>' : '');
-            const shotGrid = list => `<div class="c-shots n${Math.min(list.length, 3)}">${list.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`;
+            const shotGrid = list => `<div class="c-shots n${Math.min(list.length, 3)}">${list.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.alt || im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`;
             // contenido de una galeria: piezas (tiles), imagenes enteras (fit) o rejilla normal
             const grpBody = g => g.tiles
                 ? `<div class="c-tiles ${g.light ? 'light' : ''}">${g.images.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener"><img src="${im.src}" alt="${im.caption || ''}" loading="lazy" decoding="async">${badge(g)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
                 : g.fit
-                ? `<div class="c-fit" ${g.maxWidth ? `style="max-width: ${g.maxWidth}px"` : ''}>${g.images.map(im => `<figure style="flex: ${im.r || 1.6} ${im.r || 1.6} ${Math.round((im.r || 1.6) * 150)}px"><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
+                ? `<div class="c-fit" ${g.maxWidth ? `style="max-width: ${g.maxWidth}px"` : ''}>${g.images.map(im => `<figure style="flex: ${im.r || 1.6} ${im.r || 1.6} ${Math.round((im.r || 1.6) * 150)}px"><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.alt || im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
                 : shotGrid(g.images);
             // row: varias galerias una al lado de otra bajo un mismo titulo (cada una con su subtitulo)
             const grp = g => `<div class="c-group"><h6>${g.title}</h6>${g.row
@@ -1571,7 +1580,7 @@
                 <section class="contrib">
                     <h4>${c.role}</h4>
                     ${c.intro ? `<p class="c-intro">${c.intro}</p>` : ''}
-                    <ul>${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
+                    <ul${c.bullets ? ' class="c-bullets"' : ''}>${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
                     ${p.shotsFirst && shots ? `<div class="c-group"><h6>Final game screenshots</h6><div class="shots ${shotsCls}">${shots}</div></div>` : ''}
                     ${c.video ? `<div class="c-group"><h6>${c.video.title || 'Video'}</h6><div class="c-video">${ytLazy(c.video.id, c.video.title || p.title)}${c.video.caption ? `<p class="c-video-cap">${c.video.caption}</p>` : ''}</div></div>` : ''}
                     ${c.images ? shotGrid(c.images) : ''}
@@ -1609,7 +1618,7 @@
                 <div class="d-grid ${p.youtube ? 'has-video' : 'no-video'}">
                     <div class="d-main">
                         ${factBar}
-                        ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>` : (p.details || '')}
+                        ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>${p.aboutPoints ? `<ul class="about-points">${p.aboutPoints.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}` : (p.details || '')}
                         ${contribs}
                         ${shots && !p.shotsFirst ? `<h3 class="d-h">Final game screenshots</h3><div class="shots ${shotsCls}">${shots}</div>` : ''}
                         ${!p.about && !p.details && !contribs ? `<p class="d-soon">A full write-up of this project is coming soon.</p>` : ''}
