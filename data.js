@@ -219,7 +219,7 @@ const projects = [
     },
     {
         id: 'guard-my-hive', kind: 'game', year: '2026', title: 'Guard My Hive',
-        // BORRADOR: proyecto sin revelar. Solo se ensena lo basico (sin presupuesto, nombres, calendario ni lista de fichas)
+        // Proyecto sin anunciar: solo se ensena lo basico (sin presupuesto, nombres, calendario ni lista de fichas)
         banner: 'assets/images/guard-my-hive-banner.png', logo: 'assets/guard-my-hive/logo.png', squareLogo: true,
         tags: ['Game (In development)', 'Tower Defense with Auto-chess mechanics', 'Unity'],
         summary: 'Defend Queen Beeatriz from waves of wasps: buy, merge and place your pieces on a hexagonal hive, then watch them fight.',
@@ -236,26 +236,15 @@ const projects = [
             ['Engine', 'Unity']
         ],
         about: "Guard My Hive is a PvE tower defense with auto-chess mechanics. You protect <b>Queen Beeatriz</b> from hordes of wasps from a hive made of hexagonal cells, and if the queen falls, you lose.<br><br>Every round has two phases: in <b>planning</b> you buy, merge and place your pieces, and in <b>combat</b> the pieces you placed defend the hive on their own. Honey is the currency for everything, merging two equal pieces levels them up, and class synergies reward thinking about where each piece goes, not just which ones you own.",
+        // proyecto sin anunciar: un solo bloque que solo menciona mis roles, sin entrar en detalle
         contributions: [
-            // BORRADOR: mismos roles que en Dorothy's Job pero mas cortos (textos provisionales, pendientes de las preguntas)
             {
-                role: 'Game Producer',
+                role: 'My role',
+                intro: "The game is still in development and hasn't been announced yet, so for now I can only share the basics. In a part-time team of 8, I wear three hats:",
                 points: [
-                    '<b>Produce the project</b>: production planning, task breakdown and scheduling for a part-time team of 8.',
-                    'Plan the <b>open playtest</b> to validate the design with around 200 players.'
-                ]
-            },
-            {
-                role: 'UX Designer & UI Artist',
-                points: [
-                    'Design and draw the <b>interface</b>: shop, synergy indicators and HUD.',
-                    'Lead <b>accessibility</b>: a self-assessment based on the Fundación ONCE accessibility white paper, plus colour-blind mode and a repositionable HUD.'
-                ]
-            },
-            {
-                role: 'Game Designer',
-                points: [
-                    'Support the design of the <b>core systems</b>: the shop and reroll economy, merging and the class synergies.'
+                    '<b>Producer</b>: planning and coordination of the team.',
+                    '<b>UX Designer & UI Artist</b>: the interface of the game and its accessibility.',
+                    '<b>Game Designer</b>: support on the design of the core systems.'
                 ],
                 groups: [
                     {
@@ -274,7 +263,8 @@ const projects = [
                             { src: 'assets/guard-my-hive/tower-telescope.png', caption: 'Telescope' }
                         ]
                     }
-                ]
+                ],
+                note: 'More about my work on the project once the game is announced. Stay tuned!'
             }
         ]
     },

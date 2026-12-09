@@ -31,8 +31,10 @@ Portfolio de Game Designer & Producer publicado con GitHub Pages desde la rama `
 - Proyectos en `data.js`: Dorothy's Job (destacado), Diescend, Guard My Hive, Crisis Sim Game,
   Ready, Steadicam!, Walking Time, Miscellaneous y el enlace a itch.io.
 - Últimas fichas trabajadas a fondo: Dorothy's Job y Diescend (con visor de imágenes en la página).
-- **Guard My Hive**: borrador (proyecto aún sin anunciar). Solo lo básico: nada de presupuesto,
-  nombres, calendario ni lista de fichas. Los textos de los roles son provisionales.
+- **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
+  datos, key art y piezas, y un solo bloque "My role" que solo menciona los tres roles. Nada de
+  presupuesto, nombres, calendario ni lista de fichas. Cuando se anuncie, ampliar con la misma
+  estructura que Dorothy's Job (puntos por rol, highlights, galerías, mecánicas descartadas, vídeo).
 
 ## Para probar en local
 
