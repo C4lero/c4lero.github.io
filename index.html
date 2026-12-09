@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juan A. Calero · Game Designer & Producer</title>
     <meta name="description" content="Portfolio of Juan A. Calero, Game Designer & Producer. Dorothy's Job (Steam), game jams, articles and CV.">
+    <meta name="theme-color" content="#0a0a0c">
+    <!-- icono de la pestana: el sello "C4" de la cabecera -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-6 32 32)'%3E%3Crect x='10' y='12' width='46' height='40' fill='%23ff2a2a'/%3E%3Crect x='5' y='7' width='46' height='40' fill='%23fff' stroke='%230a0a0c' stroke-width='2'/%3E%3Ctext x='28' y='38' text-anchor='middle' font-family='Impact,Anton,sans-serif' font-size='28' fill='%230a0a0c'%3EC4%3C/text%3E%3C/g%3E%3C/svg%3E">
+    <!-- vista previa al compartir el enlace (LinkedIn, WhatsApp, Discord...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Juan A. Calero · Game Designer & Producer">
+    <meta property="og:description" content="Portfolio of Juan A. Calero, Game Designer & Producer. Dorothy's Job (Steam), game jams, articles and CV.">
+    <meta property="og:url" content="https://c4lero.github.io/">
+    <meta property="og:image" content="https://c4lero.github.io/assets/images/dorothy-banner.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,7 +142,8 @@
         @keyframes stripes { to { background-position: 40px 0; } }
 
         /* barrido diagonal al terminar la intro */
-        #swipe { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+        #swipe { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; }
+        body.swiping #swipe { visibility: visible; }   /* solo se ve durante la transicion: en reposo sus franjas tapaban la esquina de arriba en movil */
         #swipe::before, #swipe::after { content: ''; position: absolute; top: -20%; bottom: -20%; width: 40%; transform: translateX(-160%) skewX(-18deg); }
         #swipe::before { background: var(--paper); }
         #swipe::after { background: var(--ink); width: 26%; }
@@ -458,7 +469,7 @@
         .sheet-name { margin: 2px 0 6px; }
 
         /* CV corto = solo una presentacion de quien soy; Writings ocupa el resto de la columna */
-        .pitch.big { font-size: 17px; line-height: 1.55; margin-bottom: 0; }
+        .pitch.big { font-size: 15px; line-height: 1.42; margin-bottom: 0; }   /* algo mas compacto para que Writings tenga mas sitio debajo */
         #writings .article { align-items: flex-start; }
         #writings .article img { width: 52px; height: 52px; }
         @media (min-width: 1024px) {
@@ -573,10 +584,31 @@
         .c-tiles figure { margin: 0; }
         .c-tiles a { display: grid; place-items: center; height: 110px; padding: 10px; background: radial-gradient(circle at 50% 40%, #2a2c35, #101116); border: 2px solid #3a3d4a; transition: border-color .15s, transform .15s; }
         .c-tiles a:hover { border-color: var(--pop); transform: translateY(-2px); }
-        .c-tiles img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+        .c-tiles img { max-width: 100%; max-height: 86px; width: auto; height: auto; object-fit: contain; }   /* 86px = alto del cuadro menos relleno y borde: asi las piezas altas no se salen */
         .c-tiles.light { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
         .c-tiles.light a { background: #fff; border-color: var(--paper); height: 120px; padding: 4px; }
+        .c-tiles.light img { max-height: 108px; }
         .c-tiles figcaption { margin-top: 5px; font-size: 11.5px; text-align: center; color: #c3c6d2; }
+        /* galerias en fila (campo 'row'): la primera (p. ej. una captura) a la izquierda y el resto al lado; en pantallas estrechas, una debajo de otra */
+        .c-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+        .c-subtitle { margin: 0 0 8px; font-family: var(--ui); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #c3c6d2; }
+        .c-row .c-fit { max-width: none !important; }
+        .c-row .c-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; }   /* piezas en dos columnas (3 + 2) al lado de la captura */
+        @media (max-width: 760px) { .c-row { grid-template-columns: 1fr; } }
+        /* logo del juego en la esquina de cada pieza (campo 'badge' del grupo) */
+        .c-tiles a { position: relative; }
+        .c-tiles .tile-badge { position: absolute; top: 5px; right: 5px; width: 30px; height: auto; max-height: none; pointer-events: none; filter: drop-shadow(1px 1px 0 var(--ink)); }
+        /* marca de agua "en desarrollo" (campo 'wip' de una imagen): un texto grande y suave en diagonal y una etiqueta en la esquina */
+        [data-wip], .lb-frame { position: relative; }
+        .wip-mark { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; pointer-events: none; container-type: size; }
+        .wip-mark span { font-family: var(--display); font-size: 9cqw; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+            color: rgba(255, 255, 255, .16); -webkit-text-stroke: 1px rgba(10, 10, 12, .25); transform: rotate(-18deg); }
+        .wip-tag { position: absolute; top: 10px; left: 10px; pointer-events: none; font-family: var(--ui); font-weight: 800; font-style: italic; font-size: 13px;
+            letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--ink); padding: 4px 10px 3px; transform: skewX(-10deg); box-shadow: 3px 3px 0 var(--ink); }
+        .wip-tag.mini { top: auto; left: 4px; bottom: 4px; font-size: 9.5px; padding: 2px 6px 1px; box-shadow: 2px 2px 0 var(--ink); }
+        #lightbox .wip-mark, #lightbox .wip-tag { display: none; }
+        #lightbox.wip .wip-mark { display: grid; }
+        #lightbox.wip .wip-tag { display: block; top: 14px; left: 14px; font-size: 15px; }
         /* desplegable "Cut mechanics" */
         .cut { margin-top: 14px; }
         .cut summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-family: var(--ui); font-weight: 800; font-style: italic;
@@ -764,8 +796,8 @@
             .card-toggle { width: auto; height: auto; padding: 8px 14px 6px 12px; display: flex; align-items: center; gap: 8px; }
             .card-toggle .t-more { font-family: var(--display); font-size: 15px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
             .card.is-open .card-toggle .t-more { display: none; }
-            /* en el CV el texto largo chocaria con el nombre: en reposo va abajo a la derecha */
-            #sheet:not(.is-open) .card-scroll { padding-bottom: 66px; }
+            /* en reposo el boton del CV va arriba a la derecha: abajo solo hace falta un margen normal */
+            #sheet:not(.is-open) .card-scroll { padding-bottom: 12px; }
             /* en reposo el boton es algo mas compacto para que quepa en la fila del titulo */
             .card:not(.is-open) .card-toggle { padding: 6px 12px 4px 10px; font-size: 13px; }
             .card:not(.is-open) .card-toggle .t-more { font-size: 13px; }
@@ -935,6 +967,9 @@
         /* moviles estrechos: en la cabecera solo queda el logo C4, las secciones y el contacto */
         @media (max-width: 480px) {
             .brand > span:not(.brand-mark) { display: none; }
+            .brand { flex: 0 0 auto; overflow: visible; }   /* solo queda el C4: que no se encoja hasta desaparecer */
+            .sections a { padding: 6px 5px 4px; }
+            .contact { gap: 8px; }   /* un poco menos de hueco entre iconos para que quepa todo con el C4 */
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1030,7 +1065,7 @@
     </main>
 
     <!-- VISTA AMPLIADA: juegos, articulos y el vault se leen aqui, sin cambiar de pagina -->
-    <aside id="panel" aria-hidden="true" aria-label="Details">
+    <aside id="panel" aria-hidden="true" aria-label="Details" inert>
         <button class="panel-back" onclick="closePanel()"><i class="fa-solid fa-arrow-left"></i> Back to main <kbd>Esc</kbd></button>
         <div id="panelBody"></div>
         <div class="panel-foot">
@@ -1306,21 +1341,53 @@
 
         // ---------- PANEL DE DETALLE ----------
         let isPanelOpen = false;
-        function showPanel(html, line) {
+        // Enlaces directos: cada ficha abierta pone su nombre en la direccion (p. ej. #guard-my-hive) para poder compartirla,
+        // y el boton "atras" del navegador o del movil cierra la ficha en vez de salir de la web.
+        let panelReturnFocus = null, ignorePop = false;
+        const cleanUrl = () => location.pathname + location.search;
+        function setPanelHash(hash) {
+            if (!hash) return;
+            if (history.state && history.state.panel) history.replaceState({ panel: true }, '', '#' + hash);
+            else history.pushState({ panel: true }, '', '#' + hash);
+        }
+        function openFromHash() {
+            const h = decodeURIComponent(location.hash.slice(1));
+            if (!h) return false;
+            const p = projects.find(x => x.id === h && !x.external);
+            const art = /^article-(\d+)$/.exec(h);
+            if (p) openProject(p.id);
+            else if (art && articles[+art[1]]) openArticle(+art[1]);
+            else if (h === 'vault') openVault();
+            else return false;
+            return true;
+        }
+        function showPanel(html, line, hash) {
             if (focused) setFocus(null);
+            if (!isPanelOpen) panelReturnFocus = document.activeElement;
             $('panelBody').innerHTML = html + `<div class="end-back"><button class="btn-back" onclick="closePanel()"><i class="fa-solid fa-arrow-left"></i> Back to main</button></div>`;
             $('panelBody').scrollTop = 0;
             document.body.classList.add('panel-open');
             $('panel').setAttribute('aria-hidden', 'false');
+            $('panel').inert = false;
             isPanelOpen = true;
+            setPanelHash(hash);
+            // el foco pasa a la ficha para poder seguir con el teclado (sin mover la pagina)
+            $('panel').querySelector('.panel-back').focus({ preventScroll: true });
             if (line) say(line);
         }
-        function closePanel() {
+        function closePanel(fromHistory) {
             if (!isPanelOpen) return;
             lbClose();
             document.body.classList.remove('panel-open');
             $('panel').setAttribute('aria-hidden', 'true');
+            $('panel').inert = true;
             isPanelOpen = false;
+            if (fromHistory !== true) {
+                if (history.state && history.state.panel) { ignorePop = true; history.back(); }
+                else if (location.hash) history.replaceState(null, '', cleanUrl());
+            } else if (location.hash) history.replaceState(null, '', cleanUrl());
+            if (panelReturnFocus && document.contains(panelReturnFocus)) panelReturnFocus.focus({ preventScroll: true });
+            panelReturnFocus = null;
             $('panelBody').querySelectorAll('video').forEach(v => v.pause());
             // al cerrar, el video de YouTube se quita para que deje de sonar
             $('panelBody').querySelectorAll('.yt iframe, .c-video iframe').forEach(f => f.remove());
@@ -1333,7 +1400,10 @@
         let lbList = [], lbIndex = 0;
         const lb = document.createElement('div');
         lb.id = 'lightbox';
-        lb.innerHTML = `<img alt=""><span class="lb-count"></span><p class="lb-cap"></p>
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-modal', 'true');
+        lb.setAttribute('aria-label', 'Image viewer');
+        lb.innerHTML = `<div class="lb-frame"><img alt=""><span class="wip-mark" aria-hidden="true"><span>Work in progress</span></span><span class="wip-tag">Work in progress · Not final</span></div><span class="lb-count"></span><p class="lb-cap"></p>
             <button class="lb-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
             <button class="lb-prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
             <button class="lb-next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>`;
@@ -1342,11 +1412,33 @@
             lbIndex = (i + lbList.length) % lbList.length;
             const it = lbList[lbIndex];
             lb.querySelector('img').src = it.src;
+            lb.querySelector('img').alt = (it.caption || '').replace(/<[^>]+>/g, '');
+            lb.classList.toggle('wip', !!it.wip);
             lb.querySelector('.lb-cap').innerHTML = it.caption;
             lb.querySelector('.lb-count').textContent = `${lbIndex + 1} / ${lbList.length}`;
         };
-        const lbOpen = (list, i) => { lbList = list; lb.classList.toggle('single', list.length < 2); lb.classList.add('open'); lbShow(i); };
-        const lbClose = () => lb.classList.remove('open');
+        // al abrir, el foco va al boton de cerrar; al cerrar, vuelve a la imagen que se pulso
+        let lbReturnFocus = null;
+        const lbOpen = (list, i) => {
+            lbReturnFocus = document.activeElement;
+            lbList = list; lb.classList.toggle('single', list.length < 2); lb.classList.add('open'); lbShow(i);
+            lb.querySelector('.lb-close').focus({ preventScroll: true });
+        };
+        const lbClose = () => {
+            if (!lb.classList.contains('open')) return;
+            lb.classList.remove('open');
+            if (lbReturnFocus && document.contains(lbReturnFocus)) lbReturnFocus.focus({ preventScroll: true });
+            lbReturnFocus = null;
+        };
+        // en movil: deslizar a los lados para pasar de imagen
+        let lbTouchX = null;
+        lb.addEventListener('touchstart', e => { lbTouchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+        lb.addEventListener('touchend', e => {
+            if (lbTouchX === null || lbList.length < 2) return;
+            const dx = e.changedTouches[0].clientX - lbTouchX;
+            lbTouchX = null;
+            if (Math.abs(dx) > 50) lbShow(lbIndex + (dx < 0 ? 1 : -1));
+        });
         const lbIsOpen = () => lb.classList.contains('open');
         lb.addEventListener('click', e => {
             e.stopPropagation();
@@ -1355,15 +1447,17 @@
             if (e.target.closest('.lb-close') || e.target === lb) lbClose();
         });
         $('panelBody').addEventListener('click', e => {
-            const img = e.target.closest('img');
+            // el logo de las piezas y la marca de agua no cuentan como imagenes del grupo: se usa la imagen de su enlace
+            const hit = e.target.closest('img:not(.tile-badge), a');
+            const img = hit && (hit.matches('img') ? hit : hit.querySelector('img:not(.tile-badge)'));
             const group = img && img.closest(LB_GROUPS);
             if (!group) return;
             e.preventDefault(); e.stopPropagation();
-            const imgs = [...group.querySelectorAll('img')];
+            const imgs = [...group.querySelectorAll('img:not(.tile-badge)')];
             const list = imgs.map(im => {
                 const link = im.closest('a');
                 const cap = im.closest('figure')?.querySelector('figcaption');
-                return { src: link ? link.getAttribute('href') : im.getAttribute('src'), caption: cap ? cap.innerHTML : '' };
+                return { src: link ? link.getAttribute('href') : im.getAttribute('src'), caption: cap ? cap.innerHTML : '', wip: !!(link && link.hasAttribute('data-wip')) };
             });
             lbOpen(list, imgs.indexOf(img));
         });
@@ -1388,7 +1482,21 @@
             const factBar = `<div class="d-factbar"><dl class="d-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
             const shots = (p.screenshots || []).map(s => `<img src="${s}" alt="${p.title} screenshot" loading="lazy">`).join('');
             const shotsCls = (p.screenshots || []).length === 3 ? 'n3' : '';   // 3 capturas = una fila de 3; si no, de 2 en 2
-            const shotGrid = list => `<div class="c-shots n${Math.min(list.length, 3)}">${list.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener"><img src="${im.src}" alt="${(im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy"></a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`;
+            // wip: true en una imagen = marca de agua "en desarrollo" por encima (tambien en el visor)
+            const wipTag = im => im.wip ? `<span class="wip-mark" aria-hidden="true"><span>Work in progress</span></span><span class="wip-tag">Work in progress · Not final</span>` : '';
+            // badge en un grupo de piezas = logo pequeno en la esquina de cada miniatura
+            const badge = g => (g.badge ? `<img class="tile-badge" src="${g.badge}" alt="" aria-hidden="true">` : '') + (g.wip ? '<span class="wip-tag mini">WIP · Not final</span>' : '');
+            const shotGrid = list => `<div class="c-shots n${Math.min(list.length, 3)}">${list.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`;
+            // contenido de una galeria: piezas (tiles), imagenes enteras (fit) o rejilla normal
+            const grpBody = g => g.tiles
+                ? `<div class="c-tiles ${g.light ? 'light' : ''}">${g.images.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener"><img src="${im.src}" alt="${im.caption || ''}" loading="lazy">${badge(g)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
+                : g.fit
+                ? `<div class="c-fit" ${g.maxWidth ? `style="max-width: ${g.maxWidth}px"` : ''}>${g.images.map(im => `<figure style="flex: ${im.r || 1.6} ${im.r || 1.6} ${Math.round((im.r || 1.6) * 150)}px"><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
+                : shotGrid(g.images);
+            // row: varias galerias una al lado de otra bajo un mismo titulo (cada una con su subtitulo)
+            const grp = g => `<div class="c-group"><h6>${g.title}</h6>${g.row
+                ? `<div class="c-row">${g.row.map(s => `<div class="c-sub">${s.title ? `<p class="c-subtitle">${s.title}</p>` : ''}${grpBody(s)}</div>`).join('')}</div>`
+                : grpBody(g)}</div>`;
             const contribs = (p.contributions || []).map(c => `
                 <section class="contrib">
                     <h4>${c.role}</h4>
@@ -1398,11 +1506,7 @@
                     ${c.video ? `<div class="c-group"><h6>${c.video.title || 'Video'}</h6><div class="c-video"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${c.video.id}?rel=0" title="${c.video.title || p.title}" loading="lazy"
                         allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${c.video.caption ? `<p class="c-video-cap">${c.video.caption}</p>` : ''}</div></div>` : ''}
                     ${c.images ? shotGrid(c.images) : ''}
-                    ${c.groups ? c.groups.map(g => `<div class="c-group"><h6>${g.title}</h6>${g.tiles
-                        ? `<div class="c-tiles ${g.light ? 'light' : ''}">${g.images.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener"><img src="${im.src}" alt="${im.caption || ''}" loading="lazy"></a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
-                        : g.fit
-                        ? `<div class="c-fit">${g.images.map(im => `<figure style="flex: ${im.r || 1.6} ${im.r || 1.6} ${Math.round((im.r || 1.6) * 150)}px"><a href="${im.src}" target="_blank" rel="noopener"><img src="${im.src}" alt="${(im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy"></a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
-                        : shotGrid(g.images)}</div>`).join('') : ''}
+                    ${c.groups ? c.groups.map(grp).join('') : ''}
                     ${c.note ? `<p class="note">${c.note}</p>` : ''}
                     ${c.highlights ? `<div class="hl-grid">${c.highlights.map(([t, d]) => `<div class="hl"><b>${t}</b><span>${d}</span></div>`).join('')}</div>` : ''}
                     ${c.cut ? `<details class="cut">
@@ -1447,7 +1551,7 @@
                         <button class="back-mini" onclick="openVault(event)"><i class="fa-solid fa-grip"></i> All projects</button>
                     </aside>
                 </div>`;
-            showPanel(html, p.dialogue || "Take your time, there's plenty to see.");
+            showPanel(html, p.dialogue || "Take your time, there's plenty to see.", p.id);
         }
 
         // Articulos: se leen aqui mismo, a pantalla grande
@@ -1468,7 +1572,7 @@
                 </header>
                 <article class="prose">${a.content || `<p>${a.summary}</p>`}</article>
                 ${others ? `<div class="prose more-reads"><h3>Keep reading</h3>${others}</div>` : ''}`;
-            showPanel(html, a.dialogue);
+            showPanel(html, a.dialogue, `article-${i}`);
         }
 
         function openVault(event) {
@@ -1482,7 +1586,7 @@
                     <span class="tag tag-paper" style="position:absolute;top:10px;left:10px"><span>${p.year}</span></span>
                     <div class="txt"><h3>${p.title}</h3><p>${p.summary}</p></div>${p.external ? '</a>' : '</button>'}`;
             }).join('')}</div>`;
-            showPanel(html, vault.dialogue);
+            showPanel(html, vault.dialogue, 'vault');
         }
 
         // ---------- INTRO: el tendero saluda, se aparta y entra la mercancia ----------
@@ -1513,12 +1617,29 @@
                 if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
                 else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
                 else if (e.key === 'Escape') lbClose();
+                else if (e.key === 'Tab') {
+                    // el tabulador se queda dentro del visor (cerrar / anterior / siguiente)
+                    const btns = [...lb.querySelectorAll('button')].filter(b => b.offsetParent !== null);
+                    const k = btns.indexOf(document.activeElement);
+                    e.preventDefault();
+                    btns[(k + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+                }
                 return;
             }
             if (e.key !== 'Escape') return;
             if (document.body.classList.contains('cv-open')) return toggleCvMenu(null, false);
             if (isPanelOpen) closePanel();
             else if (focused) setFocus(null);
+        });
+        // boton "atras"/"adelante" del navegador: cierra la ficha o vuelve a abrirla
+        addEventListener('popstate', () => {
+            if (ignorePop) {
+                ignorePop = false;
+                if (!isPanelOpen && location.hash) history.replaceState(null, '', cleanUrl());
+                return;
+            }
+            if (isPanelOpen && !(history.state && history.state.panel)) closePanel(true);
+            else if (!isPanelOpen) { if (!introDone) endIntro(); openFromHash(); }
         });
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1529,6 +1650,13 @@
             setTimeout(() => {
                 $('loading').classList.add('gone');
                 document.body.classList.add('ready');
+                // enlace directo a una ficha (p. ej. c4lero.github.io/#guard-my-hive): se salta la intro y se abre directamente
+                const h = decodeURIComponent(location.hash.slice(1));
+                if (h && (projects.some(x => x.id === h && !x.external) || /^article-\d+$/.test(h) || h === 'vault')) {
+                    endIntro();
+                    setTimeout(openFromHash, 450);
+                    return;
+                }
                 const hello = "Welcome to my shop! I'm Juan A. Calero, game designer and producer, and everything on display today is about me!";
                 say(hello);
                 // la intro sigue hasta que termina de escribirse la frase + tiempo para leerla (clic o tecla la salta)

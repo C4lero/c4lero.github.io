@@ -220,7 +220,7 @@ const projects = [
     {
         id: 'guard-my-hive', kind: 'game', year: '2026', title: 'Guard My Hive',
         // Proyecto sin anunciar: solo se ensena lo basico (sin presupuesto, nombres, calendario ni lista de fichas)
-        banner: 'assets/images/guard-my-hive-banner.png', logo: 'assets/guard-my-hive/logo.png', squareLogo: true,
+        banner: 'assets/images/guard-my-hive-banner.jpg', logo: 'assets/guard-my-hive/logo.png', squareLogo: true,
         tags: ['Game (In development)', 'Tower Defense with Auto-chess mechanics', 'Unity'],
         summary: 'Defend Queen Beeatriz from waves of wasps: buy, merge and place your pieces on a hexagonal hive, then watch them fight.',
         dialogue: "Fresh stock, I haven't even released it yet! Tower defense with auto-chess... and bees. Bzz!",
@@ -248,19 +248,28 @@ const projects = [
                 ],
                 groups: [
                     {
-                        title: 'Key art',
-                        fit: true,
-                        images: [ { src: 'assets/guard-my-hive/keyart.jpg', r: 1.75, caption: 'Key art concept: Queen Beeatriz and the wasps.' } ]
-                    },
-                    {
-                        title: 'Characters & pieces · art by the team',
-                        tiles: true,
-                        images: [
-                            { src: 'assets/guard-my-hive/queen.png', caption: 'Queen Beeatriz' },
-                            { src: 'assets/guard-my-hive/enemy.png', caption: 'Base enemy' },
-                            { src: 'assets/guard-my-hive/tower-forge.png', caption: 'Forge' },
-                            { src: 'assets/guard-my-hive/tower-honey-cannon.png', caption: 'Honey Cannon' },
-                            { src: 'assets/guard-my-hive/tower-telescope.png', caption: 'Telescope' }
+                        // row: captura a la izquierda y piezas a la derecha, todo bajo un mismo apartado
+                        title: 'Work in progress',
+                        row: [
+                            {
+                                // wip: true = marca de agua "Work in progress · Not final" encima de la imagen
+                                title: 'In-game',
+                                fit: true,
+                                images: [ { src: 'assets/guard-my-hive/wip-combat.jpg', r: 1.33, wip: true, caption: 'Combat phase: the wasps attack while the pieces placed on the hive defend the queen.' } ]
+                            },
+                            {
+                                // badge: logo del juego en la esquina de cada pieza; wip: etiqueta "WIP · Not final" en cada una
+                                title: 'Characters & pieces · art by the team',
+                                tiles: true,
+                                badge: 'assets/guard-my-hive/logo.png', wip: true,
+                                images: [
+                                    { src: 'assets/guard-my-hive/queen.png', caption: 'Queen Beeatriz' },
+                                    { src: 'assets/guard-my-hive/enemy.png', caption: 'Base enemy' },
+                                    { src: 'assets/guard-my-hive/tower-forge.png', caption: 'Forge' },
+                                    { src: 'assets/guard-my-hive/tower-honey-cannon.png', caption: 'Honey Cannon' },
+                                    { src: 'assets/guard-my-hive/tower-telescope.png', caption: 'Telescope' }
+                                ]
+                            }
                         ]
                     }
                 ],
@@ -477,14 +486,15 @@ const profile = {
     // - logo: imagen del estudio (en assets/logos)  |  - logoIcon: un icono en su lugar (p. ej. itch.io)
     experience: [
         {
-            role: 'Game Designer & Game Producer', company: 'Mochuelo Games', logo: 'assets/logos/mochuelo.png', place: 'Remote',
+            // primero producer (mi rol principal) y luego el apoyo en diseno
+            role: 'Game Producer & Game Designer', company: 'Mochuelo Games', logo: 'assets/logos/mochuelo.png', place: 'Remote',
             project: 'Guard My Hive (unreleased) · Unity', projectId: 'guard-my-hive', dates: 'Sep 2025 – Present',
             points: [
-                'Co-designed the core mechanics, game structure and systems to shape the game concept.',
                 'Set up the development roadmap, aligning production milestones with launch strategy and market opportunities.',
-                'Coordinate a cross-departmental team of 10 with an adaptable workflow from pre-production onwards.',
-                'Balance the game loop and keep feature scope in check to protect the viability of the project.',
-                'Run sprint planning, task tracking and team communication; write GDDs and pitch documentation.'
+                'Coordinate a cross-departmental team of 8 with an adaptable workflow from pre-production onwards.',
+                'Run sprint planning, task tracking and team communication; write GDDs and pitch documentation.',
+                'Keep feature scope in check to protect the viability of the project.',
+                'Support the design of the core mechanics, game structure and systems, and help balance the game loop.'
             ]
         },
         {
