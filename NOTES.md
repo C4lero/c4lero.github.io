@@ -1,7 +1,8 @@
-# Portfolio de Juan A. Calero (c4lero.github.io)
+# Portfolio de Juan A. Calero (c4lero.com)
 
-Portfolio de Game Designer & Producer publicado con GitHub Pages desde la rama `main`
-(cada push a `main` actualiza la web en https://c4lero.github.io).
+Portfolio de Game Designer & Producer publicado con GitHub Pages desde la rama `main`,
+con dominio propio https://c4lero.com (archivo `CNAME`; el DNS está en Namecheap).
+Cada push a `main` actualiza la web.
 
 ## Estructura
 
