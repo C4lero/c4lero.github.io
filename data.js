@@ -284,9 +284,10 @@ const projects = [
         ]
     },
     {
-        // Nacio de mi TFG y ahora se desarrolla con la URJC. Sin "banner": se pinta un fondo de trama.
+        // Nacio de mi TFG y ahora se desarrolla con la URJC. Banner provisional sacado de un video del juego y logo provisional.
         // Texto provisional sacado de la memoria del TFG (pendiente de revisar).
         id: 'crisis-sim', kind: 'game', year: '2026 (In development)', title: 'Crisis Sim Game',
+        banner: 'assets/images/crisis-sim-banner.jpg', logo: 'assets/crisis-sim/logo.png',
         tags: ['Serious Game (In development)', '2.5D Crisis Management Simulation', 'Unreal Engine 5'],
         role: 'Game Designer & Developer',
         summary: 'A 2.5D serious game that puts you in charge of a crisis cabinet: gather fragmented reports, race the clock and make the calls that decide how the crisis ends.',
@@ -345,8 +346,9 @@ const projects = [
         details: ''
     },
     {
-        // Cosas sueltas que no son un unico proyecto. Sin "banner": se pinta un fondo de trama.
+        // Cosas sueltas que no son un unico proyecto. Sin "banner": se pinta un fondo de trama (con su logo encima).
         id: 'misc', kind: 'misc', year: '2024', title: 'Miscellaneous',
+        logo: 'assets/images/misc-logo.png',
         tags: ['Various works', 'UI/UX & game concepts', 'Kumiho Esports'],
         role: 'Game Designer & UI Designer | 2D Artist',
         summary: 'Smaller works that are not a single project: interfaces, HUDs and game concepts.',

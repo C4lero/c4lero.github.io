@@ -13,3 +13,8 @@ $RECYCLE.BIN/
 
 # Documentos privados (no subir a la web)
 pdf/*MEMORIA*.pdf
+
+# material de trabajo que no se publica (videos y memorias del TFG)
+assets/crisis-sim-game/
+*[Mm]emoria*
+*.mp4
