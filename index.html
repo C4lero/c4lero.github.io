@@ -1081,23 +1081,32 @@
 
         // ---------- DIALOGO (efecto maquina de escribir) ----------
         let typeTimer = null, currentLine = '';
-        const TYPE_MS = 28;          // ms por letra (antes 17: iba demasiado rapido para leer)
-        function say(text) {
+        // Velocidad del dialogo, como en los juegos: rapido pero legible.
+        // - TYPE_MS: ms por letra (unas 50 letras por segundo)
+        // - pausas cortas en los signos de puntuacion para que se lea con ritmo
+        // - las frases largas aceleran para no tardar mas de MAX_LINE_MS en escribirse
+        const TYPE_MS = 20, PAUSE_END = 120, PAUSE_COMMA = 50, MAX_LINE_MS = 2400;
+        function say(text, onDone) {
             if (text === currentLine && typeTimer) return;
             currentLine = text;
             const el = $('dialogueText');
             el.textContent = '';
-            clearInterval(typeTimer);
+            clearTimeout(typeTimer);
+            const step = Math.min(TYPE_MS, MAX_LINE_MS / Math.max(text.length, 1));
             let i = 0;
-            typeTimer = setInterval(() => {
+            const tick = () => {
                 el.textContent = text.slice(0, ++i);
-                if (i >= text.length) { clearInterval(typeTimer); typeTimer = null; }
-            }, TYPE_MS);
+                if (i >= text.length) { typeTimer = null; if (onDone) onDone(); return; }
+                const ch = text[i - 1], next = text[i];
+                const pause = next === ' ' ? (/[.!?]/.test(ch) ? PAUSE_END : /[,;:]/.test(ch) ? PAUSE_COMMA : 0) : 0;
+                typeTimer = setTimeout(tick, step + pause);
+            };
+            typeTimer = setTimeout(tick, step);
         }
         // Como en los juegos: un clic mientras escribe completa la frase
         function finishLine() {
             if (!typeTimer) return false;
-            clearInterval(typeTimer); typeTimer = null;
+            clearTimeout(typeTimer); typeTimer = null;
             $('dialogueText').textContent = currentLine;
             return true;
         }
@@ -1650,7 +1659,7 @@
             setTimeout(() => {
                 $('loading').classList.add('gone');
                 document.body.classList.add('ready');
-                // enlace directo a una ficha (p. ej. c4lero.github.io/#guard-my-hive): se salta la intro y se abre directamente
+                // enlace directo a una ficha (p. ej. c4lero.com/#guard-my-hive): se salta la intro y se abre directamente
                 const h = decodeURIComponent(location.hash.slice(1));
                 if (h && (projects.some(x => x.id === h && !x.external) || /^article-\d+$/.test(h) || h === 'vault')) {
                     endIntro();
@@ -1658,9 +1667,8 @@
                     return;
                 }
                 const hello = "Welcome to my shop! I'm Juan A. Calero, game designer and producer, and everything on display today is about me!";
-                say(hello);
-                // la intro sigue hasta que termina de escribirse la frase + tiempo para leerla (clic o tecla la salta)
-                introTimer = setTimeout(endIntro, hello.length * TYPE_MS + 1600);
+                // la intro sigue hasta que termina de escribirse la frase + un momento para acabar de leerla (clic o tecla la salta)
+                say(hello, () => { if (!introDone) introTimer = setTimeout(endIntro, 1000); });
             }, 700);
         });
     </script>
