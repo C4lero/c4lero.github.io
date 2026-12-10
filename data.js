@@ -286,7 +286,7 @@ const projects = [
     },
     {
         // Nacio de mi TFG y ahora se desarrolla con la URJC. Banner provisional sacado de un video del juego y logo provisional.
-        // Texto provisional sacado de la memoria del TFG (pendiente de revisar).
+        // Texto contrastado con la memoria del TFG.
         id: 'crisis-sim', kind: 'game', dev: true, year: '2026', title: 'Crisis Sim Game',
         banner: 'assets/images/crisis-sim-banner.jpg', logo: 'assets/crisis-sim/logo.png',
         tags: ['Serious Game (In development)', '2.5D Crisis Management Simulation', 'Unreal Engine 5'],
@@ -301,31 +301,61 @@ const projects = [
             ['Validation', 'Survey with 113 participants'],
             ['Award', 'Honours (Matrícula de Honor)']
         ],
-        about: "A serious game about making critical decisions under pressure. You play the Head of Communications of a crisis cabinet: the information comes in fragmented through different characters, each one with their own way of facing the risk, and you have to weigh it all and decide before the deadline hits. There are no strictly right answers, only trade-offs: helping on one front means hurting another, so the goal is not to fix everything but to mitigate the damage.<br><br>The first case study is a music festival on its opening day: hundreds of fake tickets bought on a scam website collapse the entrance turnstiles, and a crowd full of families builds up outside the venue. It was born as my Final Degree Project, which received Honours (Matrícula de Honor), and it is now being developed further together with Universidad Rey Juan Carlos (URJC).",
+        about: "A serious game about making critical decisions under pressure. You are the Head of Communications of a <b>crisis cabinet</b>, and nobody has the full picture: every report reaches you in pieces, through people who each want something different. There are no right answers, only trade-offs, so the goal is to contain the damage before the deadline.<br><br>The first case is a <b>music festival</b> on its opening day. Hundreds of people bought fake tickets on a scam website, the turnstiles collapse and a crowd full of families builds up at the gates.",
+        aboutPoints: [
+            '<b>Talk</b>: each character only knows part of the story and has their own idea of how to solve it.',
+            '<b>Race the clock</b>: every conversation costs time, so you can never hear every version.',
+            '<b>Take notes</b>: the key facts you uncover are saved automatically in your notebook.',
+            '<b>Decide</b>: one final call per problem, and you live with the consequences.'
+        ],
         contributions: [
             {
                 role: 'Game Design',
+                bullets: true,
+                intro: 'I designed the whole game, from the model behind the crisis to the script of the first case.',
                 points: [
-                    'Designed a reusable crisis framework: three hidden resources, characters that act as pressure points and a narrative split into milestones of detection, decision and resolution.',
-                    'Built a time system where every conversation costs time and the clock never goes back, so the player can never hear every version of the story.',
-                    'Designed a crisis control meter that reacts slightly to every answer and strongly to key decisions, giving constant feedback and leading to different endings.',
-                    'Wrote three opposed character doctrines (pragmatic, humanist and corporate) and a notebook that automatically stores the key information the player uncovers.',
-                    'Mapped and tested the decision trees in a low-fidelity Twine prototype before production.'
+                    '<b>Crisis framework</b>: a structure meant to work for any crisis, built on three hidden resources, characters who act as pressure points and a story split into milestones of detection, decision and resolution.',
+                    '<b>Three opposed characters</b>: a pragmatic one who puts safety first, a humanist who cares about the crowd and a corporate one who protects the reputation of the event.',
+                    '<b>Accessible by design</b>: simple mechanics and a limited amount of information, as many of its players may not play video games regularly.',
+                    '<b>Early testing</b>: I built a playable narrative prototype in Twine to check the time pressure and the decision trees before moving to Unreal.'
+                ],
+                highlights: [
+                    ['Time as a cost', 'The clock only moves when you talk or act, and it never goes back. Choosing who to listen to is already a decision.'],
+                    ['Crisis control meter', 'Small answers nudge it and key decisions swing it, so every line matters and several bad calls in a row end the game.'],
+                    ['Notebook', 'It takes the load off your memory: the important information is highlighted in the dialogue and written down for you.']
                 ]
             },
             {
                 role: 'Development · Unreal Engine 5',
+                bullets: true,
                 points: [
-                    'Implemented a decoupled Blueprint architecture with the global game state centralized in a GameInstance.',
-                    'Set up player input with the Enhanced Input System and 2D character animation state machines with PaperZD, in 3D environments lit with Lumen.',
-                    'Externalized the dialogue system so new crises can be written without touching the game logic.'
+                    '<b>Architecture</b>: decoupled Blueprints, with the global state of the crisis (time, tension and notes) centralised in a GameInstance.',
+                    '<b>Dialogue system</b>: branching conversations stored in data tables, where each line carries its own time cost, effect on the meter and note for the notebook.',
+                    '<b>2.5D look</b>: 2D characters animated with PaperZD inside 3D environments lit with Lumen.'
+                ],
+                groups: [
+                    {
+                        // capturas sacadas del video del prototipo, con la marca de agua "Work in progress"
+                        title: 'Prototype screenshots · placeholder art and dialogue',
+                        images: [
+                            { src: 'assets/crisis-sim/wip-dialogue.jpg', wip: true, alt: 'A dialogue with two possible answers', caption: 'Dialogue · your answers move the clock and the tension' },
+                            { src: 'assets/crisis-sim/wip-notebook.jpg', wip: true, alt: 'The notebook open over the game', caption: 'Notebook · slides in from the side of the screen' },
+                            { src: 'assets/crisis-sim/wip-exploration.jpg', wip: true, alt: 'The character walking around a room', caption: 'Exploration · 2D characters in a 3D space' }
+                        ]
+                    }
                 ]
             },
             {
                 role: 'Research & validation',
+                bullets: true,
                 points: [
-                    'Analysed crisis management in institutional simulators and commercial games such as Papers, Please, The Republia Times and Headliner: NoviNews.',
-                    'Validated the approach with a survey answered by 113 participants of different ages and gaming habits.'
+                    'Analysed how other games handle crises and moral decisions, such as <b>Papers, Please</b>, <b>The Republia Times</b> and <b>Headliner: NoviNews</b>.',
+                    'Ran a survey with <b>113 participants</b> of different ages and gaming habits to check whether games are a good medium for this kind of experience.'
+                ],
+                highlights: [
+                    ['77.9%', 'see video games as more than entertainment.'],
+                    ['63.9%', 'find them better than other media for empathising with a story.'],
+                    ['58.4%', 'think they convey the pressure of moral dilemmas well.']
                 ]
             }
         ]
