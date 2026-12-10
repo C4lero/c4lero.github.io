@@ -6,6 +6,7 @@
 // - about / aboutPoints (opcional): texto de "About the game" y, debajo, una lista de puntos (HTML) con las partes del juego.
 // - external (opcional): si existe, la tarjeta abre ese enlace en vez del panel.
 // - kind: tipo de proyecto (game | jam | misc): sale en la franja vertical de color de cada banner.
+// - dev (opcional): true si el juego esta en desarrollo: al lado de la franja del tipo sale otra blanca "IN DEV".
 const projects = [
     {
         id: 'dorothy', kind: 'game', year: '2025', title: "Dorothy's Job", featured: true,
@@ -219,7 +220,7 @@ const projects = [
         shotsFirst: true   // las capturas finales van justo despues de la lista, antes del video y del Miro
     },
     {
-        id: 'guard-my-hive', kind: 'game', year: '2026', title: 'Guard My Hive',
+        id: 'guard-my-hive', kind: 'game', dev: true, year: '2026', title: 'Guard My Hive',
         // Proyecto sin anunciar: solo se ensena lo basico (sin presupuesto, nombres, calendario ni lista de fichas)
         banner: 'assets/images/guard-my-hive-banner.jpg', logo: 'assets/guard-my-hive/logo.png', squareLogo: true,
         tags: ['Game (In development)', 'Tower Defense with Auto-chess mechanics', 'Unity'],
@@ -286,7 +287,7 @@ const projects = [
     {
         // Nacio de mi TFG y ahora se desarrolla con la URJC. Banner provisional sacado de un video del juego y logo provisional.
         // Texto provisional sacado de la memoria del TFG (pendiente de revisar).
-        id: 'crisis-sim', kind: 'game', year: '2026 (In development)', title: 'Crisis Sim Game',
+        id: 'crisis-sim', kind: 'game', dev: true, year: '2026', title: 'Crisis Sim Game',
         banner: 'assets/images/crisis-sim-banner.jpg', logo: 'assets/crisis-sim/logo.png',
         tags: ['Serious Game (In development)', '2.5D Crisis Management Simulation', 'Unreal Engine 5'],
         role: 'Game Designer & Developer',
