@@ -83,6 +83,7 @@
         .tag-jam { background: #ffd23f; color: var(--ink); margin-left: 4px; }
         .jam-stamp { display: inline-flex; align-items: center; gap: 10px; background: #ffd23f; color: var(--ink); padding: 8px 16px 7px; transform: rotate(-4deg);
             border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--paper); font-family: var(--ui); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; line-height: 1.15; }
+        .steam-stamp { background: var(--pop); }
         .jam-stamp i { font-size: 24px; }
         .jam-stamp b { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .04em; }
         /* el sello va al lado del logo, en la misma fila; las etiquetas quedan debajo, sin pisarse */
@@ -397,15 +398,6 @@
         .b-kind span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--display); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
         .b-kind.k-jam { background: #ffd23f; }
         .b-kind.k-misc { background: var(--pop); }
-        /* dev: true = juego en desarrollo: franja vertical blanca "IN DEV" en el borde derecho (a la izquierda descuadraba los logos) */
-        .b-devbar { position: absolute; right: 0; top: 0; bottom: 0; z-index: 2; width: 20px; display: grid; place-items: center; background: var(--paper); color: var(--ink); border-left: 3px solid var(--ink); }
-        .b-devbar span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--display); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
-        .banner.big .b-devbar { width: 24px; }
-        .banner.big .b-devbar span { font-size: 13px; }
-        .banner.has-kind .b-txt { right: 66px; }
-        .banner .b-go.b-go { right: 32px; }   /* todas las flechas alineadas, haya o no franja */
-        .banner.big.has-kind .b-txt { right: 72px; }
-        .banner.big .b-go.b-go { right: 36px; }
         .banner.big .b-kind { width: 32px; }
         .banner.big .b-kind span { font-size: 17px; }
         .banner.has-kind .b-txt { left: 38px; }
@@ -421,6 +413,11 @@
         .banner .b-txt { position: absolute; inset: 0 46px 0 12px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
         .banner .b-meta { display: flex; align-items: center; gap: 10px; }
         .banner .tag { font-size: 11px; padding: 3px 7px 2px; }
+        /* dev: true = juego en desarrollo: etiqueta "IN DEV" de obra (amarilla y negra) debajo de la fecha */
+        .b-year { display: inline-flex; flex-direction: column; align-items: stretch; gap: 4px; flex-shrink: 0; text-align: center; }
+        .banner.big.has-dev .b-meta { align-items: flex-start; }
+        .banner.big.has-dev p { -webkit-line-clamp: 1; }   /* la etiqueta ocupa una linea: el resumen cede la suya */
+        .banner .tag-dev { padding: 3px 9px 2px; color: var(--ink); background: linear-gradient(90deg, transparent 6px, #ffd23f 6px calc(100% - 6px), transparent calc(100% - 6px)), repeating-linear-gradient(-45deg, var(--ink) 0 3px, #ffd23f 3px 6px); outline: 1px solid var(--ink); white-space: nowrap; }
         .banner .b-tags { font-family: var(--ui); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--hl); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .banner h4 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .banner h4 i { font-size: 13px; vertical-align: middle; }
@@ -1350,13 +1347,14 @@
             // (si un juego no tiene logo en data.js, se muestra su titulo en texto)
             const banner = (p, big) => {
                 const name = p.logo ? `<img class="b-logo ${p.squareLogo ? 'square' : ''}" src="${p.logo}" alt="${p.title}">` : `<h4>${p.title}</h4>`;
-                const year = `<span class="tag tag-paper"><span>${p.year}</span></span>`;
+                // la fecha y, si esta en desarrollo, la etiqueta de obra justo debajo
+                const year = `<span class="b-year"><span class="tag tag-paper"><span>${p.year}</span></span>${p.dev ? '<span class="tag tag-dev" title="In development"><span>In dev</span></span>' : ''}</span>`;
                 const kind = p.kind || 'game';
                 return `
                 <a class="banner has-kind ${p.dev ? 'has-dev' : ''} ${big ? 'big' : ''}" ${itemAttrs(p)}>
-                    ${bannerImg(p, "bg")}
+                    ${bannerImg(p.thumb ? { banner: p.thumb } : p, "bg")}
                     <div class="shade"></div>
-                    <span class="b-kind k-${kind}"><span>${kind}</span></span>${p.dev ? '<span class="b-devbar" title="In development"><span>In dev</span></span>' : ''}
+                    <span class="b-kind k-${kind}"><span>${kind}</span></span>
                     <div class="b-txt">
                         ${big
                             ? `<span class="b-meta">${year}<span class="b-tags">${p.tags.slice(-2).join(' · ')}</span></span>${name}<p>${p.summary}</p>`
@@ -1368,7 +1366,7 @@
 
             $('shelfBody').innerHTML = `
               <div class="less">
-                <div class="shelf-title">Projects <span class="tag tag-pop"><span>Out on Steam</span></span></div>
+                <div class="shelf-title">Projects</div>
                 ${featuredCard('')}
                 <div class="banners">${rest.slice(0, SHELF_SHOWN).map(p => banner(p, false)).join('')}
                     ${rest.length > SHELF_SHOWN ? `<button class="banner more-projects" type="button" onclick="toggleFocus('shelf', event)" onmouseenter="sayOnHover(&quot;There's more in the back! Open it up and you'll see all my projects.&quot;)">
@@ -1377,7 +1375,7 @@
               </div>
               <div class="more shelf-full">
                 <div>
-                    <div class="shelf-title">Featured <span class="tag tag-pop"><span>Out on Steam</span></span></div>
+                    <div class="shelf-title">Featured</div>
                     ${featuredCard('tall')}
                     <p style="font-size:13.5px;line-height:1.45;margin:10px 0 0">${feat.summary}</p>
                 </div>
@@ -1691,6 +1689,7 @@
                         <div class="d-titlerow">
                             ${p.heroLogo || p.logo ? `<img class="d-logo d-logo-big ${p.heroLogo ? 'tall' : ''} ${p.squareLogo && !p.heroLogo ? 'square' : ''}" src="${p.heroLogo || p.logo}" alt="${p.title}">` : `<h2 class="d-title">${p.title}</h2>`}
                             ${p.jam ? `<span class="jam-stamp"><i class="fa-solid fa-stopwatch"></i><span><b>Game Jam project</b>${p.jam}</span></span>` : ''}
+                            ${p.steam ? `<span class="jam-stamp steam-stamp"><i class="fa-brands fa-steam"></i><span><b>Out on Steam</b>${p.steam}</span></span>` : ''}
                         </div>
                         <div class="d-meta"><span class="tag tag-paper"><span>${p.year}</span></span>${p.tags.map((t, i) => `<span class="tag ${tagCls[i % 2]}"><span>${t}</span></span>`).join('')}</div>
                     </div>

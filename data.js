@@ -12,6 +12,7 @@ const projects = [
         id: 'dorothy', kind: 'game', year: '2025', title: "Dorothy's Job", featured: true,
         banner: 'assets/images/dorothy-banner.jpg', logo: 'assets/images/dorothy-logo.png',
         tags: ['Game', 'Twin-stick Shooter', 'Unreal Engine 5'],
+        steam: 'Available now on PC',   // juego publicado en Steam: sale un sello azul en la ficha
         role: 'Mechanics Designer & Producer',
         stats: [['84%', 'positive reviews'], ['40', 'people team']],
         summary: 'Try to beat every level on the clock as Dorothy, the buff maid in this frenetic game mixing cleaning and combat!',
@@ -289,6 +290,7 @@ const projects = [
         // Texto contrastado con la memoria del TFG.
         id: 'crisis-sim', kind: 'game', dev: true, year: '2026', title: 'Crisis Sim Game',
         banner: 'assets/images/crisis-sim-banner.jpg', logo: 'assets/crisis-sim/logo.png',
+        thumb: 'assets/images/crisis-sim-thumb.jpg',   // imagen del banner de la portada: recortada para que el personaje quede a la derecha
         tags: ['Serious Game (In development)', '2.5D Crisis Management Simulation', 'Unreal Engine 5'],
         role: 'Game Designer & Developer',
         summary: 'A 2.5D serious game that puts you in charge of a crisis cabinet: gather fragmented reports, race the clock and make the calls that decide how the crisis ends.',
@@ -503,22 +505,22 @@ const articles = [
 ];
 
 // Ficha de personaje (el bloque CV). Edita aqui tus datos.
-// Contenido sacado de tus dos CV (pdf/CV_..._Game_Designer.pdf y pdf/CV_..._Game_Producer.pdf).
+// Contenido sacado de tus CV (carpeta pdf/).
 const profile = {
     name: 'Juan A. Calero',
     title: 'Game Designer & Producer',
     // etiqueta junto al titulo; dejala vacia ('') para ocultarla
-    availability: 'Open to work',
-    // etiqueta de ubicacion, al lado de "Open to work"
-    location: 'Madrid, Spain · Open to relocation & remote',
+    availability: '',
+    // etiqueta de ubicacion, al lado de la anterior; tambien se oculta si esta vacia
+    location: '',
     // lo que digo al pasar el raton por el CV
     dialogue: "So, you need someone to design your game... or to keep your team and your project on track? Well, that's exactly what I do!",
     // presentacion corta: es lo que se ve en el bloque CV sin ampliar
     pitch: "Hi! I'm a game designer who thrives on designing, prototyping and documenting core mechanics and game concepts for a living, mostly in Unreal Engine 5, Unity and Godot.<br>I'm also a game producer specialized in coordinating development teams and getting games finished, from first concept to launch!",
-    // los dos CV descargables (boton de la cabecera y CV ampliado)
+    // los CV descargables (boton de la cabecera y CV ampliado)
     cvs: [
-        { label: 'Game Designer CV', file: 'pdf/CV_Juan_Antonio_Calero_EN_Game_Designer.pdf' },
-        { label: 'Game Producer CV', file: 'pdf/CV_Juan_Antonio_Calero_EN_Game_Producer.pdf' }
+        { label: 'Game Designer CV', file: 'pdf/EN_CV_Juan_Antonio_Calero_Game_Designer.pdf' },
+        { label: 'Game Producer CV', file: 'pdf/EN_CV_Juan_Antonio_Calero_Game_Producer.pdf' }
     ],
     // experiencia: de lo mas reciente a lo mas antiguo
     // - projectId: la linea del juego abre esa ficha de Projects  |  - url: la linea del juego abre esa web
@@ -530,7 +532,7 @@ const profile = {
             project: 'Guard My Hive (unreleased) · Unity', projectId: 'guard-my-hive', dates: 'Sep 2025 – Present',
             points: [
                 'Set up the development roadmap, aligning production milestones with launch strategy and market opportunities.',
-                'Coordinate a cross-departmental team of 8 with an adaptable workflow from pre-production onwards.',
+                'Coordinate a cross-departmental team of 10 with an adaptable workflow from pre-production onwards.',
                 'Run sprint planning, task tracking and team communication; write GDDs and pitch documentation.',
                 'Keep feature scope in check to protect the viability of the project.',
                 'Support the design of the core mechanics, game structure and systems, and help balance the game loop.'
