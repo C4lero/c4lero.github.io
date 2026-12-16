@@ -6,7 +6,9 @@
 // - about / aboutPoints (opcional): texto de "About the game" y, debajo, una lista de puntos (HTML) con las partes del juego.
 // - external (opcional): si existe, la tarjeta abre ese enlace en vez del panel.
 // - kind: tipo de proyecto (game | jam | misc): sale en la franja vertical de color de cada banner.
-// - dev (opcional): true si el juego esta en desarrollo: al lado de la franja del tipo sale otra blanca "IN DEV".
+// - dev (opcional): true si el juego esta en desarrollo: debajo de la fecha sale la etiqueta de obra "IN DEV".
+// - facts: datos rapidos de la ficha. Mismo orden en todas: Genre, Engine, Team, Platform, Development, My roles, Context
+//   y despues los propios de cada proyecto (si falta alguno, se salta; la pagina los ordena igualmente).
 const projects = [
     {
         id: 'dorothy', kind: 'game', year: '2025', title: "Dorothy's Job", featured: true,
@@ -27,10 +29,13 @@ const projects = [
         // --- Ficha completa (se ve al abrir el proyecto, en la propia pagina) ---
         // facts: datos rapidos de la columna lateral
         facts: [
-            ['Roles', 'Mechanics Designer · Producer · UI Artist'],
+            ['Genre', 'Isometric twin-stick shooter'],
+            ['Engine', 'Unreal Engine 5'],
+            ['Team', 'Bola 13 Studios (20 to 40 devs)'],
             ['Platform', 'PC (Steam)'],
             ['Development', '10 months'],
-            ['Team size', '20 to 40 members'],
+            ['My roles', 'Mechanics Designer · Producer · UI Artist'],
+            ['Context', 'Game created from scratch'],
             ['Steam launch', '34,600+ units distributed · 550+ wishlists in a 4-week pre-launch campaign'],
             ['Reviews', '84% positive on Steam']
         ],
@@ -151,12 +156,15 @@ const projects = [
             { text: 'Play on itch.io', url: 'https://c4lipo.itch.io/diescend' }
         ],
         facts: [
-            ['Jam', 'GMTK Game Jam 2026 · Theme: "Count Down"'],
-            ['Result', 'Top 1000 out of 10,600+ entries'],
-            ['Game jam time', '96 hours (July 22 – 26, 2026)'],
+            ['Genre', 'Roguelike · Dice strategy'],
+            ['Engine', 'Godot'],
             ['Team', '7 people: programming, 3D art, 2D art, music and design'],
-            ['My role', 'Game Designer & Producer'],
-            ['Platform', 'PC (itch.io)']
+            ['Platform', 'PC (itch.io)'],
+            ['Development', '96 hours (July 22 – 26, 2026)'],
+            ['My roles', 'Game Designer · Producer'],
+            ['Context', 'Game developed for GMTK Game Jam 2026'],
+            ['Theme', '"Count Down"'],
+            ['Result', 'Top 1000 out of 10,600+ entries']
         ],
         about: "Diescend is a roguelike dice duel built around the jam's theme, <b>Count Down</b>. You play a former high-ranking member of a mafia that burned down your house and your family, and you return to their tower months later, very much alive.<br><br>Floor by floor you descend, facing your old comrades at the table: before each clash you bet on whether your die will win or lose, and every successful bet counts your dice down. The first to run out of dice wins. Major Arcana tarot cards twist the rules of every match, a revolver settles the disputes and, as the mafia's motto goes, <i>\"Fortune is a sore loser\"</i>.",
         // proyecto de jam: un solo bloque con lo que hice, sin separar por roles
@@ -231,9 +239,12 @@ const projects = [
             { text: 'Visit the project page', url: 'https://mochuelogames.github.io/Hive' }
         ],
         facts: [
-            ['Studio', 'Mochuelo Games'],
-            ['Status', 'In development · playable prototype'],
-            ['Roles', 'Producer · UX Designer & UI Artist · Game Designer']
+            ['Genre', 'Tower defense · Auto-chess'],
+            ['Engine', 'Unity'],
+            ['Team', 'Mochuelo Games (10 devs)'],
+            ['Platform', 'PC (Steam)'],
+            ['My roles', 'Producer · UX Designer & UI Artist · Game Designer'],
+            ['Context', 'Game project created from scratch']
         ],
         about: "Guard My Hive is a PvE tower defense with auto-chess mechanics. You protect <b>Queen Beeatriz</b> from hordes of wasps from a hive made of hexagonal cells, and if the queen falls, you lose.",
         aboutPoints: [
@@ -291,33 +302,38 @@ const projects = [
         id: 'crisis-sim', kind: 'game', dev: true, year: '2026', title: 'Crisis Sim Game',
         banner: 'assets/images/crisis-sim-banner.jpg', logo: 'assets/crisis-sim/logo.png',
         thumb: 'assets/images/crisis-sim-thumb.jpg',   // imagen del banner de la portada: recortada para que el personaje quede a la derecha
-        tags: ['Serious Game (In development)', '2.5D Crisis Management Simulation', 'Unreal Engine 5'],
+        tags: ['Game (In development)', '2.5D Crisis Management Simulation', 'Unreal Engine 5'],
         role: 'Game Designer & Developer',
         summary: 'A 2.5D serious game that puts you in charge of a crisis cabinet: gather fragmented reports, race the clock and make the calls that decide how the crisis ends.',
         dialogue: "This one started as my Final Degree Project, got Honours... and now it's being developed together with URJC!",
-        facts: [
-            ['Status', 'In development with URJC'],
-            ['Origin', 'My Final Degree Project · URJC, Madrid (2025–26)'],
-            ['Genre', 'Serious game · Crisis management simulation · 2.5D'],
-            ['Engine', 'Unreal Engine 5 (Blueprints) · Twine prototype'],
-            ['Validation', 'Survey with 113 participants'],
-            ['Award', 'Honours (Matrícula de Honor)']
+        // la memoria del TFG (en espanol), para descargar desde la ficha
+        links: [
+            { text: 'Download my TFG · PDF in Spanish', url: 'pdf/Juan%20Antonio%20Calero%20-%20TFG%20(Spanish).pdf' }
         ],
-        about: "A serious game about making critical decisions under pressure. You are the Head of Communications of a <b>crisis cabinet</b>, and nobody has the full picture: every report reaches you in pieces, through people who each want something different. There are no right answers, only trade-offs, so the goal is to contain the damage before the deadline.<br><br>The first case is a <b>music festival</b> on its opening day. Hundreds of people bought fake tickets on a scam website, the turnstiles collapse and a crowd full of families builds up at the gates.",
+        facts: [
+            ['Genre', 'Serious game · Crisis management simulation · 2.5D'],
+            ['Engine', 'Unreal Engine 5 (Blueprints)'],
+            ['Team', 'Solo developer'],
+            ['Platform', 'PC'],
+            ['My roles', 'Game Designer · Developer'],
+            ['Context', 'Serious game created from my Final Degree Project: <i>"Design and Development of a Video Game Focused on Problem-Solving and Decision-Making in Crisis Situations"</i>'],
+            ['Extra', 'Part of a research project with URJC (Universidad Rey Juan Carlos)']
+        ],
+        about: "A serious game about making critical decisions under pressure. The gameplay tries to convey the atmosphere of a crisis environment: through a series of questions and actions, you try to contain the damage before the situation spirals out of control.<br><br>The game uses a set of mechanics to portray different cases, each with its own approach, but the core ones are:",
         aboutPoints: [
-            '<b>Talk</b>: each character only knows part of the story and has their own idea of how to solve it.',
-            '<b>Race the clock</b>: every conversation costs time, so you can never hear every version.',
-            '<b>Take notes</b>: the key facts you uncover are saved automatically in your notebook.',
-            '<b>Decide</b>: one final call per problem, and you live with the consequences.'
+            '<b>Talk</b> to each character to learn what they know about the current issue.',
+            '<b>Manage your time</b> and decide where you want to spend it.',
+            '<b>Take notes</b> of the most relevant information.',
+            '<b>Make your call</b> on the problem and carry on with the consequences.'
         ],
         contributions: [
             {
                 role: 'Game Design',
                 bullets: true,
-                intro: 'I designed the whole game, from the model behind the crisis to the script of the first case.',
+                intro: 'I designed the whole game: the model behind every crisis, the mechanics and the narrative structure of its cases.',
                 points: [
                     '<b>Crisis framework</b>: a structure meant to work for any crisis, built on three hidden resources, characters who act as pressure points and a story split into milestones of detection, decision and resolution.',
-                    '<b>Three opposed characters</b>: a pragmatic one who puts safety first, a humanist who cares about the crowd and a corporate one who protects the reputation of the event.',
+                    '<b>Opposed characters</b>: in every case, the people around you have clashing priorities (safety, people or reputation), so each conversation pulls you in a different direction.',
                     '<b>Accessible by design</b>: simple mechanics and a limited amount of information, as many of its players may not play video games regularly.',
                     '<b>Early testing</b>: I built a playable narrative prototype in Twine to check the time pressure and the decision trees before moving to Unreal.'
                 ],
@@ -346,19 +362,6 @@ const projects = [
                         ]
                     }
                 ]
-            },
-            {
-                role: 'Research & validation',
-                bullets: true,
-                points: [
-                    'Analysed how other games handle crises and moral decisions, such as <b>Papers, Please</b>, <b>The Republia Times</b> and <b>Headliner: NoviNews</b>.',
-                    'Ran a survey with <b>113 participants</b> of different ages and gaming habits to check whether games are a good medium for this kind of experience.'
-                ],
-                highlights: [
-                    ['77.9%', 'see video games as more than entertainment.'],
-                    ['63.9%', 'find them better than other media for empathising with a story.'],
-                    ['58.4%', 'think they convey the pressure of moral dilemmas well.']
-                ]
             }
         ]
     },
@@ -368,6 +371,13 @@ const projects = [
         tags: ['Hackathon 11 · 2nd best game award', 'Local Coop Experience', 'Godot'],
         summary: 'Local coop mini game experience about sightseeing and taking photos!',
         dialogue: "A local co-op photo adventure. My team won 2nd best game at Madrid Hackathon 11 with it!",
+        // datos provisionales: faltan equipo, plataforma, duracion y mis roles
+        facts: [
+            ['Genre', 'Local co-op experience'],
+            ['Engine', 'Godot'],
+            ['Context', 'Game developed for Madrid Hackathon 11'],
+            ['Result', '2nd best game award']
+        ],
         details: ''
     },
     {
@@ -376,6 +386,11 @@ const projects = [
         tags: ['Game', 'Educational & Resource management', 'Unity'],
         summary: 'Educational strategic puzzle game about excentric characters exploring an island!',
         dialogue: "An educational puzzle game full of eccentric island explorers. A classic of the shop!",
+        // datos provisionales: faltan equipo, plataforma, duracion, mis roles y contexto
+        facts: [
+            ['Genre', 'Educational · Resource management · Puzzle'],
+            ['Engine', 'Unity']
+        ],
         details: ''
     },
     {
@@ -387,9 +402,10 @@ const projects = [
         summary: 'Smaller works that are not a single project: interfaces, HUDs and game concepts.',
         dialogue: "A bit of everything: interfaces, HUDs and game concepts I've worked on outside my main projects.",
         facts: [
-            ['Studio', 'Kumiho Esports'],
-            ['Dates', 'Jun 2024 – Sep 2024'],
-            ['Roles', 'Game Designer · UI Designer · 2D Artist'],
+            ['Team', 'Kumiho Esports'],
+            ['Development', 'Jun 2024 – Sep 2024'],
+            ['My roles', 'Game Designer · UI Designer · 2D Artist'],
+            ['Context', 'Projects made at the studio: Nexus Legends and Nine Tails'],
             ['Location', 'Madrid, on-site']
         ],
         aboutTitle: 'About',

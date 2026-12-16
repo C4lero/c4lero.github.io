@@ -18,7 +18,8 @@ Cada push a `main` actualiza la web.
   - `vault`: diálogo de la vista con todos los proyectos.
 - `assets/<proyecto>/`: imágenes de cada proyecto (`dorothy`, `diescend`, `guard-my-hive`...),
   `assets/logos`, `assets/images`.
-- `pdf/`: los dos CV (Designer y Producer). Los PDF `*MEMORIA*` están en `.gitignore`: no subirlos.
+- `pdf/`: los dos CV (Designer y Producer) y la memoria del TFG que se descarga desde la ficha de Crisis Sim
+  (`Juan Antonio Calero - TFG (Spanish).pdf`). El resto de material del TFG (`assets/crisis-sim-game/`, `*Memoria*`) está en `.gitignore`: no subirlo.
 
 ## Estilo
 
