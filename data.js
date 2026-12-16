@@ -147,7 +147,7 @@ const projects = [
         banner: 'assets/images/diescend-banner.jpg', logo: 'assets/images/diescend-logo.png',
         heroLogo: 'assets/diescend/brand-logo.png',   // logo grande (con la torre de dados) solo para la cabecera de la ficha
         // mismo esquema de etiquetas que Dorothy's Job: tipo de proyecto · genero · motor
-        tags: ['Roguelike Dice Strategy', 'Godot'],   // sin etiqueta de jam: ya lo indica el sello amarillo
+        tags: ['Game Jam', 'Roguelike Dice Strategy', 'Godot'],
         jam: 'GMTK Game Jam 2026',   // proyecto de jam: sale un sello en la ficha y "JAM" en los banners
         summary: 'Descend the tower betting on dice battles and beating members of your old mafia gang.',
         dialogue: "Dice, a tower and an old mafia gang. I made it for GMTK Jam and it got into the top 1000 of 10.6k entries!",
