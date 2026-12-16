@@ -256,8 +256,7 @@ const projects = [
         contributions: [
             {
                 role: 'My work on the project',
-                // bullets: true = cada rol como punto con flecha; <b class="sec"> = rol secundario (flecha en azul en vez de rojo)
-                bullets: true,
+                // cada punto lleva flecha roja; <b class="sec"> = rol secundario (flecha en azul en vez de rojo)
                 points: [
                     "<b>Producer</b>, throughout the whole development since the game concept. I'm in charge of the organisational side of both the project and the studio: I build and maintain the timelines, budgets and deadlines, break the work down into tasks and keep everything tracked and documented with Excel, Asana, ClickUp and Notion.",
                     '<b class="sec">UX Designer & UI Artist</b>: the interface of the game and its accessibility.',
@@ -304,9 +303,9 @@ const projects = [
         role: 'Game Designer & Developer',
         summary: 'A 2.5D serious game that puts you in charge of a crisis cabinet: gather fragmented reports, race the clock and make the calls that decide how the crisis ends.',
         dialogue: "This one started as my Final Degree Project, got Honours... and now it's being developed together with URJC!",
-        // la memoria del TFG (en espanol), para descargar desde la ficha
+        // la memoria del TFG (en espanol), para descargar desde la ficha. inAbout: boton al final de "About the game"
         links: [
-            { text: 'Download my TFG · PDF in Spanish', url: 'pdf/Juan%20Antonio%20Calero%20-%20TFG%20(Spanish).pdf' }
+            { text: 'Download my TFG · PDF in Spanish', url: 'pdf/Juan%20Antonio%20Calero%20-%20TFG%20(Spanish).pdf', inAbout: true, download: true }
         ],
         facts: [
             ['Genre', 'Serious game · Crisis management simulation · 2.5D'],
@@ -315,7 +314,7 @@ const projects = [
             ['Platform', 'PC'],
             ['My roles', 'Game Designer · Developer'],
             ['Context', 'Serious game created from my Final Degree Project: <i>"Design and Development of a Video Game Focused on Problem-Solving and Decision-Making in Crisis Situations"</i>'],
-            ['Extra', 'Part of a research project with URJC (Universidad Rey Juan Carlos)']
+            ['Extra', 'Part of a research project with URJC']
         ],
         about: "A serious game about making critical decisions under pressure. The gameplay tries to convey the atmosphere of a crisis environment: through a series of questions and actions, you try to contain the damage before the situation spirals out of control.<br><br>The game uses a set of mechanics to portray different cases, each with its own approach, but the core ones are:",
         aboutPoints: [
@@ -327,7 +326,6 @@ const projects = [
         contributions: [
             {
                 role: 'Game Design',
-                bullets: true,
                 intro: 'I designed the whole game: the model behind every crisis, the mechanics and the narrative structure of its cases.',
                 points: [
                     '<b>Crisis framework</b>: a structure meant to work for any crisis, built on three hidden resources, characters who act as pressure points and a story split into milestones of detection, decision and resolution.',
@@ -343,7 +341,6 @@ const projects = [
             },
             {
                 role: 'Development · Unreal Engine 5',
-                bullets: true,
                 points: [
                     '<b>Architecture</b>: decoupled Blueprints, with the global state of the crisis (time, tension and notes) centralised in a GameInstance.',
                     '<b>Dialogue system</b>: branching conversations stored in data tables, where each line carries its own time cost, effect on the meter and note for the notebook.',

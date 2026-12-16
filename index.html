@@ -271,6 +271,15 @@
         .featured.tall .logo { height: 96px; }
         .featured.tall .role-line { font-size: 17px; }
         .featured.tall .role-line small { font-size: 14px; }
+        /* vista con todos los proyectos: solo año, genero · motor y el logo grande en el centro */
+        .featured.tall .f-tags { position: absolute; z-index: 2; top: 12px; left: 54px; right: 80px; font-family: var(--ui); font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--hl);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 2px 2px 0 var(--ink); }
+        .featured.tall .info { top: 34px; }
+        .featured.tall .f-head { flex: 1; min-height: 0; justify-content: center; align-items: center; }
+        .featured.tall .logo { height: 100%; max-height: 150px; max-width: 80%; object-position: center; }
+        .shelf-full .banner.big .b-txt { justify-content: flex-start; padding: 8px 0; }
+        .shelf-full .banner.big .b-center { flex: 1; min-height: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+        .shelf-full .banner.big .b-center .b-logo { height: 100%; max-height: 64px; max-width: 78%; object-position: center; }
         .stats { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 6px; }
         .stat { background: var(--paper); color: var(--ink); padding: 4px 6px 3px; transform: skewX(-8deg); line-height: 1; }
         .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; transform: skewX(8deg); }
@@ -553,6 +562,7 @@
         .about-points { display: grid; gap: 7px; margin: 0 0 14px; }
         .about-points li { position: relative; padding-left: 20px; }
         .about-points li::before { content: '▸'; position: absolute; left: 2px; top: 0; color: var(--accent); }
+        .about-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 22px; padding-left: 6px; }
         .d-h { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 22px 0 12px; display: flex; align-items: center; gap: 12px; }
         .d-h:first-child { margin-top: 0; }
         .d-h::after { content: ''; flex: 1; height: 4px; background: linear-gradient(90deg, var(--accent), transparent); transform: skewX(-30deg); }
@@ -1333,11 +1343,12 @@
                     <img class="bg" src="${feat.banner}" alt="">
                     <div class="shade"></div>
                     <span class="year tag tag-paper"><span>${feat.year}</span></span>
+                    ${cls === 'tall' ? `<span class="f-tags">${feat.tags.slice(-2).join(' · ')}</span>` : ''}
                     <span class="b-kind k-featured"><span><i class="fa-solid fa-star"></i> Featured</span></span>
                     <div class="info">
                         <div class="f-head">
                             ${feat.logo ? `<img class="logo" src="${feat.logo}" alt="${feat.title}">` : `<span class="display" style="font-size:28px">${feat.title}</span>`}
-                            <span class="role-line">${feat.role || ''}<small>${feat.tags[feat.tags.length - 1]}</small></span>
+                            ${cls === 'tall' ? '' : `<span class="role-line">${feat.role || ''}<small>${feat.tags[feat.tags.length - 1]}</small></span>`}
                         </div>
                         ${stats ? `<div class="stats" style="--n:${feat.stats.length}">${stats}</div>` : ''}
                     </div>
@@ -1356,7 +1367,7 @@
                     <span class="b-kind k-${kind}"><span>${kind}</span></span>
                     <div class="b-txt">
                         ${big
-                            ? `<span class="b-meta">${year}<span class="b-tags">${p.tags.slice(-2).join(' · ')}</span></span>${name}<p>${p.summary}</p>`
+                            ? `<span class="b-meta">${year}<span class="b-tags">${p.tags.slice(-2).join(' · ')}</span></span><span class="b-center">${name}</span>`
                             : `${name}<span class="b-meta">${year}</span>`}
                     </div>
                     <i class="fa-solid fa-chevron-right b-go"></i>
@@ -1376,7 +1387,6 @@
                 <div>
                     <div class="shelf-title">Featured</div>
                     ${featuredCard('tall')}
-                    <p style="font-size:13.5px;line-height:1.45;margin:10px 0 0">${feat.summary}</p>
                 </div>
                 <div>
                     <div class="shelf-title">More games</div>
@@ -1643,7 +1653,10 @@
             const facts = (p.facts || [['Genre', p.tags[1]], ['Engine', p.tags[2]], ['Context', p.tags[0]]]).filter(f => f[1])
                 .map((f, i) => [f, i]).sort((a, b) => rank(a[0][0]) - rank(b[0][0]) || a[1] - b[1]).map(x => x[0]);
             const stats = (p.stats || []).map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
-            const links = (p.links || []).map(l => `<a class="btn-link" href="${l.url}" target="_blank" rel="noopener">${l.text} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`).join('');
+            // inAbout: el boton va al final del bloque "About the game" en vez de en la columna lateral
+            const linkBtn = l => `<a class="btn-link" href="${l.url}" target="_blank" rel="noopener">${l.text} <i class="fa-solid ${l.download ? 'fa-download' : 'fa-arrow-up-right-from-square'}"></i></a>`;
+            const links = (p.links || []).filter(l => !l.inAbout).map(linkBtn).join('');
+            const aboutLinks = (p.links || []).filter(l => l.inAbout).map(linkBtn).join('');
             // cifras + datos rapidos: en la columna lateral o, si hay video, en una franja arriba de la columna principal
             // (con video la franja va sin las cifras grandes: ya salen en los datos de al lado)
             const factBar = `<div class="d-factbar"><dl class="d-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
@@ -1668,7 +1681,7 @@
                 <section class="contrib">
                     <h4>${c.role}</h4>
                     ${c.intro ? `<p class="c-intro">${c.intro}</p>` : ''}
-                    <ul${c.bullets ? ' class="c-bullets"' : ''}>${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
+                    <ul class="c-bullets">${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
                     ${p.shotsFirst && shots ? `<div class="c-group"><h6>Final game screenshots</h6><div class="shots ${shotsCls}">${shots}</div></div>` : ''}
                     ${c.video ? `<div class="c-group"><h6>${c.video.title || 'Video'}</h6><div class="c-video">${ytLazy(c.video.id, c.video.title || p.title)}${c.video.caption ? `<p class="c-video-cap">${c.video.caption}</p>` : ''}</div></div>` : ''}
                     ${c.images ? shotGrid(c.images) : ''}
@@ -1707,7 +1720,7 @@
                 <div class="d-grid ${p.youtube ? 'has-video' : 'no-video'}">
                     <div class="d-main">
                         ${factBar}
-                        ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>${p.aboutPoints ? `<ul class="about-points">${p.aboutPoints.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}` : (p.details || '')}
+                        ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>${p.aboutPoints ? `<ul class="about-points">${p.aboutPoints.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${aboutLinks ? `<div class="about-links">${aboutLinks}</div>` : ''}` : (p.details || '')}
                         ${contribs}
                         ${shots && !p.shotsFirst ? `<h3 class="d-h">Final game screenshots</h3><div class="shots ${shotsCls}">${shots}</div>` : ''}
                         ${!p.about && !p.details && !contribs ? `<p class="d-soon">A full write-up of this project is coming soon.</p>` : ''}
