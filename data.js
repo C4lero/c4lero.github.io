@@ -36,8 +36,7 @@ const projects = [
             ['Development', '10 months'],
             ['My roles', 'Mechanics Designer · Producer · UI Artist'],
             ['Context', 'Game created from scratch'],
-            ['Steam launch', '34,600+ units distributed · 550+ wishlists in a 4-week pre-launch campaign'],
-            ['Reviews', '84% positive on Steam']
+            ['Extra', 'Steam launch: 34,600+ units distributed · 550+ wishlists in a 4-week pre-launch campaign<br>Reviews: 84% positive on Steam']
         ],
         about: "Dorothy's Job is a fast-paced isometric twin-stick shooter starring Dorothy, a buff maid tasked with maintaining a Dark Lord's mansion. Master a high-stakes gameplay loop that forces you to balance heavy-duty cleaning with intense combat, all while racing against time. The game uses procedural level generation to keep every run different.<br><br>It is <b>the first game made by Bola 13 Studios</b>, and we took it the whole way: from the selection process where the idea was chosen among several pitches, through pre-production and a 10-month development, to its final launch on Steam.",
         // contributions: lo que hice en cada rol
@@ -163,8 +162,7 @@ const projects = [
             ['Development', '96 hours (July 22 – 26, 2026)'],
             ['My roles', 'Game Designer · Producer'],
             ['Context', 'Game developed for GMTK Game Jam 2026'],
-            ['Theme', '"Count Down"'],
-            ['Result', 'Top 1000 out of 10,600+ entries']
+            ['Extra', 'Jam theme: "Count Down"<br>Result: Top 1000 out of 10,600+ entries']
         ],
         about: "Diescend is a roguelike dice duel built around the jam's theme, <b>Count Down</b>. You play a former high-ranking member of a mafia that burned down your house and your family, and you return to their tower months later, very much alive.<br><br>Floor by floor you descend, facing your old comrades at the table: before each clash you bet on whether your die will win or lose, and every successful bet counts your dice down. The first to run out of dice wins. Major Arcana tarot cards twist the rules of every match, a revolver settles the disputes and, as the mafia's motto goes, <i>\"Fortune is a sore loser\"</i>.",
         // proyecto de jam: un solo bloque con lo que hice, sin separar por roles
