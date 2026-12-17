@@ -498,7 +498,7 @@ const projects = [
         // Cosas sueltas que no son un unico proyecto. Sin "banner" ni logo: fondo de trama y el titulo en texto.
         // Sin "year": no sale la fecha. shelfTags: el texto de arriba del banner en la vista de todos los proyectos.
         // subs: los trabajos que salen como submenu (banners finos) dentro de la ficha; cada uno es un proyecto con parent: 'misc'.
-        id: 'misc', kind: 'misc', title: 'UI/UX Work & Other Work', subtitle: 'Various works',
+        id: 'misc', kind: 'misc', title: 'UI/UX & Other Work', subtitle: 'Various works',
         tags: ['UI/UX', 'Game concepts', 'Documentation'],
         shelfTags: 'UI/UX · Game concepts · Documentation',
         summary: 'Smaller works that are not a single project: interfaces, HUDs and game concepts.',

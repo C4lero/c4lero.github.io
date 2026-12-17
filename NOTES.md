@@ -31,7 +31,7 @@ Cada push a `main` actualiza la web.
 ## Estado / pendiente (a 4 dic 2026)
 
 - Proyectos en `data.js`: Dorothy's Job (destacado), Diescend, Guard My Hive, Crisis Sim Game,
-  Ready, Steadicam!, Walking Time, UI/UX Work & Other Work (antes Miscellaneous; id 'misc') y el enlace a itch.io.
+  Ready, Steadicam!, Walking Time, UI/UX & Other Work (antes Miscellaneous; id 'misc') y el enlace a itch.io.
 - Últimas fichas trabajadas a fondo: Dorothy's Job y Diescend (con visor de imágenes en la página).
 - **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
   datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My work on the project" que solo menciona los tres roles. Nada de
