@@ -569,6 +569,48 @@
         .about-points li { position: relative; padding-left: 20px; }
         .about-points li::before { content: '▸'; position: absolute; left: 2px; top: 0; color: var(--accent); }
         .about-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 22px; padding-left: 6px; }
+        .end-links { margin: 28px 0 6px; }
+        /* submenu (Miscellaneous): banners finos, uno por trabajo */
+        .sub-menu { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 26px; }
+        .d-main { min-width: 0; }   /* que el texto de una linea del submenu no ensanche la columna en movil */
+        .sub-banner { position: relative; display: flex; align-items: center; gap: 18px; height: 78px; padding: 0 56px 0 18px; overflow: hidden;
+            border: 3px solid var(--ink); border-left: 10px solid var(--pop); background: var(--ink); color: var(--paper); text-decoration: none;
+            transition: transform .2s var(--ease-snap), box-shadow .2s; }
+        .sub-banner:hover, .sub-banner:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent); outline: none; }
+        .sub-banner .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform .5s var(--ease-out); }
+        .sub-banner:hover .bg { transform: scale(1.05); }
+        .sub-banner .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.75) 55%, rgba(10,10,12,.25) 100%); }
+        .sub-banner .sb-name, .sub-banner .sb-info { position: relative; z-index: 1; }
+        .sub-banner .sb-name { flex: 0 0 170px; height: 54px; display: flex; align-items: center; }
+        .sub-banner .sb-name img { max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(2px 2px 0 var(--ink)); }
+        .sub-banner .sb-name b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase; text-shadow: 3px 3px 0 var(--accent); }
+        /* una sola linea por trabajo (subLine en data.js): año, tipo de trabajo y de que va */
+        .sub-banner .sb-info { min-width: 0; font-family: var(--ui); font-weight: 800; font-size: 15px; line-height: 1.25; text-transform: uppercase; letter-spacing: .04em; color: var(--hl); }
+        .sub-banner .b-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 1; background: var(--paper); color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; font-size: 12px; }
+        .sub-banner:hover .b-go { background: var(--accent); }
+        .sub-back { font-family: var(--ui); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); background: var(--pop);
+            border: 2px solid var(--ink); padding: 5px 12px 4px; margin: 0 0 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+        .sub-back:hover { background: var(--hl); }
+        /* tarjeta roja de las fichas en modo galeria: proyecto, trabajo hecho y contexto */
+        .mini-card { display: inline-grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 22px; padding: 12px 18px 11px;
+            background: var(--accent); color: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transform: rotate(-.6deg); max-width: 100%; }
+        .mini-card dt { font-family: var(--ui); font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); align-self: center; }
+        .mini-card dd { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
+        .g-intro { margin: -2px 0 12px; color: #c3c6d2; }
+        .sub-back { display: block; width: max-content; }
+        .g-board { margin: 0 0 34px; }   /* cada lamina de la galeria, separada de la siguiente */
+        .g-board figcaption { font-size: 14.5px; line-height: 1.5; color: #c3c6d2; margin-top: 12px; }
+        @media (max-width: 600px) {
+            .sub-banner { height: auto; min-height: 78px; padding: 10px 48px 10px 12px; gap: 12px; }
+            .sub-banner .sb-name { flex-basis: 96px; height: 40px; }
+            .sub-banner .sb-name b { font-size: 22px; }
+            .sub-banner .sb-info { font-size: 12.5px; }
+        }
+        /* banner sin logo (Miscellaneous): titulo grande en texto con su subtitulo en una cinta */
+        .banner .b-title { display: flex; flex-direction: column; align-items: center; gap: 4px; overflow: visible; white-space: normal; }
+        .shelf-full .banner.big .b-title { font-size: 40px; letter-spacing: .01em; text-transform: uppercase; text-shadow: 3px 3px 0 var(--accent); transform: skewX(-6deg); }
+        .banner .b-title small { font-family: var(--ui); font-weight: 900; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-shadow: none;
+            background: var(--ink); color: var(--paper); border: 2px solid var(--pop); padding: 2px 10px 1px; }
         .d-h { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 22px 0 12px; display: flex; align-items: center; gap: 12px; }
         .d-h:first-child { margin-top: 0; }
         .d-h::after { content: ''; flex: 1; height: 4px; background: linear-gradient(90deg, var(--accent), transparent); transform: skewX(-30deg); }
@@ -1345,7 +1387,7 @@
         function renderShelf() {
             const feat = projects.find(p => p.featured) || projects[0];
             // los enlaces externos (itch.io) van en la cabecera, no en la estanteria
-            const rest = projects.filter(p => p !== feat && !p.external);
+            const rest = projects.filter(p => p !== feat && !p.external && !p.parent);   // parent: trabajos que van dentro de otra ficha (submenu de Misc)
             // en la portada solo se ven los primeros (orden de data.js); el resto, en la vista grande con "More projects"
             const SHELF_SHOWN = 3;
             const stats = (feat.stats || []).map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
@@ -1368,9 +1410,10 @@
             // banner estilo Project Vault: imagen de fondo, degradado y el LOGO del juego
             // (si un juego no tiene logo en data.js, se muestra su titulo en texto)
             const banner = (p, big) => {
-                const name = p.logo ? `<img class="b-logo ${p.squareLogo ? 'square' : ''}" src="${p.logo}" alt="${p.title}"${p.logoZoom ? ` style="--lz:${p.logoZoom}"` : ''}>` : `<h4>${p.title}</h4>`;
+                const name = p.logo ? `<img class="b-logo ${p.squareLogo ? 'square' : ''}" src="${p.logo}" alt="${p.title}"${p.logoZoom ? ` style="--lz:${p.logoZoom}"` : ''}>`
+                    : `<h4 class="b-title">${p.title}${p.subtitle ? `<small>${p.subtitle}</small>` : ''}</h4>`;   // sin logo: titulo en texto (y subtitulo)
                 // la fecha y, si esta en desarrollo, la etiqueta de obra justo debajo
-                const year = `<span class="b-year"><span class="tag tag-paper"><span>${p.year}</span></span>${p.dev ? '<span class="tag tag-dev" title="In development"><span>In dev</span></span>' : ''}</span>`;
+                const year = `<span class="b-year">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${p.dev ? '<span class="tag tag-dev" title="In development"><span>In dev</span></span>' : ''}</span>`;
                 const kind = p.kind || 'game';
                 return `
                 <a class="banner has-kind ${p.dev ? 'has-dev' : ''} ${big ? 'big' : ''}" ${itemAttrs(p)}>
@@ -1379,7 +1422,7 @@
                     <span class="b-kind k-${kind}"><span>${kind}</span></span>
                     <div class="b-txt">
                         ${big
-                            ? `<span class="b-meta">${year}<span class="b-tags">${p.tags.slice(-2).join(' · ')}</span></span><span class="b-center">${name}</span>`
+                            ? `<span class="b-meta">${year}<span class="b-tags">${p.shelfTags || p.tags.slice(-2).join(' · ')}</span></span><span class="b-center">${name}</span>`
                             : `${name}<span class="b-meta">${year}</span>`}
                     </div>
                     <i class="fa-solid fa-chevron-right b-go"></i>
@@ -1662,16 +1705,32 @@
             // (mismo orden en todas las fichas: primero los comunes de FACT_ORDER y luego el resto, tal cual)
             const FACT_ORDER = ['Genre', 'Engine', 'Team', 'Platform', 'Development', 'My roles', 'Context'];
             const rank = k => { const i = FACT_ORDER.indexOf(k); return i < 0 ? FACT_ORDER.length : i; };
-            const facts = (p.facts || [['Genre', p.tags[1]], ['Engine', p.tags[2]], ['Context', p.tags[0]]]).filter(f => f[1])
+            const facts = (p.facts || (p.subs ? [] : [['Genre', p.tags[1]], ['Engine', p.tags[2]], ['Context', p.tags[0]]])).filter(f => f[1])
                 .map((f, i) => [f, i]).sort((a, b) => rank(a[0][0]) - rank(b[0][0]) || a[1] - b[1]).map(x => x[0]);
             const stats = (p.stats || []).map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
-            // inAbout: el boton va al final del bloque "About the game" en vez de en la columna lateral
+            // inAbout: el boton va al final del bloque "About the game"; atEnd: al final de toda la ficha; si no, en la columna lateral
             const linkBtn = l => `<a class="btn-link" href="${l.url}" target="_blank" rel="noopener">${l.text} <i class="fa-solid ${l.download ? 'fa-download' : 'fa-arrow-up-right-from-square'}"></i></a>`;
-            const links = (p.links || []).filter(l => !l.inAbout).map(linkBtn).join('');
+            const links = (p.links || []).filter(l => !l.inAbout && !l.atEnd).map(linkBtn).join('');
             const aboutLinks = (p.links || []).filter(l => l.inAbout).map(linkBtn).join('');
+            const endLinks = (p.links || []).filter(l => l.atEnd).map(linkBtn).join('');
             // cifras + datos rapidos: en la columna lateral o, si hay video, en una franja arriba de la columna principal
             // (con video la franja va sin las cifras grandes: ya salen en los datos de al lado)
-            const factBar = `<div class="d-factbar"><dl class="d-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
+            const factBar = facts.length ? `<div class="d-factbar"><dl class="d-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>` : '';
+            // subs: submenu de banners finos con los trabajos que van dentro de esta ficha (Miscellaneous)
+            const subMenu = (p.subs || []).map(id => projects.find(x => x.id === id)).filter(Boolean).map(s => `
+                <a class="sub-banner" href="#${s.id}" onclick="openProject('${s.id}', event)" onmouseenter="sayProject('${s.id}')" onfocus="sayProject('${s.id}')">
+                    ${bannerImg(s, "bg")}<div class="shade"></div>
+                    <span class="sb-name">${s.logo ? `<img src="${s.logo}" alt="${s.title}">` : `<b>${s.title}</b>`}</span>
+                    <span class="sb-info">${s.subLine || [s.year, ...s.tags.slice(-2)].filter(Boolean).join(' · ')}</span>
+                    <i class="fa-solid fa-chevron-right b-go"></i>
+                </a>`).join('');
+            // card + gallery: fichas en modo galeria (trabajos de Miscellaneous). En vez de la franja de datos, una tarjeta
+            // roja pequena (proyecto, trabajo hecho, contexto); despues el contexto y las galerias, explicadas con los pies de foto
+            const miniCard = p.card ? `<dl class="mini-card">${p.card.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
+            const gallery = () => (p.gallery || []).map(g => `${g.title ? `<h3 class="d-h">${g.title}</h3>` : ''}${g.intro ? `<p class="g-intro">${g.intro}</p>` : ''}<div class="c-group g-board">${grpBody(g)}</div>`).join('');
+            // parent: trabajo dentro de otra ficha; boton para volver a ella
+            const parent = p.parent && projects.find(x => x.id === p.parent);
+            const parentBack = parent ? `<button class="sub-back" onclick="openProject('${parent.id}', event)"><i class="fa-solid fa-arrow-left"></i> ${parent.title}</button>` : '';
             // cada captura puede ser una ruta o { src, caption } si lleva pie de imagen
             const shots = (p.screenshots || []).map(s => {
                 const o = typeof s === 'string' ? { src: s } : s;
@@ -1731,20 +1790,25 @@
                             ${p.award ? `<span class="jam-stamp award-stamp"><i class="fa-solid fa-trophy"></i><b>${p.award}</b></span>` : ''}
                             ${p.steam ? `<span class="jam-stamp steam-stamp"><i class="fa-brands fa-steam"></i><span><b>Out on Steam</b>${p.steam}</span></span>` : ''}
                         </div>
-                        <div class="d-meta"><span class="tag tag-paper"><span>${p.year}</span></span>${p.tags.map((t, i) => `<span class="tag ${tagCls[i % 2]}"><span>${t}</span></span>`).join('')}</div>
+                        <div class="d-meta">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${p.tags.map((t, i) => `<span class="tag ${tagCls[i % 2]}"><span>${t}</span></span>`).join('')}</div>
                     </div>
                 </header>
                 <div class="d-grid ${p.youtube ? 'has-video' : 'no-video'}">
                     <div class="d-main">
-                        ${factBar}
+                        ${parentBack}
+                        ${p.card ? miniCard : factBar}
                         ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>${p.aboutPoints ? `<ul class="about-points">${p.aboutPoints.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${aboutLinks ? `<div class="about-links">${aboutLinks}</div>` : ''}` : (p.details || '')}
+                        ${subMenu ? `<h3 class="d-h">Pick a work</h3><div class="sub-menu">${subMenu}</div>` : ''}
+                        ${p.gallery ? `<h3 class="d-h">${p.galleryTitle || "Gallery"}</h3>${gallery()}` : ""}
                         ${contribs}
                         ${shots && !p.shotsFirst ? `<h3 class="d-h">Final game screenshots</h3><div class="shots ${shotsCls}">${shots}</div>` : ''}
                         ${!p.about && !p.details && !contribs ? `<p class="d-soon">A full write-up of this project is coming soon.</p>` : ''}
+                        ${endLinks ? `<div class="about-links end-links">${endLinks}</div>` : ''}
                     </div>
                     <aside class="d-side">
                         ${p.youtube ? `<div class="d-video">${ytPlayer(p.youtube, p.title)}<span class="cap"><i class="fa-brands fa-youtube"></i> ${p.youtubeLabel || 'Trailer'}</span></div>` : ''}
                         ${links ? `<div class="d-links">${links}</div>` : ''}
+                        ${parent ? `<button class="back-mini" onclick="openProject('${parent.id}', event)"><i class="fa-solid fa-arrow-left"></i> Back to ${parent.title}</button>` : ''}
                         <button class="back-mini" onclick="openVault(event)"><i class="fa-solid fa-grip"></i> All projects</button>
                     </aside>
                 </div>`;
@@ -1777,10 +1841,10 @@
 
             const html = `
                 <header class="vault-head"><span class="tag tag-accent"><span>All my projects</span></span><h2 class="d-title">Project Vault</h2></header>
-                <div class="vault-grid">${projects.map(p => {
+                <div class="vault-grid">${projects.filter(p => !p.parent).map(p => {
                 const open = p.external ? `<a class="proj-card" href="${p.external}" target="_blank" rel="noopener">` : `<button class="proj-card" onclick="openProject('${p.id}', event)">`;
                 return `${open}${bannerImg(p, "")}<div class="shade"></div>
-                    <span class="tag tag-paper" style="position:absolute;top:10px;left:10px"><span>${p.year}</span></span>
+                    ${p.year ? `<span class="tag tag-paper" style="position:absolute;top:10px;left:10px"><span>${p.year}</span></span>` : ''}
                     <div class="txt"><h3>${p.title}</h3><p>${p.summary}</p></div>${p.external ? '</a>' : '</button>'}`;
             }).join('')}</div>`;
             showPanel(html, vault.dialogue, 'vault');

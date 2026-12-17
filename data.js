@@ -304,9 +304,9 @@ const projects = [
         role: 'Game Designer & Developer',
         summary: 'A 2.5D serious game that puts you in charge of a crisis cabinet: gather fragmented reports, race the clock and make the calls that decide how the crisis ends.',
         dialogue: "This one started as my Final Degree Project, got Honours... and now it's being developed together with URJC!",
-        // la memoria del TFG (en espanol), para descargar desde la ficha. inAbout: boton al final de "About the game"
+        // la memoria del TFG (en espanol), para descargar desde la ficha. atEnd: boton al final de la ficha
         links: [
-            { text: 'Download my TFG · PDF in Spanish', url: 'pdf/Juan%20Antonio%20Calero%20-%20TFG%20(Spanish).pdf', inAbout: true, download: true }
+            { text: 'Download my TFG · PDF in Spanish', url: 'pdf/Juan%20Antonio%20Calero%20-%20TFG%20(Spanish).pdf', atEnd: true, download: true }
         ],
         facts: [
             ['Genre', 'Serious game · Crisis management simulation · 2.5D'],
@@ -495,32 +495,87 @@ const projects = [
         screenshots: ['assets/walking-time/final-1.jpg', 'assets/walking-time/final-2.jpg', 'assets/walking-time/final-3.jpg', 'assets/walking-time/final-5.jpg']
     },
     {
-        // Cosas sueltas que no son un unico proyecto. Sin "banner": se pinta un fondo de trama (con su logo encima).
-        id: 'misc', kind: 'misc', year: '2024', title: 'Miscellaneous',
-        logo: 'assets/images/misc-logo.png',
-        tags: ['Various works', 'UI/UX & game concepts', 'Kumiho Esports'],
-        role: 'Game Designer & UI Designer | 2D Artist',
+        // Cosas sueltas que no son un unico proyecto. Sin "banner" ni logo: fondo de trama y el titulo en texto.
+        // Sin "year": no sale la fecha. shelfTags: el texto de arriba del banner en la vista de todos los proyectos.
+        // subs: los trabajos que salen como submenu (banners finos) dentro de la ficha; cada uno es un proyecto con parent: 'misc'.
+        id: 'misc', kind: 'misc', title: 'Miscellaneous', subtitle: 'Various works',
+        tags: ['UI/UX', 'Game concepts', 'Documentation'],
+        shelfTags: 'UI/UX · Game concepts · Documentation',
         summary: 'Smaller works that are not a single project: interfaces, HUDs and game concepts.',
-        dialogue: "A bit of everything: interfaces, HUDs and game concepts I've worked on outside my main projects.",
+        dialogue: "A bit of everything: interfaces, HUDs and game concepts I've worked on outside my main projects. Pick one!",
+        aboutTitle: 'About',
+        about: "A collection of the smaller pieces of work I've done that don't belong to a single project: complete interface systems, early game concepts and design documentation.",
+        subs: ['nexus-legends', 'nine-tails']
+    },
+    {
+        // trabajo de Miscellaneous (parent): no sale en la estanteria, solo en el submenu de su ficha
+        id: 'nexus-legends', parent: 'misc', kind: 'misc', year: '2024', title: 'Nexus Legends',
+        banner: 'assets/misc/nexus-banner.jpg', logo: 'assets/misc/nexus-logo.png',
+        tags: ['Internship', 'UI/UX & HUD', 'Educational quiz game'],
+        // subLine: la unica linea que se ve en su banner del submenu de Miscellaneous
+        subLine: '2024 · UI/UX & HUD · Educational quiz game based on League of Legends',
+        summary: 'Complete interface, HUD and user experience of an educational quiz game based on League of Legends.',
+        dialogue: "Nexus Legends: the whole interface and HUD I designed during my internship at Kumiho.",
+        // ficha en modo galeria: tarjeta roja (card), el contexto (about) y las galerias (gallery), explicadas con los pies de foto
+        card: [
+            ['Project', 'Nexus Legends'],
+            ['Work done', 'UI/UX Designer · HUD · 2D Artist'],
+            ['Context', 'Internship at Kumiho Esports (Jun – Sep 2024)']
+        ],
+        aboutTitle: 'Project context',
+        about: "Nexus Legends was a game idea that Kumiho Esports wanted to sell, pitched as an <b>educational quiz game based on League of Legends</b>: two players take turns on a board inspired by League's map, answering questions to attack the enemy towers and using action cards, mana and their champion's ability along the way.<br><br>The game was built first and pitched afterwards, so to have everything the project needed we took both inspiration and assets directly from League of Legends. That is why the whole look of the game follows League's style. My job was the <b>complete interface, HUD and user experience</b>: from the first sketches to the pieces implemented in the game.",
+        // cada seccion es una lamina de presentacion (assets/nexus/board-*.jpg) montada a partir del material original
+        gallery: [
+            {
+                fit: true,   // Sketches & early concepts (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-01-sketches.jpg', r: 1.277, caption: 'Where the interface started: hand-drawn sheets defining the three kinds of frame (simple, target and ability) and a palette of <b>gold metal and blue/red crystal</b> that later ran through every piece. The target frame went through several versions before I defined its two uses: appearing on hover over an attackable tower and marking every tower you can attack during your turn.' }]
+            },
+            {
+                fit: true,   // HUD iterations (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-02-hud-iterations.jpg', r: 1.334, caption: 'Four passes over the in-game HUD. In the annotated versions I mapped what the player needed to read at a glance (action cards, match time, destroyed towers, mana and the champion ability) and kept regrouping it around the central score until the last version gave each team its own <b>colour and identity</b>.' }]
+            },
+            {
+                fit: true,   // Final HUD in game (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-03-final-hud.jpg', r: 1.082, caption: 'The final HUD running on the board: team banners on the sides, name plates with each player\'s active effects, score and timer at the top, the champion ability at the bottom and the mana potion on the side banner. Below, the start of a match, active effects and the main menu with the difficulty selector.' }]
+            },
+            {
+                fit: true,   // Announcement banners (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-04-banners.jpg', r: 1.363, caption: 'Banners that pop up in the middle of the screen to announce what is happening: whose turn it is, the start of a <b>Question Rush</b> (the fast round of questions), the action card you have just obtained with its effect explained, and the results panel.' }]
+            },
+            {
+                fit: true,   // Buttons & states (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-05-buttons.jpg', r: 2.139, caption: 'One shape, several states: the crystal on the left changes colour to show which team is choosing, when a button is disabled and when an answer is correct.' }]
+            },
+            {
+                fit: true,   // HUD frames & cards (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-06-frames-cards.jpg', r: 1.46, caption: 'The pieces that build the HUD: the central score frame, the champion banners for each team, the active monster frame and the player name plate, plus the icons of the action cards.' }]
+            },
+            {
+                fit: true,   // Icons & items (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-07-icons.jpg', r: 1.664, caption: 'Targets and crystals in both team colours, the mana potion, the champion portrait frame and the icons of the main menu.' }]
+            },
+            {
+                fit: true,   // Cursor exploration (el titulo va dentro de la lamina)
+                images: [{ src: 'assets/nexus/board-08-cursors.jpg', r: 1.473, caption: 'From the first arrow to the final one, adjusting its shape and its click point, plus a round cursor and a more playful version with a Poro.' }]
+            }
+        ]
+    },
+    {
+        id: 'nine-tails', parent: 'misc', kind: 'misc', year: '2024', title: 'Nine Tails',
+        tags: ['Internship', 'Game concept & documentation', 'Kumiho Esports'],
+        subLine: '2024 · Game concept & documentation · Kumiho Esports',
+        summary: 'Game concept, mechanics and documentation from scratch.',
+        dialogue: "Nine Tails: a game I planned and documented from its very first concept.",
         facts: [
             ['Team', 'Kumiho Esports'],
             ['Development', 'Jun 2024 – Sep 2024'],
-            ['My roles', 'Game Designer · UI Designer · 2D Artist'],
-            ['Context', 'Projects made at the studio: Nexus Legends and Nine Tails'],
+            ['My roles', 'Game Designer'],
+            ['Context', 'Internship at Kumiho Esports'],
             ['Location', 'Madrid, on-site']
         ],
-        aboutTitle: 'About',
-        about: "A collection of the smaller pieces of work I've done that don't belong to a single project: complete interface systems, early game concepts and design documentation.",
         contributions: [
             {
-                role: 'Nexus Legends · UI/UX Designer',
-                points: [
-                    'Designed, created and implemented the complete user interface, HUD and user experience of this educational quiz game.',
-                    'Shaped every screen around gameplay usability.'
-                ]
-            },
-            {
-                role: 'Nine Tails · Game Designer',
+                role: 'My work on the project',
                 points: [
                     'Planned and documented the game from its initial concept: core gameplay, mechanics and game loop.',
                     'Carried out a study of the scope and the resources needed for the whole project.'
