@@ -587,6 +587,9 @@
         .sub-banner .sb-name b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase; text-shadow: 3px 3px 0 var(--accent); }
         .sub-banner .sb-name { gap: 12px; }
         .sub-banner .sb-name .sb-badge { height: 40px; width: auto; flex-shrink: 0; filter: drop-shadow(2px 2px 0 var(--ink)); }   /* logo pequeno junto al titulo (Kumiho en Nine Tails) */
+        /* logoTag: etiqueta grande junto al logo (p. ej. "UI" en la ficha de la UI de Dorothy's Job, para distinguirla del juego) */
+        .logo-tag { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; color: var(--paper); background: var(--accent); padding: 4px 10px 2px; transform: skewX(-8deg) rotate(-3deg); box-shadow: 3px 3px 0 var(--ink); flex-shrink: 0; text-shadow: none !important; }
+        .logo-tag.big { font-size: 64px; padding: 6px 16px 2px; box-shadow: 5px 5px 0 var(--ink); }
         /* una sola linea por trabajo (subLine en data.js): año, tipo de trabajo y de que va */
         .sub-banner .sb-info { min-width: 0; font-family: var(--ui); font-weight: 800; font-size: 15px; line-height: 1.25; text-transform: uppercase; letter-spacing: .04em; color: var(--hl); }
         .sub-banner .b-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 1; background: var(--paper); color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; font-size: 12px; }
@@ -608,6 +611,8 @@
             .sub-banner .sb-name { flex-basis: 96px; height: 40px; }
             .sub-banner .sb-name b { font-size: 22px; }
             .sub-banner .sb-name .sb-badge { height: 28px; }
+            .sub-banner .logo-tag { font-size: 22px; padding: 3px 7px 1px; }
+            .logo-tag.big { font-size: 40px; }
             .sub-banner .sb-info { font-size: 12.5px; }
         }
         /* banner sin logo (Miscellaneous): titulo grande en texto con su subtitulo en una cinta */
@@ -924,6 +929,9 @@
             body.focus-shelf #shopkeeper .keeper-art { opacity: 0; pointer-events: none; }
             body.focus-shelf .shelf-full { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 30px; }
             body.focus-shelf .shelf-full .banners { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+            /* si el numero de banners es impar, el ultimo (UI/UX & Other Work) ocupa las dos columnas */
+            body.focus-shelf .shelf-full .banners > .banner:last-child:nth-child(odd) { grid-column: 1 / -1; height: 96px; }
+            body.focus-shelf .shelf-full .banner.big { height: 106px; }   /* algo mas bajos para que las cuatro filas quepan sin scroll */
             body.focus-shelf .featured.tall { height: 280px; }
             /* boton de la esquina en reposo: "+ READ MORE" para que se entienda que se puede ampliar */
             .card-toggle { width: auto; height: auto; padding: 8px 14px 6px 12px; display: flex; align-items: center; gap: 8px; }
@@ -1719,7 +1727,10 @@
                 .map((f, i) => [f, i]).sort((a, b) => rank(a[0][0]) - rank(b[0][0]) || a[1] - b[1]).map(x => x[0]);
             const stats = (p.stats || []).map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
             // inAbout: el boton va al final del bloque "About the game"; atEnd: al final de toda la ficha; si no, en la columna lateral
-            const linkBtn = l => `<a class="btn-link" href="${l.url}" target="_blank" rel="noopener">${l.text} <i class="fa-solid ${l.download ? 'fa-download' : 'fa-arrow-up-right-from-square'}"></i></a>`;
+            // project: enlace a otra ficha de la web (se abre aqui mismo); si no, enlace externo o descarga
+            const linkBtn = l => l.project
+                ? `<a class="btn-link" href="#${l.project}" onclick="openProject('${l.project}', event)">${l.text} <i class="fa-solid fa-arrow-right"></i></a>`
+                : `<a class="btn-link" href="${l.url}" target="_blank" rel="noopener">${l.text} <i class="fa-solid ${l.download ? 'fa-download' : 'fa-arrow-up-right-from-square'}"></i></a>`;
             const links = (p.links || []).filter(l => !l.inAbout && !l.atEnd).map(linkBtn).join('');
             const aboutLinks = (p.links || []).filter(l => l.inAbout).map(linkBtn).join('');
             const endLinks = (p.links || []).filter(l => l.atEnd).map(linkBtn).join('');
@@ -1730,7 +1741,7 @@
             const subMenu = (p.subs || []).map(id => projects.find(x => x.id === id)).filter(Boolean).map(s => `
                 <a class="sub-banner" href="#${s.id}" onclick="openProject('${s.id}', event)" onmouseenter="sayProject('${s.id}')" onfocus="sayProject('${s.id}')">
                     ${bannerImg(s, "bg")}<div class="shade"></div>
-                    <span class="sb-name">${s.logo ? `<img src="${s.logo}" alt="${s.title}">` : `<b>${s.title}</b>`}${s.nameBadge ? `<img class="sb-badge" src="${s.nameBadge}" alt="">` : ""}</span>
+                    <span class="sb-name">${s.logo ? `<img src="${s.logo}" alt="${s.title}">` : `<b>${s.title}</b>`}${s.logoTag ? `<b class="logo-tag">${s.logoTag}</b>` : ""}${s.nameBadge ? `<img class="sb-badge" src="${s.nameBadge}" alt="">` : ""}</span>
                     <span class="sb-info">${s.subLine || [s.year, ...s.tags.slice(-2)].filter(Boolean).join(' · ')}</span>
                     <i class="fa-solid fa-chevron-right b-go"></i>
                 </a>`).join('');
@@ -1771,6 +1782,7 @@
                     ${c.video ? `<div class="c-group"><h6>${c.video.title || 'Video'}</h6><div class="c-video">${ytLazy(c.video.id, c.video.title || p.title)}${c.video.caption ? `<p class="c-video-cap">${c.video.caption}</p>` : ''}</div></div>` : ''}
                     ${c.images ? shotGrid(c.images) : ''}
                     ${c.groups ? c.groups.map(grp).join('') : ''}
+                    ${c.link ? `<div class="about-links">${linkBtn(c.link)}</div>` : ""}
                     ${c.note ? `<p class="note">${c.note}</p>` : ''}
                     ${c.highlights ? `<div class="hl-grid">${c.highlights.map(([t, d]) => `<div class="hl"><b>${t}</b><span>${d}</span></div>`).join('')}</div>` : ''}
                     ${c.cut ? `<details class="cut">
@@ -1795,7 +1807,7 @@
                     <div class="shade"></div>
                     <div class="d-hero-txt">
                         <div class="d-titlerow">
-                            ${p.heroLogo || p.logo ? `<img class="d-logo d-logo-big ${p.heroLogo ? 'tall' : ''} ${p.squareLogo && !p.heroLogo ? 'square' : ''}" src="${p.heroLogo || p.logo}" alt="${p.title}">` : `<h2 class="d-title${p.funTitle ? " fun" : ""}">${p.title}</h2>`}
+                            ${p.heroLogo || p.logo ? `<img class="d-logo d-logo-big ${p.heroLogo ? 'tall' : ''} ${p.squareLogo && !p.heroLogo ? 'square' : ''}" src="${p.heroLogo || p.logo}" alt="${p.title}">` : `<h2 class="d-title${p.funTitle ? " fun" : ""}">${p.title}</h2>`}${p.logoTag ? `<span class="logo-tag big">${p.logoTag}</span>` : ""}
                             ${p.jam ? `<span class="jam-stamp"><i class="fa-solid fa-stopwatch"></i><span><b>Game Jam project</b>${p.jam}</span></span>` : ''}
                             ${p.award ? `<span class="jam-stamp award-stamp"><i class="fa-solid fa-trophy"></i><b>${p.award}</b></span>` : ''}
                             ${p.steam ? `<span class="jam-stamp steam-stamp"><i class="fa-brands fa-steam"></i><span><b>Out on Steam</b>${p.steam}</span></span>` : ''}

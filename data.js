@@ -114,17 +114,6 @@ const projects = [
                         ]
                     },
                     {
-                        title: 'Final UI art',
-                        tiles: true,
-                        images: [
-                            { src: "assets/dorothy/ui-asset-dirtiness.png", caption: 'Dirtiness bar' },
-                            { src: "assets/dorothy/ui-asset-timer-frame.png", caption: 'Timer frame' },
-                            { src: "assets/dorothy/ui-asset-loadout-frame.png", caption: 'Loadout frame' },
-                            { src: "assets/dorothy/ui-ach-1.png", caption: 'Achievement icon' },
-                            { src: "assets/dorothy/ui-ach-51.png", caption: 'Achievement icon' }
-                        ]
-                    },
-                    {
                         title: 'Screens',
                         images: [
                             { src: "assets/dorothy/ui-level-select.jpg", caption: 'Level select: grade seals, stars and locked levels.' },
@@ -136,6 +125,8 @@ const projects = [
                         ]
                     }
                 ],
+                // boton a la ficha con toda la UI del juego (dentro de UI/UX & Other Work)
+                link: { text: 'See all my UI/UX work on the game', project: 'dorothy-ui' },
                 highlights: [
                     ['HUD readability', 'Balanced the cleaning meters, health and timer so they stay clear at high speed.'],
                     ['Style cohesion', "Custom pop-art UI components matching the game's comic-book look."]
@@ -404,6 +395,45 @@ const projects = [
         shotsFirst: true
     },
     {
+        // jam de carnaval (Madrid in Game Hack Jam, 8a edicion). Logo sacado del banner de itch.io (fondo quitado)
+        id: 'serpentina', kind: 'jam', year: '2025', title: 'Serpentina',
+        banner: 'assets/images/serpentina-banner.jpg', logo: 'assets/images/serpentina-logo.png',
+        tags: ['Game Jam', 'Stealth', 'Unity'],
+        jam: 'Madrid in Game Hack Jam 2025',
+        summary: 'Stealth game about a black cat who has to steal the sardine at a carnival party!',
+        dialogue: "Serpentina: a carnival heist where a black cat steals the sardine right under the guests' noses.",
+        youtube: 'kuWbS38aE8E', youtubeLabel: 'Game intro',
+        links: [
+            { text: 'Play on itch.io', url: 'https://portaminas.itch.io/serpentina' }
+        ],
+        facts: [
+            ['Genre', 'Stealth'],
+            ['Engine', 'Unity'],
+            ['Team', 'Mochuelo Games Jam Team (5 people)'],
+            ['Platform', 'PC & browser (itch.io)'],
+            ['Development', '48 hours (February 2025)'],
+            ['My roles', 'Game Designer · Producer'],
+            ['Context', 'Game developed for the Madrid in Game & 42 Madrid Hack Jam (8th edition)'],
+            ['Extra', 'Jam theme: "Madrid Carnival"']
+        ],
+        about: "Serpentina is a stealth game set during a carnival party. You play as <b>Serpentina</b>, a black cat who has to <b>steal the sardine</b> and get back safe and sound <b>without being seen by the party guests</b>.<br><br>We went for a <b>2.5D style</b>: Serpentina and the guests are <b>2D characters</b> placed in a 3D space, and the <b>isometric point of view</b> gives the illusion of depth.",
+        contributions: [
+            {
+                role: 'What we did',
+                intro: "The jam's theme was <b>Madrid Carnival</b>, so we built the game around one of the most typical carnival traditions in Spain: <b>the Burial of the Sardine</b> (<i>El Entierro de la Sardina</i>). We turned it into a heist: instead of burying the sardine, a cat sneaks in to steal it.<br><br>As the team's designer and producer, my part of it was:",
+                points: [
+                    '<b>Game design</b>: turning the theme into a stealth game, with the cat sneaking past the party guests to steal the sardine and escape.',
+                    '<b>Production</b>: planning the tasks and coordinating the 5-person team during the jam.'
+                ]
+            }
+        ],
+        screenshots: [
+            'assets/serpentina/comic.jpg', 'assets/serpentina/gameplay-1.jpg', 'assets/serpentina/gameplay-2.jpg',
+            'assets/serpentina/defeat.jpg', 'assets/serpentina/title-miau.gif'
+        ],
+        shotsFirst: true
+    },
+    {
         id: 'walking-time', kind: 'game', year: '2024', title: 'Walking Time',
         banner: 'assets/images/walking-time-banner.jpg', logo: 'assets/images/walking-time-logo.png',
         tags: ['Game', 'Educational & Resource management', 'Unity'],
@@ -508,7 +538,84 @@ const projects = [
         dialogue: "A bit of everything: interfaces, HUDs and game concepts I've worked on outside my main projects. Pick one!",
         aboutTitle: 'About',
         about: "A collection of the smaller pieces of work I've done that don't belong to a single project: complete interface systems, early game concepts and design documentation.",
-        subs: ['nexus-legends', 'nine-tails']
+        subs: ['dorothy-ui', 'nexus-legends', 'nine-tails']
+    },
+    {
+        // trabajo de UI/UX & Other Work (parent): toda la UI de Dorothy's Job en modo galeria. La ficha del juego enlaza aqui
+        // desde su bloque de UI Artist. Laminas en assets/dorothy-ui/*.jpg y piezas sueltas en assets/dorothy-ui/pieces/
+        id: 'dorothy-ui', parent: 'misc', kind: 'misc', year: '2025', title: "Dorothy's Job · UI/UX",
+        banner: 'assets/dorothy/ui-level-select.jpg', logo: 'assets/images/dorothy-logo.png',
+        logoTag: 'UI',   // "UI" grande junto al logo, para que no se confunda con la ficha del juego
+        tags: ['UI Artist', 'HUD, menus & screens', 'Out on Steam'],
+        subLine: '2025 · UI Artist · HUD, menus & screens of a game out on Steam',
+        summary: "The whole interface I made for Dorothy's Job: HUD, menus, screens and every piece in between.",
+        dialogue: "Dorothy's Job, but only the UI: every screen I designed, from the first sketches to what shipped on Steam.",
+        card: [
+            ['Project', "Dorothy's Job"],
+            ['Work done', 'UI Artist · HUD · Menus & screens'],
+            ['Context', 'Commercial game out on Steam (40-person team)']
+        ],
+        aboutTitle: 'Project context',
+        about: "Dorothy's Job is a twin-stick shooter where you clean the mess instead of destroying it, released on Steam. Besides designing mechanics and producing, I was the <b>UI Artist</b>: I designed the <b>HUD, menus, screens and visual feedback</b> in Procreate and Illustrator, with an arcade, comic-book feel.<br><br>Everything had to stay readable in the middle of chaotic combat, so every screen went through sketches, mockups and playtest feedback before reaching the final version.",
+        links: [ { text: "See the full game page", project: 'dorothy', inAbout: true } ],
+        gallery: [
+            { title: 'HUD', intro: 'From the first wireframe to the released HUD.', fit: true, images: [
+                { src: 'assets/dorothy-ui/hud-1.jpg', r: 1.4045, alt: 'HUD layout wireframe' },
+                { src: 'assets/dorothy-ui/hud-2.jpg', r: 1.4045, alt: 'First HUD sketches' } ] },
+            { fit: true, images: [
+                { src: 'assets/dorothy-ui/hud-3.jpg', r: 1.4045, alt: 'HUD feedback round' },
+                { src: 'assets/dorothy-ui/hud-4.jpg', r: 1.4045, alt: 'First in-engine HUD' } ] },
+            { fit: true, images: [ { src: 'assets/dorothy-ui/hud-5.jpg', r: 1.4045, alt: 'Final HUD' } ] },
+            { title: 'Loadout & weapon chest', intro: 'The screen where you pick your weapons and modules before each level.', fit: true, images: [
+                { src: 'assets/dorothy-ui/load-1.jpg', r: 1.4045, alt: 'Loadout sketch' },
+                { src: 'assets/dorothy-ui/load-2.jpg', r: 1.4045, alt: 'Weapon chest, first mockup' } ] },
+            { fit: true, images: [
+                { src: 'assets/dorothy-ui/load-3.jpg', r: 1.4045, alt: 'Weapon chest, selection feedback' },
+                { src: 'assets/dorothy-ui/load-4.jpg', r: 1.4045, alt: 'Weapon chest, two-column layout' } ] },
+            { fit: true, images: [
+                { src: 'assets/dorothy-ui/load-5.jpg', r: 1.4045, alt: 'Weapon chest, module states' },
+                { src: 'assets/dorothy-ui/load-6.jpg', r: 1.4045, alt: 'Final weapon chest' } ] },
+            { title: 'Results screen', intro: 'The grade you get after each level, for both victory and defeat.', fit: true, images: [
+                { src: 'assets/dorothy-ui/res-1.jpg', r: 1.4045, alt: 'Results screen wireframe' },
+                { src: 'assets/dorothy-ui/res-2.jpg', r: 1.4045, alt: 'Results screen sketches' } ] },
+            { fit: true, images: [
+                { src: 'assets/dorothy-ui/res-3.jpg', r: 1.4045, alt: 'Results screen sketches for good and bad grades' },
+                { src: 'assets/dorothy-ui/res-4.jpg', r: 1.4045, alt: 'Results screen colour mockup' } ] },
+            { fit: true, images: [
+                { src: 'assets/dorothy-ui/res-5.jpg', r: 1.4045, alt: 'Victory mockup' },
+                { src: 'assets/dorothy-ui/res-6.jpg', r: 1.4045, alt: 'Defeat mockup' } ] },
+            { title: 'Other screens', fit: true, images: [
+                { src: 'assets/dorothy-ui/oth-1.jpg', r: 1.4045, alt: 'Level select' },
+                { src: 'assets/dorothy-ui/oth-2.jpg', r: 1.4045, alt: 'Dialogue layout' } ] },
+            { title: 'Gallery', intro: 'Every piece of the interface, one by one. Click any of them to see it bigger.',
+              sub: 'HUD', tiles: true, tw: 150, th: 150, images: [
+                { src: 'assets/dorothy-ui/pieces/hud-portrait-energy.png', caption: 'Portrait and energy bar' },
+                { src: 'assets/dorothy-ui/pieces/hud-dirtiness-frame.png', caption: 'Dirtiness meter' },
+                { src: 'assets/dorothy-ui/pieces/hud-minimap.png', caption: 'Minimap frame' },
+                { src: 'assets/dorothy-ui/pieces/hud-minimap-timer.png', caption: 'Timer plate' },
+                { src: 'assets/dorothy-ui/pieces/hud-clock.png', caption: 'Timer frame' },
+                { src: 'assets/dorothy-ui/pieces/hud-item-frame.png', caption: 'Item frame' },
+                { src: 'assets/dorothy-ui/pieces/hud-consumable.png', caption: 'Consumable slot' },
+                { src: 'assets/dorothy-ui/pieces/hud-popup.png', caption: 'Pop-up frame' },
+                { src: 'assets/dorothy-ui/pieces/hud-special-complete.png', caption: 'Special bar, full' },
+                { src: 'assets/dorothy-ui/pieces/hud-special-fills.png', caption: 'Special bar fills', wide: true },
+                { src: 'assets/dorothy-ui/pieces/hud-timer-glow.png', caption: 'Timer warning glow', wide: true } ] },
+            { sub: 'Objectives & schedule', tiles: true, tw: 300, th: 130, images: [
+                { src: 'assets/dorothy-ui/pieces/checkboxes.png', caption: 'Objective check boxes: done, failed and retry' },
+                { src: 'assets/dorothy-ui/pieces/calendar.png', caption: 'Hub schedule, crossed off day by day' } ] },
+            { sub: 'Dialogues', tiles: true, tw: 300, th: 130, images: [
+                { src: 'assets/dorothy-ui/pieces/dialogue-box.png', caption: 'Dialogue box' },
+                { src: 'assets/dorothy-ui/pieces/dialogue-nametag.png', caption: 'Name tag' } ] },
+            { sub: 'New weapon pop-up', tiles: true, tw: 150, th: 140, images: [
+                { src: 'assets/dorothy-ui/pieces/acquire-dusty.png', alt: 'New weapon pop-up: Dusty' },
+                { src: 'assets/dorothy-ui/pieces/acquire-mopressor.png', alt: 'New weapon pop-up: The Moppressor' },
+                { src: 'assets/dorothy-ui/pieces/acquire-dirtminator.png', alt: 'New weapon pop-up: The Dirtminator' },
+                { src: 'assets/dorothy-ui/pieces/acquire-flasheewashee.png', alt: 'Weapon already owned: Washee & Flashee' } ] },
+            { sub: 'Achievements & extras', tiles: true, tw: 150, th: 140, images: [
+                { src: 'assets/dorothy/ui-ach-1.png', caption: 'Achievement icon' },
+                { src: 'assets/dorothy/ui-ach-51.png', caption: 'Achievement icon' },
+                { src: 'assets/dorothy-ui/pieces/wishlist.png', caption: 'Steam wishlist badge' } ] }
+        ]
     },
     {
         // trabajo de Miscellaneous (parent): no sale en la estanteria, solo en el submenu de su ficha
