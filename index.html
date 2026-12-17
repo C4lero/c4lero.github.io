@@ -282,8 +282,10 @@
         .featured.tall .f-head { flex: 1; min-height: 0; justify-content: center; align-items: center; }
         .featured.tall .logo { height: 100%; max-height: 150px; max-width: 80%; object-position: center; }
         .shelf-full .banner.big .b-txt { justify-content: flex-start; padding: 8px 0; }
-        .shelf-full .banner.big .b-center { flex: 1; min-height: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; }
-        .shelf-full .banner.big .b-center .b-logo { height: 100%; max-height: 64px; max-width: 78%; object-position: center; }
+        /* el logo ocupa todo el banner por debajo de la linea del año (no solo el hueco que deja) */
+        .shelf-full .banner.big .b-center { position: absolute; left: 0; right: 0; top: 26px; bottom: 4px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+        /* --lz (logoZoom en data.js): agranda los logos que traen margen vacio o son mas cuadrados */
+        .shelf-full .banner.big .b-center .b-logo { height: 100%; max-height: none; max-width: 62%; object-position: center; transform: scale(var(--lz, 1)); }
         .stats { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 6px; }
         .stat { background: var(--paper); color: var(--ink); padding: 4px 6px 3px; transform: skewX(-8deg); line-height: 1; }
         .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; transform: skewX(8deg); }
@@ -1366,7 +1368,7 @@
             // banner estilo Project Vault: imagen de fondo, degradado y el LOGO del juego
             // (si un juego no tiene logo en data.js, se muestra su titulo en texto)
             const banner = (p, big) => {
-                const name = p.logo ? `<img class="b-logo ${p.squareLogo ? 'square' : ''}" src="${p.logo}" alt="${p.title}">` : `<h4>${p.title}</h4>`;
+                const name = p.logo ? `<img class="b-logo ${p.squareLogo ? 'square' : ''}" src="${p.logo}" alt="${p.title}"${p.logoZoom ? ` style="--lz:${p.logoZoom}"` : ''}>` : `<h4>${p.title}</h4>`;
                 // la fecha y, si esta en desarrollo, la etiqueta de obra justo debajo
                 const year = `<span class="b-year"><span class="tag tag-paper"><span>${p.year}</span></span>${p.dev ? '<span class="tag tag-dev" title="In development"><span>In dev</span></span>' : ''}</span>`;
                 const kind = p.kind || 'game';

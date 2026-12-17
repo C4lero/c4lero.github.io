@@ -6,6 +6,7 @@
 // - about / aboutPoints (opcional): texto de "About the game" y, debajo, una lista de puntos (HTML) con las partes del juego.
 // - external (opcional): si existe, la tarjeta abre ese enlace en vez del panel.
 // - kind: tipo de proyecto (game | jam | misc): sale en la franja vertical de color de cada banner.
+// - logoZoom (opcional): agranda el logo en la vista de todos los proyectos (p. ej. 1.3) si se ve pequeño.
 // - dev (opcional): true si el juego esta en desarrollo: debajo de la fecha sale la etiqueta de obra "IN DEV".
 // - facts: datos rapidos de la ficha. Mismo orden en todas: Genre, Engine, Team, Platform, Development, My roles, Context
 //   y despues los propios de cada proyecto (si falta alguno, se salta; la pagina los ordena igualmente).
@@ -229,7 +230,7 @@ const projects = [
     {
         id: 'guard-my-hive', kind: 'game', dev: true, year: '2026', title: 'Guard My Hive',
         // Proyecto sin anunciar: solo se ensena lo basico (sin presupuesto, nombres, calendario ni lista de fichas)
-        banner: 'assets/images/guard-my-hive-banner.jpg', logo: 'assets/guard-my-hive/logo.png', squareLogo: true,
+        banner: 'assets/images/guard-my-hive-banner.jpg', logo: 'assets/guard-my-hive/logo.png', logoZoom: 1.15, squareLogo: true,
         tags: ['Game (In development)', 'Tower Defense with Auto-chess mechanics', 'Unity'],
         summary: 'Defend Queen Beeatriz from waves of wasps: buy, merge and place your pieces on a hexagonal hive, then watch them fight.',
         dialogue: "Fresh stock, I haven't even released it yet! Tower defense with auto-chess... and bees. Bzz!",
@@ -362,7 +363,7 @@ const projects = [
     },
     {
         id: 'steadicam', kind: 'jam', year: '2026', title: 'Ready, Steadicam!',
-        banner: 'assets/images/steadicam-banner.jpg', logo: 'assets/images/steadicam-logo.png',
+        banner: 'assets/images/steadicam-banner.jpg', logo: 'assets/images/steadicam-logo.png', logoZoom: 1.3,
         tags: ['Game Jam', 'Local Coop Experience', 'Godot'],
         jam: 'Madrid in Game Hack Jam 2026',
         award: '2nd Best Game',   // sello rojo de premio al lado del de la jam
