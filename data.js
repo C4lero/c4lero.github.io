@@ -361,19 +361,46 @@ const projects = [
         ]
     },
     {
-        id: 'steadicam', kind: 'jam', year: '2025', title: 'Ready, Steadicam!',
+        id: 'steadicam', kind: 'jam', year: '2026', title: 'Ready, Steadicam!',
         banner: 'assets/images/steadicam-banner.jpg', logo: 'assets/images/steadicam-logo.png',
-        tags: ['Hackathon 11 · 2nd best game award', 'Local Coop Experience', 'Godot'],
+        tags: ['Game Jam', 'Local Coop Experience', 'Godot'],
+        jam: 'Madrid in Game Hack Jam 2026',
+        award: '2nd Best Game',   // sello rojo de premio al lado del de la jam
         summary: 'Local coop mini game experience about sightseeing and taking photos!',
-        dialogue: "A local co-op photo adventure. My team won 2nd best game at Madrid Hackathon 11 with it!",
-        // datos provisionales: faltan equipo, plataforma, duracion y mis roles
-        facts: [
-            ['Genre', 'Local co-op experience'],
-            ['Engine', 'Godot'],
-            ['Context', 'Game developed for Madrid Hackathon 11'],
-            ['Result', '2nd best game award']
+        dialogue: "A local co-op photo trip by bus. My team won 2nd best game at the Madrid in Game Hack Jam with it!",
+        links: [
+            { text: 'Play on itch.io', url: 'https://david-3lm.itch.io/ready-steadicam' }
         ],
-        details: ''
+        facts: [
+            ['Genre', 'Local co-op · Split-screen photography'],
+            ['Engine', 'Godot'],
+            ['Team', 'Mochuelo Games Jam Team (5 people)'],
+            ['Platform', 'PC & browser (itch.io)'],
+            ['Development', '48 hours (January 2026)'],
+            ['My roles', 'Game Designer · Producer · UI Designer'],
+            ['Context', 'Game developed for the Madrid in Game & 42 Madrid Hack Jam'],
+            ['Extra', 'Jam theme: "Exploring the City by Bus"<br>Result: 2nd best game award']
+        ],
+        about: "Ready, Steadicam! is a split-screen local co-op game about sightseeing by bus. You help <b>Labúho</b>, a tourist owl with a camera, take the best possible photos of the city.<br><br>First you pick one of the bus routes, each with its own path and its own set of monuments to photograph. Then <b>one player drives the bus</b> along the route while <b>the other aims Labúho's camera</b> at the monuments and snaps the best shots they can. At the end of the trip, your photos are saved to your PC as a souvenir.",
+        // proyecto de jam: un solo bloque con lo que hice, como Diescend
+        contributions: [
+            {
+                role: 'What we did',
+                intro: "We read the jam's theme, <b>Exploring the City by Bus</b>, so that riding the bus through the city <b>was the goal itself, not just a way to get somewhere</b>. The trip is the game: a short ride through Madrid where <b>two players share one bus</b>, one at the wheel and the other behind the camera, taking in the sights along the way.<br><br>As the team's designer and producer, my part of it was:",
+                points: [
+                    '<b>Produced the project</b>: scope and task planning for 48 hours and coordination of a 5-person team.',
+                    'Designed the <b>co-op split</b> between driver and photographer, and the controls for each player.',
+                    'Designed the <b>bus routes</b> and the monuments to photograph on each one.',
+                    'Designed and made the <b>interface and menus</b>.'
+                ]
+            }
+        ],
+        screenshots: [
+            { src: 'assets/steadicam/final-1.jpg', caption: 'Left side: the driver steers the bus (WASD). Right side: the photographer controls the camera (point & click).' },
+            { src: 'assets/steadicam/final-2.jpg', caption: 'The coloured lines mark the route to follow.' },
+            'assets/steadicam/final-3.jpg', 'assets/steadicam/final-4.jpg', 'assets/steadicam/final-5.jpg'
+        ],
+        shotsFirst: true
     },
     {
         id: 'walking-time', kind: 'game', year: '2024', title: 'Walking Time',
@@ -592,7 +619,7 @@ const profile = {
     ],
     awards: [
         { text: 'Finalist, Best University Game · BIG Conference 2025', note: "Dorothy's Job", projectId: 'dorothy' },
-        { text: '2nd best game · Madrid Hackathon 11', note: 'Ready, Steadicam!', projectId: 'steadicam' },
+        { text: '2nd best game · Madrid in Game Hack Jam 2026', note: 'Ready, Steadicam!', projectId: 'steadicam' },
         { text: 'Top 1000 out of 10,600 entries · GMTK Game Jam 2026', note: 'Diescend', projectId: 'diescend' },
         { text: 'Honours (Matrícula de Honor) for my Final Degree Project', note: 'Crisis Sim Game', projectId: 'crisis-sim' }
     ]
