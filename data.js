@@ -410,7 +410,7 @@ const projects = [
         dialogue: "An educational puzzle game full of eccentric island explorers. A classic of the shop!",
         youtube: 'qXOSwkCCDKc', youtubeLabel: 'Trailer',
         links: [
-            { text: 'Play on itch.io', url: 'https://blurreddevs.itch.io/walking-time' }
+            { text: 'Play on itch.io · In Spanish', url: 'https://blurreddevs.itch.io/walking-time' }
         ],
         facts: [
             ['Genre', 'Educational · Resource management · Puzzle'],
@@ -419,7 +419,8 @@ const projects = [
             ['Platform', 'Browser & mobile (itch.io)'],
             ['Development', 'One semester (final year of my degree)'],
             ['My roles', 'Producer · Game Designer · 2D Artist'],
-            ['Context', 'University course on web games made to boost computational thinking in kids']
+            ['Context', 'University course on web games made to boost computational thinking in kids'],
+            ['Extra', 'The game is only available in Spanish']
         ],
         about: "Walking Time puts you in charge of an expedition team: a group of adventurers from very different backgrounds, each with their own reason to explore a fantastic island full of wonders. You make the calls: <b>who goes on each trip, which path to take</b> and how to solve the puzzles and challenges the team runs into along the way.<br><br>The game grew out of the feeling of going on a trip with a group of friends: exploring somewhere new, facing whatever comes up and getting to know each other better. Everyone is different, but they complement each other to reach the end together, as a team.",
         aboutPoints: [
