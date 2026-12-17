@@ -469,12 +469,12 @@
             #panel { bottom: calc(var(--dlg-h) + 34px); width: 72vw; }
             /* con una ficha o un articulo abierto, la barra de dialogo se encoge para dejar sitio;
                al volver al menu principal recupera su tamano */
-            body.panel-open { --dlg-h: 64px; }
+            body.panel-open, body.focus-shelf { --dlg-h: 64px; }   /* tambien en la vista de todos los proyectos, para que quepan sin scroll */
             .dialogue-box { transition: min-height .35s var(--ease-out), padding .35s var(--ease-out); }
             #dialogueText { transition: font-size .35s var(--ease-out); }
-            body.panel-open .dialogue-box { padding: 27px 44px 11px; }
-            body.panel-open #dialogueText { font-size: 18px; min-height: 1.2em; }
-            body.panel-open .nametag { font-size: 17px; top: -15px; }
+            body.panel-open .dialogue-box, body.focus-shelf .dialogue-box { padding: 27px 44px 11px; }
+            body.panel-open #dialogueText, body.focus-shelf #dialogueText { font-size: 18px; min-height: 1.2em; }
+            body.panel-open .nametag, body.focus-shelf .nametag { font-size: 17px; top: -15px; }
         }
 
         /* ajustes de altura para que en portatil todo quepa sin scroll (van al final para mandar) */
@@ -930,8 +930,8 @@
             body.focus-shelf .shelf-full { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 30px; }
             body.focus-shelf .shelf-full .banners { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
             /* si el numero de banners es impar, el ultimo (UI/UX & Other Work) ocupa las dos columnas */
-            body.focus-shelf .shelf-full .banners > .banner:last-child:nth-child(odd) { grid-column: 1 / -1; height: 96px; }
-            body.focus-shelf .shelf-full .banner.big { height: 106px; }   /* algo mas bajos para que las cuatro filas quepan sin scroll */
+            body.focus-shelf .shelf-full .banners > .banner:last-child:nth-child(odd) { grid-column: 1 / -1; height: min(96px, 12vh); }
+            body.focus-shelf .shelf-full .banner.big { height: min(106px, 13vh); }   /* algo mas bajos para que las cuatro filas quepan sin scroll */
             body.focus-shelf .featured.tall { height: 280px; }
             /* boton de la esquina en reposo: "+ READ MORE" para que se entienda que se puede ampliar */
             .card-toggle { width: auto; height: auto; padding: 8px 14px 6px 12px; display: flex; align-items: center; gap: 8px; }
@@ -1157,7 +1157,7 @@
         .d-hero { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 68% calc(100% - 4px), 66.5% calc(100% - 12px), 31% 100%, 30% calc(100% - 9px), 0 calc(100% - 3px)); }
         @media (min-width: 1024px) { #panel { box-shadow: 10px 10px 0 var(--accent), 18px 18px 0 var(--ink); } }
         @media (min-width: 1024px) { #stage { overflow: clip; } }   /* en escritorio la portada nunca se desplaza */
-        @media (min-width: 1024px) { body.panel-open .nametag { font-size: 14px; top: -9px; } }
+        @media (min-width: 1024px) { body.panel-open .nametag, body.focus-shelf .nametag { font-size: 14px; top: -9px; } }
 
         /* las etiquetas de los banners grandes se recortan antes de llegar a la franja IN DEV */
         .banner.big .b-meta { max-width: 100%; }
