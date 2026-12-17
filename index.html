@@ -18,7 +18,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -561,6 +561,7 @@
         .d-meta { display: flex; flex-wrap: wrap; gap: 8px; }
         .d-logo { height: 88px; width: auto; max-width: 60%; flex-shrink: 0; object-fit: contain; filter: var(--logo-glow-big) drop-shadow(3px 3px 0 var(--ink)); }
         .d-title { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.4vw, 54px); line-height: .95; margin: 0; transform: skewX(-6deg); max-width: 900px; }
+        .d-title.fun { font-family: 'Bungee', var(--display); letter-spacing: .02em; text-shadow: 4px 4px 0 var(--accent); }   /* titulo con la letra del banner de UI/UX & Other Work */
         .d-sum { margin: 0; max-width: 620px; font-size: 15px; color: #d9dbe4; }
         .d-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; padding: 26px 32px 0; }
         .d-main p { margin: 0 0 12px; }
@@ -571,7 +572,7 @@
         .about-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 22px; padding-left: 6px; }
         .end-links { margin: 28px 0 6px; }
         /* submenu (Miscellaneous): banners finos, uno por trabajo */
-        .sub-menu { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 26px; }
+        .sub-menu { display: flex; flex-direction: column; gap: 10px; margin: 26px 0 26px; }
         .d-main { min-width: 0; }   /* que el texto de una linea del submenu no ensanche la columna en movil */
         .sub-banner { position: relative; display: flex; align-items: center; gap: 18px; height: 78px; padding: 0 56px 0 18px; overflow: hidden;
             border: 3px solid var(--ink); border-left: 10px solid var(--pop); background: var(--ink); color: var(--paper); text-decoration: none;
@@ -582,8 +583,10 @@
         .sub-banner .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,12,.95) 0%, rgba(10,10,12,.75) 55%, rgba(10,10,12,.25) 100%); }
         .sub-banner .sb-name, .sub-banner .sb-info { position: relative; z-index: 1; }
         .sub-banner .sb-name { flex: 0 0 170px; height: 54px; display: flex; align-items: center; }
-        .sub-banner .sb-name img { max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(2px 2px 0 var(--ink)); }
+        .sub-banner .sb-name img { max-height: 100%; max-width: 100%; object-fit: contain; filter: var(--logo-glow) drop-shadow(2px 2px 0 var(--ink)); }
         .sub-banner .sb-name b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase; text-shadow: 3px 3px 0 var(--accent); }
+        .sub-banner .sb-name { gap: 12px; }
+        .sub-banner .sb-name .sb-badge { height: 40px; width: auto; flex-shrink: 0; filter: drop-shadow(2px 2px 0 var(--ink)); }   /* logo pequeno junto al titulo (Kumiho en Nine Tails) */
         /* una sola linea por trabajo (subLine en data.js): año, tipo de trabajo y de que va */
         .sub-banner .sb-info { min-width: 0; font-family: var(--ui); font-weight: 800; font-size: 15px; line-height: 1.25; text-transform: uppercase; letter-spacing: .04em; color: var(--hl); }
         .sub-banner .b-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 1; background: var(--paper); color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; font-size: 12px; }
@@ -604,12 +607,13 @@
             .sub-banner { height: auto; min-height: 78px; padding: 10px 48px 10px 12px; gap: 12px; }
             .sub-banner .sb-name { flex-basis: 96px; height: 40px; }
             .sub-banner .sb-name b { font-size: 22px; }
+            .sub-banner .sb-name .sb-badge { height: 28px; }
             .sub-banner .sb-info { font-size: 12.5px; }
         }
         /* banner sin logo (Miscellaneous): titulo grande en texto con su subtitulo en una cinta */
         .banner .b-title { display: flex; flex-direction: column; align-items: center; gap: 4px; overflow: visible; white-space: normal; }
-        .shelf-full .banner.big .b-title { font-size: 40px; letter-spacing: .01em; text-transform: uppercase; text-shadow: 3px 3px 0 var(--accent); transform: skewX(-6deg); }
-        .banner .b-title small { font-family: var(--ui); font-weight: 900; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-shadow: none;
+        .shelf-full .banner.big .b-title { font-family: 'Bungee', var(--display); font-size: 46px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; text-shadow: 4px 4px 0 var(--accent); transform: skewX(-6deg); }
+        .banner .b-title small { font-family: var(--ui); font-weight: 900; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; text-shadow: none;
             background: var(--ink); color: var(--paper); border: 2px solid var(--pop); padding: 2px 10px 1px; }
         .d-h { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 22px 0 12px; display: flex; align-items: center; gap: 12px; }
         .d-h:first-child { margin-top: 0; }
@@ -659,17 +663,23 @@
         .c-fit a { display: block; border: 3px solid var(--paper); box-shadow: 5px 5px 0 var(--accent); overflow: hidden; background: #fff; transition: transform .15s var(--ease-snap), box-shadow .15s; }
         .c-fit a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pop); }
         .c-fit img { width: 100%; height: auto; }
+        .c-fit.c-small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; align-items: start; }   /* piezas sueltas en pequeno: se amplian al hacer clic */
+        .c-fit.c-small figcaption { font-size: 13px; line-height: 1.45; }
+        @media (max-width: 760px) { .c-fit.c-small { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 480px) { .c-fit.c-small { grid-template-columns: 1fr; } }
         .c-fit figcaption { margin-top: 8px; font-size: 12.5px; line-height: 1.35; color: #c3c6d2; }
         /* piezas sueltas de UI: miniaturas sin recortar sobre fondo oscuro */
-        .c-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+        .c-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--tw, 110px), 100%), 1fr)); gap: 10px; }   /* --tw / --th: ancho minimo y alto de cada cuadro (tw / th en data.js) */
         .c-tiles figure { margin: 0; }
-        .c-tiles a { display: grid; place-items: center; height: 110px; padding: 10px; background: radial-gradient(circle at 50% 40%, #2a2c35, #101116); border: 2px solid #3a3d4a; transition: border-color .15s, transform .15s; }
+        .c-tiles figure.wide { grid-column: span 2; }   /* pieza ancha (wide: true): ocupa dos cuadros */
+        .c-tiles a { display: grid; place-items: center; height: var(--th, 110px); padding: 10px; background: radial-gradient(circle at 50% 40%, #2a2c35, #101116); border: 2px solid #3a3d4a; transition: border-color .15s, transform .15s; }
         .c-tiles a:hover { border-color: var(--pop); transform: translateY(-2px); }
-        .c-tiles img { max-width: 100%; max-height: 86px; width: auto; height: auto; object-fit: contain; }   /* 86px = alto del cuadro menos relleno y borde: asi las piezas altas no se salen */
+        .c-tiles img { max-width: 100%; max-height: calc(var(--th, 110px) - 24px); width: auto; height: auto; object-fit: contain; }   /* alto del cuadro menos relleno y borde: asi las piezas altas no se salen */
         .c-tiles.light { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
         .c-tiles.light a { background: #fff; border-color: var(--paper); height: 120px; padding: 4px; }
         .c-tiles.light img { max-height: 108px; }
         .c-tiles figcaption { margin-top: 5px; font-size: 11.5px; text-align: center; color: #c3c6d2; }
+        @media (max-width: 600px) { .c-tiles[style*="--tw"] { --tw: 140px !important; --th: 90px !important; } }   /* movil: las piezas anchas (banners, botones) tambien de dos en dos */
         /* galerias en fila (campo 'row'): la primera (p. ej. una captura) a la izquierda y el resto al lado; en pantallas estrechas, una debajo de otra */
         .c-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
         .c-subtitle { margin: 0 0 8px; font-family: var(--ui); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #c3c6d2; }
@@ -1411,7 +1421,7 @@
             // (si un juego no tiene logo en data.js, se muestra su titulo en texto)
             const banner = (p, big) => {
                 const name = p.logo ? `<img class="b-logo ${p.squareLogo ? 'square' : ''}" src="${p.logo}" alt="${p.title}"${p.logoZoom ? ` style="--lz:${p.logoZoom}"` : ''}>`
-                    : `<h4 class="b-title">${p.title}${p.subtitle ? `<small>${p.subtitle}</small>` : ''}</h4>`;   // sin logo: titulo en texto (y subtitulo)
+                    : `<h4 class="b-title">${p.bannerTitle || p.title}${(p.bannerSub || p.subtitle) ? `<small>${p.bannerSub || p.subtitle}</small>` : ''}</h4>`;   // sin logo: titulo en texto (y subtitulo)
                 // la fecha y, si esta en desarrollo, la etiqueta de obra justo debajo
                 const year = `<span class="b-year">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${p.dev ? '<span class="tag tag-dev" title="In development"><span>In dev</span></span>' : ''}</span>`;
                 const kind = p.kind || 'game';
@@ -1422,7 +1432,7 @@
                     <span class="b-kind k-${kind}"><span>${kind}</span></span>
                     <div class="b-txt">
                         ${big
-                            ? `<span class="b-meta">${year}<span class="b-tags">${p.shelfTags || p.tags.slice(-2).join(' · ')}</span></span><span class="b-center">${name}</span>`
+                            ? `<span class="b-meta">${year}<span class="b-tags">${p.shelfTags ?? p.tags.slice(-2).join(' · ')}</span></span><span class="b-center">${name}</span>`
                             : `${name}<span class="b-meta">${year}</span>`}
                     </div>
                     <i class="fa-solid fa-chevron-right b-go"></i>
@@ -1720,14 +1730,14 @@
             const subMenu = (p.subs || []).map(id => projects.find(x => x.id === id)).filter(Boolean).map(s => `
                 <a class="sub-banner" href="#${s.id}" onclick="openProject('${s.id}', event)" onmouseenter="sayProject('${s.id}')" onfocus="sayProject('${s.id}')">
                     ${bannerImg(s, "bg")}<div class="shade"></div>
-                    <span class="sb-name">${s.logo ? `<img src="${s.logo}" alt="${s.title}">` : `<b>${s.title}</b>`}</span>
+                    <span class="sb-name">${s.logo ? `<img src="${s.logo}" alt="${s.title}">` : `<b>${s.title}</b>`}${s.nameBadge ? `<img class="sb-badge" src="${s.nameBadge}" alt="">` : ""}</span>
                     <span class="sb-info">${s.subLine || [s.year, ...s.tags.slice(-2)].filter(Boolean).join(' · ')}</span>
                     <i class="fa-solid fa-chevron-right b-go"></i>
                 </a>`).join('');
             // card + gallery: fichas en modo galeria (trabajos de Miscellaneous). En vez de la franja de datos, una tarjeta
             // roja pequena (proyecto, trabajo hecho, contexto); despues el contexto y las galerias, explicadas con los pies de foto
             const miniCard = p.card ? `<dl class="mini-card">${p.card.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
-            const gallery = () => (p.gallery || []).map(g => `${g.title ? `<h3 class="d-h">${g.title}</h3>` : ''}${g.intro ? `<p class="g-intro">${g.intro}</p>` : ''}<div class="c-group g-board">${grpBody(g)}</div>`).join('');
+            const gallery = () => (p.gallery || []).map(g => `${g.title ? `<h3 class="d-h">${g.title}</h3>` : ''}${g.intro ? `<p class="g-intro">${g.intro}</p>` : ''}<div class="c-group g-board">${g.sub ? `<h6>${g.sub}</h6>` : ''}${grpBody(g)}</div>`).join('');
             // parent: trabajo dentro de otra ficha; boton para volver a ella
             const parent = p.parent && projects.find(x => x.id === p.parent);
             const parentBack = parent ? `<button class="sub-back" onclick="openProject('${parent.id}', event)"><i class="fa-solid fa-arrow-left"></i> ${parent.title}</button>` : '';
@@ -1744,9 +1754,9 @@
             const shotGrid = list => `<div class="c-shots n${Math.min(list.length, 3)}">${list.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.alt || im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`;
             // contenido de una galeria: piezas (tiles), imagenes enteras (fit) o rejilla normal
             const grpBody = g => g.tiles
-                ? `<div class="c-tiles ${g.light ? 'light' : ''}">${g.images.map(im => `<figure><a href="${im.src}" target="_blank" rel="noopener"><img src="${im.src}" alt="${im.caption || ''}" loading="lazy" decoding="async">${badge(g)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
+                ? `<div class="c-tiles ${g.light ? 'light' : ''}" style="${g.tw ? `--tw: ${g.tw}px;` : ''}${g.th ? ` --th: ${g.th}px;` : ''}">${g.images.map(im => `<figure${im.wide ? ' class="wide"' : ''}><a href="${im.src}" target="_blank" rel="noopener"><img src="${im.src}" alt="${(im.alt || im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${badge(g)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
                 : g.fit
-                ? `<div class="c-fit" ${g.maxWidth ? `style="max-width: ${g.maxWidth}px"` : ''}>${g.images.map(im => `<figure style="flex: ${im.r || 1.6} ${im.r || 1.6} ${Math.round((im.r || 1.6) * 150)}px"><a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.alt || im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
+                ? `<div class="c-fit ${g.small ? "c-small" : ""}" ${g.maxWidth ? `style="max-width: ${g.maxWidth}px"` : ''}>${g.images.map(im => `<figure style="flex: ${im.r || 1.6} ${im.r || 1.6} ${Math.round((im.r || 1.6) * 150)}px">${im.label ? `<p class="c-subtitle">${im.label}</p>` : ""}<a href="${im.src}" target="_blank" rel="noopener" ${im.wip ? 'data-wip' : ''}><img src="${im.src}" alt="${(im.alt || im.caption || '').replace(/<[^>]+>/g, '')}" loading="lazy" decoding="async">${wipTag(im)}</a>${im.caption ? `<figcaption>${im.caption}</figcaption>` : ''}</figure>`).join('')}</div>`
                 : shotGrid(g.images);
             // row: varias galerias una al lado de otra bajo un mismo titulo (cada una con su subtitulo)
             const grp = g => `<div class="c-group"><h6>${g.title}</h6>${g.row
@@ -1781,16 +1791,16 @@
                 </section>`).join('');
             const html = `
                 <header class="d-hero">
-                    ${bannerImg(p, "bg")}
+                    ${bannerImg(p.heroBanner ? { banner: p.heroBanner } : p, "bg")}
                     <div class="shade"></div>
                     <div class="d-hero-txt">
                         <div class="d-titlerow">
-                            ${p.heroLogo || p.logo ? `<img class="d-logo d-logo-big ${p.heroLogo ? 'tall' : ''} ${p.squareLogo && !p.heroLogo ? 'square' : ''}" src="${p.heroLogo || p.logo}" alt="${p.title}">` : `<h2 class="d-title">${p.title}</h2>`}
+                            ${p.heroLogo || p.logo ? `<img class="d-logo d-logo-big ${p.heroLogo ? 'tall' : ''} ${p.squareLogo && !p.heroLogo ? 'square' : ''}" src="${p.heroLogo || p.logo}" alt="${p.title}">` : `<h2 class="d-title${p.funTitle ? " fun" : ""}">${p.title}</h2>`}
                             ${p.jam ? `<span class="jam-stamp"><i class="fa-solid fa-stopwatch"></i><span><b>Game Jam project</b>${p.jam}</span></span>` : ''}
                             ${p.award ? `<span class="jam-stamp award-stamp"><i class="fa-solid fa-trophy"></i><b>${p.award}</b></span>` : ''}
                             ${p.steam ? `<span class="jam-stamp steam-stamp"><i class="fa-brands fa-steam"></i><span><b>Out on Steam</b>${p.steam}</span></span>` : ''}
                         </div>
-                        <div class="d-meta">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${p.tags.map((t, i) => `<span class="tag ${tagCls[i % 2]}"><span>${t}</span></span>`).join('')}</div>
+                        <div class="d-meta">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${(p.heroNoTags ? [] : p.tags).map((t, i) => `<span class="tag ${tagCls[i % 2]}"><span>${t}</span></span>`).join('')}</div>
                     </div>
                 </header>
                 <div class="d-grid ${p.youtube ? 'has-video' : 'no-video'}">
@@ -1798,8 +1808,8 @@
                         ${parentBack}
                         ${p.card ? miniCard : factBar}
                         ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>${p.aboutPoints ? `<ul class="about-points">${p.aboutPoints.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${aboutLinks ? `<div class="about-links">${aboutLinks}</div>` : ''}` : (p.details || '')}
-                        ${subMenu ? `<h3 class="d-h">Pick a work</h3><div class="sub-menu">${subMenu}</div>` : ''}
-                        ${p.gallery ? `<h3 class="d-h">${p.galleryTitle || "Gallery"}</h3>${gallery()}` : ""}
+                        ${subMenu ? `<div class="sub-menu">${subMenu}</div>` : ''}
+                        ${gallery()}
                         ${contribs}
                         ${shots && !p.shotsFirst ? `<h3 class="d-h">Final game screenshots</h3><div class="shots ${shotsCls}">${shots}</div>` : ''}
                         ${!p.about && !p.details && !contribs ? `<p class="d-soon">A full write-up of this project is coming soon.</p>` : ''}

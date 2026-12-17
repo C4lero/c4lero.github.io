@@ -499,7 +499,10 @@ const projects = [
         // Sin "year": no sale la fecha. shelfTags: el texto de arriba del banner en la vista de todos los proyectos.
         // subs: los trabajos que salen como submenu (banners finos) dentro de la ficha; cada uno es un proyecto con parent: 'misc'.
         id: 'misc', kind: 'misc', title: 'UI/UX & Other Work', subtitle: 'Various works',
+        bannerTitle: 'UI/UX', bannerSub: '& Other Work',   // en su banner: titulo corto y el resto en la cinta
         tags: ['UI/UX', 'Game concepts', 'Documentation'],
+        banner: 'assets/misc/misc-banner.jpg',   // collage: HUD de Nexus Legends y mapa de Nine Tails (en la estanteria y en la cabecera de su ficha)
+        heroNoTags: true, funTitle: true,   // cabecera de la ficha sin etiquetas y titulo con la letra de su banner
         shelfTags: 'UI/UX · Game concepts · Documentation',
         summary: 'Smaller works that are not a single project: interfaces, HUDs and game concepts.',
         dialogue: "A bit of everything: interfaces, HUDs and game concepts I've worked on outside my main projects. Pick one!",
@@ -523,64 +526,145 @@ const projects = [
             ['Context', 'Internship at Kumiho Esports (Jun – Sep 2024)']
         ],
         aboutTitle: 'Project context',
-        about: "Nexus Legends was a game idea that Kumiho Esports wanted to sell, pitched as an <b>educational quiz game based on League of Legends</b>: two players take turns on a board inspired by League's map, answering questions to attack the enemy towers and using action cards, mana and their champion's ability along the way.<br><br>The game was built first and pitched afterwards, so to have everything the project needed we took both inspiration and assets directly from League of Legends. That is why the whole look of the game follows League's style. My job was the <b>complete interface, HUD and user experience</b>: from the first sketches to the pieces implemented in the game.",
+        about: "Nexus Legends was a game idea that Kumiho Esports wanted to sell, pitched as an <b>educational quiz game based on League of Legends</b>: two players take turns on a board inspired by League's map, answering questions to attack the enemy towers and using action cards, mana and their champion's ability along the way.<br><br>The game was built first and pitched afterwards, so to have everything the project needed we took inspiration from League of Legends. That is why the whole look of the game follows League's style. My job was the <b>complete interface, HUD and user experience</b>: from the first sketches to the pieces implemented in the game.",
         // cada seccion es una lamina de presentacion (assets/nexus/board-*.jpg) montada a partir del material original
         gallery: [
             {
-                fit: true,   // Sketches & early concepts (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-01-sketches.jpg', r: 1.277, caption: 'Where the interface started: hand-drawn sheets defining the three kinds of frame (simple, target and ability) and a palette of <b>gold metal and blue/red crystal</b> that later ran through every piece. The target frame went through several versions before I defined its two uses: appearing on hover over an attackable tower and marking every tower you can attack during your turn.' }]
+                title: 'Frames & Design', fit: true,   // bocetos y primeros conceptos: cuatro laminas, de dos en dos
+                images: [
+                    { src: 'assets/nexus/board-01a.jpg', r: 1.34, caption: 'Frame exploration based on <b>gold metal rings and blue/red crystals</b>.' },
+                    { src: 'assets/nexus/board-01b.jpg', r: 1.34, caption: 'Target ring ideas with colors on.' }
+                ]
             },
             {
-                fit: true,   // HUD iterations (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-02-hud-iterations.jpg', r: 1.334, caption: 'Four passes over the in-game HUD. In the annotated versions I mapped what the player needed to read at a glance (action cards, match time, destroyed towers, mana and the champion ability) and kept regrouping it around the central score until the last version gave each team its own <b>colour and identity</b>.' }]
+                fit: true,
+                images: [
+                    { src: 'assets/nexus/board-01c.jpg', r: 1.34, caption: 'Development of the ability frame, tested with Ahri\'s Runeterra art. Each of the four champions has its own colour variation of the frame.' },
+                    { src: 'assets/nexus/board-01d.jpg', r: 1.34, caption: 'The two uses I defined for the target: appearing on hover over an attackable tower, and marking every tower you can attack during your turn.' }
+                ]
             },
             {
-                fit: true,   // Final HUD in game (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-03-final-hud.jpg', r: 1.082, caption: 'The final HUD running on the board: team banners on the sides, name plates with each player\'s active effects, score and timer at the top, the champion ability at the bottom and the mana potion on the side banner. Below, the start of a match, active effects and the main menu with the difficulty selector.' }]
+                // HUD iterations: las cuatro versiones del mismo HUD, de dos en dos y de menos a mas detallada
+                // (orden: v2 anotada, v3 anotada, v1, v4)
+                title: 'In-game HUD',
+                intro: 'Four iterations of the <b>same in-game HUD</b>, from the roughest wireframe to the most finished version.',
+                fit: true,
+                images: [
+                    { src: 'assets/nexus/board-02a.jpg', r: 1.404, alt: 'In-game HUD, iteration 1 of 4' },
+                    { src: 'assets/nexus/board-02b.jpg', r: 1.404, alt: 'In-game HUD, iteration 2 of 4' }
+                ]
             },
             {
-                fit: true,   // Announcement banners (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-04-banners.jpg', r: 1.363, caption: 'Banners that pop up in the middle of the screen to announce what is happening: whose turn it is, the start of a <b>Question Rush</b> (the fast round of questions), the action card you have just obtained with its effect explained, and the results panel.' }]
+                fit: true,
+                images: [
+                    { src: 'assets/nexus/board-02c.jpg', r: 1.404, alt: 'In-game HUD, iteration 3 of 4' },
+                    { src: 'assets/nexus/board-02d.jpg', r: 1.404, alt: 'In-game HUD, iteration 4 of 4' }
+                ]
             },
             {
-                fit: true,   // Buttons & states (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-05-buttons.jpg', r: 2.139, caption: 'One shape, several states: the crystal on the left changes colour to show which team is choosing, when a button is disabled and when an answer is correct.' }]
+                // Final HUD design: mockups del resultado final, de dos en dos
+                title: 'Final HUD Design (Mockup)', fit: true,
+                images: [
+                    { src: 'assets/nexus/board-03a.jpg', r: 1.404, alt: 'Final HUD design mockup 1 of 4' },
+                    { src: 'assets/nexus/board-03b.jpg', r: 1.404, alt: 'Final HUD design mockup 2 of 4' }
+                ]
             },
             {
-                fit: true,   // HUD frames & cards (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-06-frames-cards.jpg', r: 1.46, caption: 'The pieces that build the HUD: the central score frame, the champion banners for each team, the active monster frame and the player name plate, plus the icons of the action cards.' }]
+                fit: true,
+                images: [
+                    { src: 'assets/nexus/board-03c.jpg', r: 1.404, alt: 'Final HUD design mockup 3 of 4' },
+                    { src: 'assets/nexus/board-03d.jpg', r: 1.404, alt: 'Main menu mockup' }
+                ]
             },
             {
-                fit: true,   // Icons & items (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-07-icons.jpg', r: 1.664, caption: 'Targets and crystals in both team colours, the mana potion, the champion portrait frame and the icons of the main menu.' }]
+                // Gallery: piezas sueltas por apartado (sub = subtitulo del apartado; tw / th = ancho minimo y alto de cada cuadro)
+                title: 'Gallery', intro: 'Every piece of the interface, one by one. Click any of them to see it bigger.',
+                sub: 'HUD frames', tiles: true, tw: 130, th: 130,
+                images: [
+                    { src: 'assets/nexus/pieces/circulo-central-vs.png', caption: 'Score frame · Centre of the HUD' },
+                    { src: 'assets/nexus/pieces/estandarte-campeon-azul.png', caption: 'Champion banner · Blue team' },
+                    { src: 'assets/nexus/pieces/estandarte-campeon-rojo.png', caption: 'Champion banner · Red team' },
+                    { src: 'assets/nexus/pieces/marco-monstruo-activo-v3.png', caption: 'Active monster frame' },
+                    { src: 'assets/nexus/pieces/banner-nombre.png', caption: 'Player name plate' }
+                ]
             },
             {
-                fit: true,   // Cursor exploration (el titulo va dentro de la lamina)
-                images: [{ src: 'assets/nexus/board-08-cursors.jpg', r: 1.473, caption: 'From the first arrow to the final one, adjusting its shape and its click point, plus a round cursor and a more playful version with a Poro.' }]
+                sub: 'Action card examples', tiles: true, tw: 130, th: 130,
+                images: [
+                    { src: 'assets/nexus/pieces/carta-accion-pierde-mana.png', caption: 'Action card' },
+                    { src: 'assets/nexus/pieces/carta-accion-pierde-turno-v3.png', caption: 'Action card' }
+                ]
+            },
+            {
+                sub: 'Banners', tiles: true, tw: 230, th: 110,
+                images: [
+                    { src: 'assets/nexus/pieces/banner-turno-azul.png', alt: 'Blue turn' },
+                    { src: 'assets/nexus/pieces/banner-turno-rojo.png', alt: 'Red turn' },
+                    { src: 'assets/nexus/pieces/banner-question-rush.png', alt: 'Question Rush · Fast round of questions' },
+                    { src: 'assets/nexus/pieces/banner-carta-obtenida-loose-vision.png', alt: 'Card obtained · Loose Vision' },
+                    { src: 'assets/nexus/pieces/banner-carta-obtenida-reduce-options.png', alt: 'Card obtained · Reduce Options' },
+                    { src: 'assets/nexus/pieces/banner-resultados-question-rush.png', alt: 'Question Rush results panel' }
+                ]
+            },
+            {
+                sub: 'Buttons', tiles: true, tw: 230, th: 100,
+                images: [
+                    { src: 'assets/nexus/pieces/boton-seleccion-azul.png', caption: 'Selection' },
+                    { src: 'assets/nexus/pieces/boton-seleccion-rojo.png', caption: 'Selection' },
+                    { src: 'assets/nexus/pieces/boton-seleccion-apagado.png', caption: 'Selection' },
+                    { src: 'assets/nexus/pieces/boton-pregunta-sin-seleccion.png', caption: 'Answer' },
+                    { src: 'assets/nexus/pieces/boton-pregunta-correcta.png', caption: 'Answer' }
+                ]
+            },
+            {
+                sub: 'Icons & items', tiles: true,
+                images: [
+                    { src: 'assets/nexus/pieces/target-azul.png', alt: 'Target · Blue' },
+                    { src: 'assets/nexus/pieces/target-rojo.png', alt: 'Target · Red' },
+                    { src: 'assets/nexus/pieces/cristal-azul.png', alt: 'Crystal · Blue' },
+                    { src: 'assets/nexus/pieces/cristal-rojo.png', alt: 'Crystal · Red' },
+                    { src: 'assets/nexus/pieces/pocion-mana-v2.png', caption: 'Skill charge indicator' },
+                    { src: 'assets/nexus/pieces/icono-campeon-sylas.png', caption: 'Champion portrait example' },
+                    { src: 'assets/nexus/pieces/menu-icons.png', caption: 'Menu icons', wide: true }
+                ]
+            },
+            {
+                sub: 'Cursors', tiles: true,
+                images: [
+                    { src: 'assets/nexus/pieces/cursor-iterations.png', caption: 'Cursor iterations', wide: true },
+                    { src: 'assets/nexus/pieces/cursor-flecha-final.png', caption: 'Final' },
+                    { src: 'assets/nexus/pieces/cursor-circulo.png', caption: 'Hover info cursor' }
+                ]
             }
         ]
     },
     {
         id: 'nine-tails', parent: 'misc', kind: 'misc', year: '2024', title: 'Nine Tails',
+        banner: 'assets/nine-tails/banner.jpg',
+        nameBadge: 'assets/logos/kumiho.png',   // logo de Kumiho junto al titulo en su banner del submenu
         tags: ['Internship', 'Game concept & documentation', 'Kumiho Esports'],
         subLine: '2024 · Game concept & documentation · Kumiho Esports',
         summary: 'Game concept, mechanics and documentation from scratch.',
         dialogue: "Nine Tails: a game I planned and documented from its very first concept.",
-        facts: [
-            ['Team', 'Kumiho Esports'],
-            ['Development', 'Jun 2024 – Sep 2024'],
-            ['My roles', 'Game Designer'],
-            ['Context', 'Internship at Kumiho Esports'],
-            ['Location', 'Madrid, on-site']
+        // ficha en modo galeria, igual que Nexus Legends: laminas montadas a partir del documento de diseno (assets/nine-tails/board-*.jpg)
+        card: [
+            ['Project', 'Nine Tails'],
+            ['Work done', 'Game Designer · Concept & documentation'],
+            ['Context', 'Internship at Kumiho Esports (Jun – Sep 2024)']
         ],
-        contributions: [
-            {
-                role: 'My work on the project',
-                points: [
-                    'Planned and documented the game from its initial concept: core gameplay, mechanics and game loop.',
-                    'Carried out a study of the scope and the resources needed for the whole project.'
-                ]
-            }
+        aboutTitle: 'Project context',
+        about: "Nine Tails was a game concept I planned and documented at Kumiho Esports: a <b>2D platformer with 3D narrative animations</b> starring a Kumiho, the nine-tailed fox of Korean folklore, who guards the forest and nature.<br><br>The game mixes a time-travelling journey through the eras of Korean history with an environmental message: every villain is a real pollutant. My job was to define it from its very first concept: <b>core gameplay, story, bosses, levels and powers</b>, plus a study of the scope and the resources the whole project would need.",
+        gallery: [
+            { title: 'Game design document', fit: true, images: [
+                { src: 'assets/nine-tails/board-01.jpg', r: 2.516, alt: 'Nine Tails: The concept' } ] },
+            { fit: true, images: [
+                { src: 'assets/nine-tails/board-02.jpg', r: 2.43, alt: 'Nine Tails: The story' } ] },
+            { fit: true, images: [
+                { src: 'assets/nine-tails/board-03.jpg', r: 1.79, alt: 'Nine Tails: Bosses and levels' } ] },
+            { fit: true, images: [
+                { src: 'assets/nine-tails/board-04.jpg', r: 2.018, alt: 'Nine Tails: Nine tails, nine powers' } ] },
+            { title: 'Concept art', fit: true, images: [
+                { src: 'assets/nine-tails/board-05.jpg', r: 1.017, alt: 'Nine Tails: Level concept' } ] }
         ]
     },
     {

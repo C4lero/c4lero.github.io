@@ -33,6 +33,7 @@ Cada push a `main` actualiza la web.
 - Proyectos en `data.js`: Dorothy's Job (destacado), Diescend, Guard My Hive, Crisis Sim Game,
   Ready, Steadicam!, Walking Time, UI/UX & Other Work (antes Miscellaneous; id 'misc') y el enlace a itch.io.
 - Últimas fichas trabajadas a fondo: Dorothy's Job y Diescend (con visor de imágenes en la página).
+- **UI/UX & Other Work** (id 'misc'): submenú de banners finos (Nexus Legends, Nine Tails). Sus fichas van en modo galería (tarjeta roja `card` + `gallery` con `title`/`sub`/`tiles`/`wide`). Nexus Legends está acabada: láminas en `assets/nexus/board-*.jpg` y piezas sueltas en `assets/nexus/pieces/`. Nine Tails también está acabada: láminas del documento de diseño en `assets/nine-tails/`, montadas a partir del PDF "9 TAILS" (fuera del repo), con el mapa isométrico y las fuentes de poder; logo de Kumiho junto al título (`nameBadge`). El banner de la sección es un collage (`assets/misc/misc-banner.jpg`), con título en Bungee (`funTitle`) y sin etiquetas dentro de la ficha (`heroNoTags`). Pendiente: Serpentina como jam propia.
 - **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
   datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My work on the project" que solo menciona los tres roles. Nada de
   presupuesto, nombres, calendario ni lista de fichas. Cuando se anuncie, ampliar con la misma
