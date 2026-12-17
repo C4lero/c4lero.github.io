@@ -408,12 +408,89 @@ const projects = [
         tags: ['Game', 'Educational & Resource management', 'Unity'],
         summary: 'Educational strategic puzzle game about excentric characters exploring an island!',
         dialogue: "An educational puzzle game full of eccentric island explorers. A classic of the shop!",
-        // datos provisionales: faltan equipo, plataforma, duracion, mis roles y contexto
+        youtube: 'qXOSwkCCDKc', youtubeLabel: 'Trailer',
+        links: [
+            { text: 'Play on itch.io', url: 'https://blurreddevs.itch.io/walking-time' }
+        ],
         facts: [
             ['Genre', 'Educational · Resource management · Puzzle'],
-            ['Engine', 'Unity']
+            ['Engine', 'Unity'],
+            ['Team', 'Blurred (5 people)'],
+            ['Platform', 'Browser & mobile (itch.io)'],
+            ['Development', 'One semester (final year of my degree)'],
+            ['My roles', 'Producer · Game Designer · 2D Artist'],
+            ['Context', 'University course on web games made to boost computational thinking in kids']
         ],
-        details: ''
+        about: "Walking Time puts you in charge of an expedition team: a group of adventurers from very different backgrounds, each with their own reason to explore a fantastic island full of wonders. You make the calls: <b>who goes on each trip, which path to take</b> and how to solve the puzzles and challenges the team runs into along the way.<br><br>The game grew out of the feeling of going on a trip with a group of friends: exploring somewhere new, facing whatever comes up and getting to know each other better. Everyone is different, but they complement each other to reach the end together, as a team.",
+        aboutPoints: [
+            '<b>Build your team</b>: pick four adventurers, each with their own energy and special abilities.',
+            '<b>Plan the route</b> across the island map and manage your energy, water and gold.',
+            '<b>Challenges</b>: small puzzles such as fixing a radio, finding a hidden object or escaping a maze.',
+            '<b>Events and camps</b>: make choices with consequences, then rest and refill at the campfire.'
+        ],
+        contributions: [
+            {
+                role: 'My work on the project',
+                intro: "Walking Time was my <b>first experience as a producer</b>, and the project where I learned what the role is really about. I also came up with the original idea, designed the core of the game and made most of its art.",
+                points: [
+                    'Came up with the <b>original concept</b>: a <b>procedurally generated island map</b> in the style of roguelikes like Slay the Spire, with its own rules and restrictions for each type of tile.',
+                    'Designed the <b>abilities of every character</b> and the <b>balance</b> of each tile, puzzle and adventurer, and wrote the different <b>events</b> the team runs into on the island.',
+                    '<b>Produced the project</b>: I was responsible for its status and planning in front of the teachers, and organised and assigned the team\'s tasks on <b>Trello</b>.',
+                    '<b>Published the game on itch.io</b> and made the <b>printed postcards</b> with a QR code to play it.',
+                    'As 2D artist, made <b>all the backgrounds, cards, sprites and map tiles</b>, plus the <b>parallax effect</b> of the screens. The original character designs are by the other artist, but I also drew several of their sprites.'
+                ],
+                groups: [
+                    {
+                        title: 'Screens',
+                        images: [
+                            { src: 'assets/walking-time/screen-title.jpg', caption: 'Title screen.' },
+                            { src: 'assets/walking-time/screen-team.jpg', caption: 'Team selection.' },
+                            { src: 'assets/walking-time/anim-parallax-cueva.gif', caption: 'Parallax background of the cave puzzle: four layers (waterfalls, cave, light beams and crystals) moving at different speeds.' }
+                        ]
+                    },
+                    {
+                        title: "The adventurer's guide",
+                        images: [
+                            { src: 'assets/walking-time/book-cover.jpg', caption: 'The in-game guide book that explains every part of the game.' },
+                            { src: 'assets/walking-time/book-adventurers.jpg', caption: 'Adventurers: each one with their own card, energy and ability.' },
+                            { src: 'assets/walking-time/book-puzzle.jpg', caption: 'Puzzles: how each challenge works.' }
+                        ]
+                    },
+                    {
+                        title: 'Character cards',
+                        tiles: true,
+                        images: [
+                            { src: 'assets/walking-time/card-berenjeno.png', caption: 'Berenjeno' },
+                            { src: 'assets/walking-time/card-japaro.png', caption: 'Dr. Jáparo' },
+                            { src: 'assets/walking-time/card-fausto.png', caption: 'Fausto' },
+                            { src: 'assets/walking-time/card-mirabel.png', caption: 'Mirabel' },
+                            { src: 'assets/walking-time/card-seta-zeta.png', caption: 'Seta Zeta' },
+                            { src: 'assets/walking-time/card-berenjeno-back.png', caption: 'Card back' }
+                        ]
+                    },
+                    {
+                        title: 'Map tiles and animations',
+                        tiles: true,
+                        images: [
+                            { src: 'assets/walking-time/anim-casilla-laberinto.gif', caption: 'Maze challenge' },
+                            { src: 'assets/walking-time/anim-casilla-mezcla.gif', caption: 'Mix challenge' },
+                            { src: 'assets/walking-time/anim-casilla-evento.gif', caption: 'Event' },
+                            { src: 'assets/walking-time/anim-casilla-hoguera.gif', caption: 'Camp' },
+                            { src: 'assets/walking-time/anim-hoguera-berenjeno.gif', caption: 'Berenjeno at camp' },
+                            { src: 'assets/walking-time/anim-hoguera-fausto.gif', caption: 'Fausto at camp' }
+                        ]
+                    },
+                    {
+                        title: 'Promotion',
+                        images: [
+                            { src: 'assets/walking-time/promo-poster.jpg', caption: 'Poster.' },
+                            { src: 'assets/walking-time/promo-postcard.jpg', caption: 'Printed postcards with a QR code to play the game.' }
+                        ]
+                    }
+                ]
+            }
+        ],
+        screenshots: ['assets/walking-time/final-1.jpg', 'assets/walking-time/final-2.jpg', 'assets/walking-time/final-3.jpg', 'assets/walking-time/final-5.jpg']
     },
     {
         // Cosas sueltas que no son un unico proyecto. Sin "banner": se pinta un fondo de trama (con su logo encima).
