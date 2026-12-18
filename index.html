@@ -1304,6 +1304,48 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
         }
+
+        /* ================= CV EN CALMA =================
+           Zona de lectura: texto mas grande, sin inclinaciones, mayusculas solo en titulos
+           y el rojo reservado para los botones y los puntos de la linea de tiempo.
+           Borrando este bloque, el CV vuelve al estilo del resto de la web. */
+        #sheet.is-open, #sheet.is-open .card-frame, #sheet.is-open .card-inner, #sheet.is-open .card-scroll { rotate: none; transform: none; }
+        .sheet-full .cv-big span { background: none; color: var(--paper); padding: 0; transform: none; box-shadow: none; font-size: 24px; letter-spacing: .02em; }
+        .sheet-full .cv-big span i { display: none; }
+        .sheet-full .cv-big::after, .sheet-full .sec-title::after { height: 1px; background: #3a3d4a; transform: none; }
+        .sheet-full .sec-title { font-style: normal; font-weight: 800; font-size: 17px; letter-spacing: .03em; text-transform: none; color: var(--hl); }
+        .sheet-full .timeline > li { border-left: 2px solid #3a3d4a; }
+        .sheet-full .timeline .t-date { font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: .01em; color: #b9bdcc; white-space: normal; }
+        .sheet-full .timeline .t-role { font-size: 21px; line-height: 1.12; }
+        .sheet-full .timeline .t-studio { font-size: 17px; text-transform: none; letter-spacing: .01em; margin-top: 8px; }
+        .sheet-full .timeline .t-game { font-size: 16px; font-style: normal; font-weight: 700; margin: 6px 0; }
+        .sheet-full .timeline .t-game a { text-decoration-thickness: 1px; }
+        .sheet-full .timeline .t-game a.t-extra { display: block; width: fit-content; margin: 3px 0 0; color: var(--pop); }
+        .sheet-full .t-logo { transform: none; box-shadow: none; border: 1px solid #4a4d5c; }
+        .sheet-full .timeline ul { font-size: 14.5px; line-height: 1.5; gap: 7px; color: #e4e6ee; margin-top: 10px; }
+        .sheet-full .timeline ul li { position: relative; padding-left: 14px; }
+        .sheet-full .timeline ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; background: #8a8fa3; }
+        .sheet-full .facts, .sheet-full .awards li { font-size: 14.5px; line-height: 1.5; }
+        .sheet-full .facts i { background: #23252e; color: var(--hl); transform: none; }
+        .sheet-full .awards small { font-size: 14px; }
+        .sheet-full .awards .aw-link { text-decoration-thickness: 1px; }
+        .sheet-full .skill-label { font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: .01em; color: #b9bdcc; }
+        .sheet-full .chip { transform: none; text-transform: none; font-size: 15px; letter-spacing: .01em; border: 1px solid #4a4d5c; padding: 2px 10px; }
+        .sheet-full .cv-download-bar { border-top: 1px solid #3a3d4a; }
+        @media (min-width: 1024px) {
+            /* barra de scroll siempre a la vista, para que se note que hay mas debajo */
+            #sheet.is-open .card-scroll { scrollbar-width: auto; scrollbar-color: auto; margin: 10px 22px 14px 0; padding-right: 24px !important; }
+            #sheet.is-open .card-scroll::-webkit-scrollbar { width: 12px; }
+            #sheet.is-open .card-scroll::-webkit-scrollbar-track { background: #2e313d; }
+            #sheet.is-open .card-scroll::-webkit-scrollbar-thumb { background: var(--accent); min-height: 60px; }
+            #sheet.is-open .card-scroll::-webkit-scrollbar-thumb:hover { background: var(--paper); }
+            @supports not selector(::-webkit-scrollbar) { #sheet.is-open .card-scroll { scrollbar-color: var(--accent) #2e313d; } }   /* Firefox */
+            .sheet-full .cv-exp { padding-top: 12px; }
+            .sheet-full .cv-exp .timeline { gap: 30px; }
+            .sheet-full .cv-exp .timeline > li { border-left: 0; border-top: 2px solid #3a3d4a; }
+            .sheet-full .cv-exp .timeline ul { font-size: 14.5px; line-height: 1.5; gap: 7px; }
+            .sheet-full .cv-exp .timeline > li::before { top: -8px; width: 14px; height: 14px; }
+        }
     </style>
 </head>
 <body>

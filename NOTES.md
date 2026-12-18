@@ -38,6 +38,7 @@ Cada push a `main` actualiza la web.
 - Writings: tres artículos de ejemplo ocultos con `draft: true`; quitarlo cuando estén escritos. El de Gone Home sale como "Coming soon" (`soon: true`, sin enlace).
 - La intro solo sale en la primera visita (`introSeen` en localStorage).
 - Móvil: la portada enseña la presentación y los proyectos; el CV completo se despliega con "See full CV" (`toggleMobileCv`).
+- CV ampliado en estilo calmado (bloque "CV EN CALMA" al final del CSS): texto más grande, sin inclinación, rojo solo en botones y puntos, barra de scroll siempre visible.
 - **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
   datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My work on the project" que solo menciona los tres roles. Nada de
   presupuesto, nombres, calendario ni lista de fichas. Cuando se anuncie, ampliar con la misma
