@@ -987,6 +987,11 @@
             #writings:not(.is-open) .w-list:has(> .w-row:only-child) { grid-template-columns: 1fr; grid-auto-rows: 100%; }
             #writings:not(.is-open) .w-row:only-child b { font-size: 24px; line-height: 1.12; -webkit-line-clamp: 4; }
             #writings:not(.is-open) .w-row:only-child .w-time { font-size: 14px; }
+            /* dos articulos: lado a lado, en la portada y al ampliar */
+            #writings:not(.is-open) .w-list:has(> .w-row:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 100%; }
+            #writings:not(.is-open) .w-row:nth-child(2):last-child b, #writings:not(.is-open) .w-row:first-child:nth-last-child(2) b { font-size: 18px; }
+            #writings .w-grid:has(> .w-card:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+            .w-card:first-child:nth-last-child(2) img, .w-card:nth-child(2):last-child img { height: clamp(180px, 30vh, 320px); }
             #writings .w-grid:has(> .w-card:only-child) { grid-template-columns: 1fr; }
             .w-card:only-child { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
             .w-card:only-child img { height: clamp(240px, 44vh, 420px); border-bottom: 0; }
@@ -994,6 +999,21 @@
             .w-card:only-child h4 { font-size: 34px; line-height: 1.08; }
             .w-card:only-child p { font-size: 16px; }
         }
+        /* dos articulos y pantalla alta: la imagen arriba, de lado a lado, fundida hacia el titulo */
+        @media (min-width: 1024px) and (min-height: 801px) {
+            #writings:not(.is-open) .w-list:has(> .w-row:nth-child(2):last-child) .w-row { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; row-gap: 5px; padding: 0 12px 10px; }
+            #writings:not(.is-open) .w-row:first-child:nth-last-child(2) :is(b, .w-time) { margin-left: 34px; }   /* que la silueta no tape el texto */
+            #writings:not(.is-open) .w-list:has(> .w-row:nth-child(2):last-child) .w-thumb { grid-row: 1; width: calc(100% + 24px); height: 100%; margin: 0 -12px; }
+            #writings:not(.is-open) .w-list:has(> .w-row:nth-child(2):last-child) .w-thumb img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+        }
+        /* pantallas bajas: titulo algo mas pequeno */
+        @media (min-width: 1024px) and (max-height: 800px) {
+            #writings:not(.is-open) .w-row:nth-child(2):last-child b, #writings:not(.is-open) .w-row:first-child:nth-last-child(2) b { font-size: 14px; -webkit-line-clamp: 4; }
+        }
+        @media (max-width: 1023px) { .w-card + .w-card { margin-top: 16px; } }
+        /* articulo "Coming soon": sin efecto de boton */
+        .w-row.soon, .w-card.soon { cursor: default; }
+        .w-card.soon:hover { transform: none; box-shadow: none; }
         #writings .card-toggle { box-shadow: 4px 4px 0 var(--ink); }
         /* scroll dentro de Writings: la cabecera se queda fija arriba y la barra se ve clara */
         #writings:not(.is-open) .shelf-title { position: sticky; top: -22px; z-index: 3; background: var(--paper); margin: -22px -20px 8px; padding: 22px 20px 8px; }
@@ -1400,13 +1420,13 @@
         // - pausas cortas en los signos de puntuacion para que se lea con ritmo
         // - las frases largas aceleran para no tardar mas de MAX_LINE_MS en escribirse
         const TYPE_MS = 20, PAUSE_END = 120, PAUSE_COMMA = 50, MAX_LINE_MS = 2400;
-        function say(text, onDone) {
+        function say(text, onDone, typeMs = TYPE_MS) {
             if (text === currentLine && typeTimer) return;
             currentLine = text;
             const el = $('dialogueText');
             el.textContent = '';
             clearTimeout(typeTimer);
-            const step = Math.min(TYPE_MS, MAX_LINE_MS / Math.max(text.length, 1));
+            const step = Math.min(typeMs, MAX_LINE_MS / Math.max(text.length, 1));
             let i = 0;
             const tick = () => {
                 el.textContent = text.slice(0, ++i);
@@ -1577,23 +1597,24 @@
         // ---------- WRITINGS (tercer bloque, bajo el CV) ----------
         function renderWritings() {
             const topic = a => a.topic || a.tag.split(' ')[0];
-            const attrs = i => `href="#article-${i}" onclick="openArticle(${i}, event)" onmouseenter="sayOnHover(articles[${i}].dialogue)"`;
+            // soon: articulo anunciado pero sin escribir; se ve, pero no es un enlace
+            const attrs = i => articles[i].soon ? `onmouseenter="sayOnHover(articles[${i}].dialogue)"` : `href="#article-${i}" onclick="openArticle(${i}, event)" onmouseenter="sayOnHover(articles[${i}].dialogue)"`;
             $('writingsBody').innerHTML = `
                 <div class="less w-list">${articles.map((a, i) => `
-                    <a class="w-row" ${attrs(i)}>
+                    <a class="w-row${a.soon ? ' soon' : ''}" ${attrs(i)}>
                         <span class="w-thumb"><img src="${a.thumb || a.image}" alt=""></span>
                         <b>${a.title}</b>
-                        <span class="w-time"><i class="fa-regular fa-clock"></i> ${a.readTime.replace(/ read$/, '')}</span>
+                        <span class="w-time"><i class="fa-regular fa-clock"></i> ${a.soon ? 'Coming soon' : a.readTime.replace(/ read$/, '')}</span>
                     </a>`).join('')}
                 </div>
                 <div class="more w-grid">${articles.map((a, i) => `
-                    <a class="w-card" ${attrs(i)}>
+                    <a class="w-card${a.soon ? ' soon' : ''}" ${attrs(i)}>
                         <img src="${a.image}" alt="">
                         <div class="w-body">
-                            <div class="d-meta"><span class="tag tag-accent"><span>${topic(a)}</span></span><span class="tag tag-paper"><span>${a.date ? a.date + ' · ' : ''}${a.readTime}</span></span></div>
+                            <div class="d-meta"><span class="tag tag-accent"><span>${topic(a)}</span></span><span class="tag tag-paper"><span>${a.soon ? 'Coming soon' : (a.date ? a.date + ' · ' : '') + a.readTime}</span></span></div>
                             <h4>${a.title}</h4>
                             <p>${a.summary}</p>
-                            <span class="w-read">Read article <i class="fa-solid fa-arrow-right"></i></span>
+                            ${a.soon ? '' : `<span class="w-read">Read article <i class="fa-solid fa-arrow-right"></i></span>`}
                         </div>
                     </a>`).join('')}
                 </div>`;
@@ -1688,7 +1709,7 @@
             const p = projects.find(x => x.id === h && !x.external);
             const art = /^article-(\d+)$/.exec(h);
             if (p) openProject(p.id);
-            else if (art && articles[+art[1]]) openArticle(+art[1]);
+            else if (art && articles[+art[1]] && !articles[+art[1]].soon) openArticle(+art[1]);
             else if (h === 'vault') { history.replaceState(null, '', cleanUrl()); goNav('projects'); }   // enlaces antiguos al Project Vault: ahora van a la vista de Projects
             else return false;
             return true;
@@ -1980,8 +2001,8 @@
         function openArticle(i, event) {
             if (event) { event.preventDefault(); event.stopPropagation(); }
             const a = articles[i];
-            if (!a) return;
-            const others = articles.map((o, j) => j === i ? '' : `
+            if (!a || a.soon) return;
+            const others = articles.map((o, j) => j === i || o.soon ? '' : `
                 <button class="article" onclick="openArticle(${j}, event)"><img src="${o.image}" alt=""><span><b>${o.title}</b><small>${o.tag} · ${o.readTime}</small></span></button>`).join('');
             const html = `
                 <header class="d-hero art">
@@ -1999,6 +2020,9 @@
 
         // ---------- INTRO: el tendero saluda, se aparta y entra la mercancia ----------
         let introDone = false, introTimer = null;
+        // la intro solo sale en la primera visita (se apunta en el navegador; para volver a verla: localStorage.removeItem('introSeen'))
+        let introSeen = false;
+        try { introSeen = !!localStorage.getItem('introSeen'); } catch (e) {}   // sin almacenamiento: sale siempre
         function endIntro() {
             if (introDone) return;
             introDone = true;
@@ -2086,10 +2110,12 @@
                     setTimeout(openFromHash, 450);
                     return;
                 }
+                if (introSeen) return endIntro();
+                try { localStorage.setItem('introSeen', '1'); } catch (e) {}
                 const hello = "Hi, I'm Juan A. Calero. Check out my portfolio!";
                 // la intro sigue hasta que termina de escribirse la frase + un momento para acabar de leerla (clic o tecla la salta)
-                say(hello, () => { if (!introDone) introTimer = setTimeout(endIntro, 1000); });
-            }, 700);
+                say(hello, () => { if (!introDone) introTimer = setTimeout(endIntro, 600); }, 12);
+            }, introSeen ? 150 : 400);
         });
     </script>
 </body>

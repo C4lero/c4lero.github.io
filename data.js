@@ -932,6 +932,15 @@ const articles = [
             <p>Afterwards I searched the web for videos and articles about the game and its ending, and found out that the story doesn't even have an official resolution. That was when I catalogued <em>Her Story</em> as one of the best examples of immersion and nonlinear storytelling I have ever played.</p>`
     },
     {
+        // soon: se ve en Writings con "Coming soon" y no se puede abrir. Al escribirlo: anadir date, readTime y content, y borrar "soon"
+        soon: true,
+        title: 'Gone Home: When the House Tells the Story',
+        image: 'assets/images/gone-home-banner.jpg',
+        tag: 'Game Analysis', topic: 'Narrative',
+        summary: 'How Gone Home uses a house full of objects to tell its story.',
+        dialogue: "This one's about Gone Home and the house that tells its story. Coming soon!"
+    },
+    {
         // ARTICULO DE EJEMPLO: escribe el content de verdad y borra "draft: true" para publicarlo
         draft: true,
         title: "Cleaning Meets Combat: Designing Dorothy's Job Core Loop",
