@@ -1363,13 +1363,11 @@
         @media (min-width: 1024px) { #panel { box-shadow: 10px 10px 0 var(--ink); } }
 
         /* ================= PORTADA CON MEDIDA =================
-           El rojo de la portada queda para "juego" (franjas) y el apellido; botones y datos van en blanco y negro.
+           El rojo de la portada queda para "juego" (franjas), el apellido, los botones "Click to read more" y el borde de los articulos; los datos van en negro o gris.
            Los bloques van rectos (el marco sigue siendo irregular) para que el texto se lea nitido.
            Borrando este bloque, la portada vuelve a como estaba. */
         #sheet, #shelf, #writings { --tilt: 0deg; }
-        .card:not(.is-open) .card-toggle { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 #b9bdcc; }
-        #sheet:not(.is-open) .card-toggle { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 #3a3d4a; }
-        .card:not(.is-open) .card-toggle:hover, .card:not(.is-open):hover .card-toggle { background: var(--accent); color: var(--ink); }
+        #writings .w-row, #writings .w-card { border-color: var(--accent); }
         .banner.more-projects .mp-n { background: var(--ink); color: var(--paper); }
         .w-time { color: #5c6070; }
         @media (min-width: 1024px) and (min-height: 801px) { #sheet:not(.is-open) .pitch.big { font-size: 14.5px; line-height: 1.45; } }
@@ -1935,7 +1933,8 @@
             const p = projects.find(x => x.id === id);
             if (!p) return;
             // colores de las etiquetas (los mismos que las franjas de los banners): ano en blanco; la primera, el tipo
-            // (juego rojo, jam amarillo, trabajos sueltos cian); genero, motor y demas, en negro con borde
+            // (juego rojo, jam amarillo, trabajos sueltos cian); el motor, tambien en cian; genero y demas, en negro con borde
+            const isEngine = t => /^(Unity|Unreal|Godot)/i.test(t);
             const typeCls = p.parent || p.kind === 'misc' ? 'tag-pop' : p.kind === 'jam' ? 'tag-jam' : 'tag-accent';
             // datos rapidos: los de data.js o, si no hay, se sacan de las etiquetas
             // (mismo orden en todas las fichas: primero los comunes de FACT_ORDER y luego el resto, tal cual)
@@ -2059,7 +2058,7 @@
                             ${p.award ? `<span class="jam-stamp award-stamp"><i class="fa-solid fa-trophy"></i><b>${p.award}</b></span>` : ''}
                             ${p.steam ? `<span class="jam-stamp steam-stamp"><i class="fa-brands fa-steam"></i><span><b>Out on Steam</b>${p.steam}</span></span>` : ''}
                         </div>
-                        <div class="d-meta">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${(p.heroNoTags ? [] : p.tags).map((t, i) => `<span class="tag ${i ? 'tag-line' : typeCls}"><span>${t}</span></span>`).join('')}</div>
+                        <div class="d-meta">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${(p.heroNoTags ? [] : p.tags).map((t, i) => `<span class="tag ${i ? (isEngine(t) ? 'tag-pop' : 'tag-line') : typeCls}"><span>${t}</span></span>`).join('')}</div>
                     </div>
                 </header>
                 <div class="d-grid ${p.youtube ? 'has-video' : 'no-video'}">

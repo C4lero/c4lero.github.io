@@ -39,7 +39,7 @@ Cada push a `main` actualiza la web.
 - La intro solo sale en la primera visita (`introSeen` en localStorage).
 - Móvil: la portada enseña la presentación y los proyectos; el CV completo se despliega con "See full CV" (`toggleMobileCv`).
 - CV ampliado en estilo calmado (bloque "CV EN CALMA" al final del CSS): texto más grande, sin inclinación, rojo solo en botones y puntos, barra de scroll siempre visible.
-- Código de color (franjas de los banners y primera etiqueta de cada ficha): rojo = juego, amarillo = jam, cian = trabajos de UI/producción y temas de artículos. El año en blanco y el resto de etiquetas en negro con borde (`tag-line`).
+- Código de color (franjas de los banners y primera etiqueta de cada ficha): rojo = juego, amarillo = jam, cian = trabajos de UI/producción y temas de artículos. El motor también en cian, el año en blanco y el género y demás en negro con borde (`tag-line`).
 - Rojo limitado: bloques "ROJO CON MEDIDA EN LAS FICHAS" y "PORTADA CON MEDIDA" al final del CSS. Títulos de rol en negro sobre blanco.
 - **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
   datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My work on the project" que solo menciona los tres roles. Nada de
