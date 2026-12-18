@@ -36,6 +36,7 @@ Cada push a `main` actualiza la web.
 - **Dorothy's Job · Production** (id 'dorothy-production'), dentro de la zona **Production** (id 'production', `navOnly`: solo se entra por la barra; `soon` pinta el bloque "Coming soon" de Guard My Hive, sin enlace ni datos): montada con texto y cuadros en la propia página (campo `blocks`, lo pinta `prodBlock()`), sin imágenes, a partir del Notion del juego (fuera del repo) y sin nombres del equipo. Madrid Otaku fue el 21-22 de junio (la portada del Notion pone mayo por error). Se entra desde el bloque Game Producer de la ficha (campo `page` del rol, igual que la UI en UI Artist) y desde el CV (`more`).
 - Barra de navegación: botones Production y UI/UX (`goZone`).
 - Writings: tres artículos de ejemplo ocultos con `draft: true`; quitarlo cuando estén escritos. El de Gone Home sale como "Coming soon" (`soon: true`, sin enlace).
+- Imagen al compartir el enlace (`og:image`): `assets/images/share-preview.jpg`, captura de la portada a 1200x628. Rehacerla cuando cambie la portada.
 - La intro solo sale en la primera visita (`introSeen` en localStorage).
 - Móvil: la portada enseña la presentación y los proyectos; el CV completo se despliega con "See full CV" (`toggleMobileCv`).
 - CV ampliado en estilo calmado (bloque "CV EN CALMA" al final del CSS): texto más grande, sin inclinación, rojo solo en botones y puntos, barra de scroll siempre visible.
