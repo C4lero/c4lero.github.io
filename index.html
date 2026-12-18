@@ -322,6 +322,7 @@
         .pitch.big { font-size: 16px; line-height: 1.5; color: var(--paper); margin-bottom: 14px; }
         .expand-btn { margin-top: 18px; align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; font-family: var(--display); font-size: 18px; letter-spacing: .04em;
             background: var(--accent); color: var(--ink); padding: 7px 18px 5px; transform: skewX(-12deg); box-shadow: 5px 5px 0 var(--paper); transition: transform .15s var(--ease-snap), box-shadow .15s; }
+        .cv-more { display: none; }   /* solo sale en movil */
         .expand-btn:hover { transform: skewX(-12deg) translate(-2px, -2px); box-shadow: 8px 8px 0 var(--pop); }
         #shelf .expand-btn { box-shadow: 5px 5px 0 var(--ink); }
         .less { display: flex; flex-direction: column; }
@@ -1211,6 +1212,11 @@
             /* en movil se lee todo seguido: siempre la version completa, sin expandir */
             .less, .card-toggle, .mini-label { display: none !important; }
             .more { display: grid; grid-template-columns: 1fr !important; gap: 0 !important; }
+            /* menos el CV: primero la presentacion y los proyectos; el CV completo se despliega con su boton */
+            #sheet .less { display: block !important; }
+            #sheet:not(.cv-full) .more { display: none; }
+            #sheet.cv-full .more { margin-top: 24px; }
+            .less .cv-more { display: inline-flex; margin-top: 14px; }
             #panel { width: 100%; clip-path: none; z-index: 120; top: var(--header-h); bottom: 0; }
             #panel::before { display: none; }
             #panelBody { padding-left: 20px; padding-right: 20px; }
@@ -1481,6 +1487,8 @@
             $('sheetBody').innerHTML = `
                 <div class="less">
                     <p class="pitch big">${profile.pitch}</p>
+                    <!-- solo en movil: despliega el CV completo debajo de la presentacion -->
+                    <button class="expand-btn cv-more" onclick="toggleMobileCv()" aria-expanded="false"><i class="fa-solid fa-plus"></i> <span>See full CV</span></button>
                 </div>
                 <div class="more sheet-full">
                     <!-- 1) experiencia a lo ancho: es lo primero que se ve al abrir -->
@@ -1673,6 +1681,14 @@
             if (!introDone) endIntro();
             openProject(id, e);
         }
+        // movil: la ficha de la portada es la presentacion; el CV completo se despliega con su boton (o desde la barra)
+        function toggleMobileCv(open = !$('sheet').classList.contains('cv-full')) {
+            $('sheet').classList.toggle('cv-full', open);
+            const b = document.querySelector('.cv-more');
+            b.setAttribute('aria-expanded', open);
+            b.querySelector('i').className = `fa-solid fa-${open ? 'minus' : 'plus'}`;
+            b.querySelector('span').textContent = open ? 'Hide full CV' : 'See full CV';
+        }
         function goNav(which, e) {
             if (e) e.preventDefault();
             if (!introDone) endIntro();
@@ -1682,6 +1698,7 @@
                 // CV, proyectos y writings: cada boton abre su bloque ampliado
                 setFocus(id);
             } else {
+                if (which === 'cv') toggleMobileCv(true);
                 const stage = $('stage');
                 const top = $(id).getBoundingClientRect().top - stage.getBoundingClientRect().top + stage.scrollTop - 14;
                 stage.scrollTo({ top, behavior: 'smooth' });

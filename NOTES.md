@@ -37,6 +37,7 @@ Cada push a `main` actualiza la web.
 - Barra de navegación: botones Production y UI/UX (`goZone`).
 - Writings: tres artículos de ejemplo ocultos con `draft: true`; quitarlo cuando estén escritos. El de Gone Home sale como "Coming soon" (`soon: true`, sin enlace).
 - La intro solo sale en la primera visita (`introSeen` en localStorage).
+- Móvil: la portada enseña la presentación y los proyectos; el CV completo se despliega con "See full CV" (`toggleMobileCv`).
 - **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
   datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My work on the project" que solo menciona los tres roles. Nada de
   presupuesto, nombres, calendario ni lista de fichas. Cuando se anuncie, ampliar con la misma
