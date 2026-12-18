@@ -543,8 +543,8 @@ const projects = [
         subs: ['dorothy-ui', 'nexus-legends', 'nine-tails']
     },
     {
-        // produccion de Dorothy's Job en modo galeria (cuelga de la ficha del juego: parent 'dorothy').
-        // Laminas en assets/dorothy-production/ hechas a partir del Notion del proyecto (fuera del repo), sin nombres del equipo
+        // produccion de Dorothy's Job (cuelga de la ficha del juego: parent 'dorothy').
+        // Hecha a partir del Notion del proyecto (fuera del repo), sin nombres del equipo
         id: 'dorothy-production', parent: 'dorothy', kind: 'game', year: '2025', title: "Dorothy's Job · Production",
         banner: 'assets/dorothy/final-2.jpg', logo: 'assets/images/dorothy-logo.png',
         logoTag: 'PRODUCTION',
@@ -552,21 +552,89 @@ const projects = [
         subLine: 'Roadmap, sprints, scope and the team system',
         summary: "How we produced Dorothy's Job: roadmap, milestones, sprints and scope.",
         dialogue: "The production side of Dorothy's Job: how we planned it, tracked it and got it to Gold.",
-        card: [
-            ['Project', "Dorothy's Job"],
-            ['Work done', 'Associate Game Producer'],
-            ['Context', 'Commercial game out on Steam (20 to 40-person team)']
-        ],
         aboutTitle: 'Project context',
-        about: "From December to March I was the <b>only producer</b> on the project: I ran the concept phase, from choosing the idea to the first scope, and set up the team for the First Playable. From March on I shared production with <b>three other producers</b>: together we designed the system the team worked with (roadmap, sprints, daily reports, priorities and meetings), and I could put more of my time into game design. These boards are rebuilt from our Notion workspace, without the names of the team.",
+        about: "From December to March I was the <b>only producer</b> on the project: I ran the concept phase, from choosing the idea to the first scope, and set up the team for the First Playable. From March on I shared production with <b>three other producers</b>: together we designed the system the team worked with (roadmap, sprints, daily reports, priorities and meetings), and I could put more of my time into game design. Everything below is rebuilt from our Notion workspace, without the names of the team.",
         links: [ { text: 'See the full game page', project: 'dorothy', inAbout: true } ],
-        gallery: [
-            { title: 'Roadmap', fit: true, images: [ { src: 'assets/dorothy-production/board-01.jpg', r: 1.698, alt: 'Project roadmap from the concept phase to Gold' } ] },
-            { title: 'Milestone deliverables', fit: true, images: [ { src: 'assets/dorothy-production/board-02.jpg', r: 1.164, alt: 'First Playable deliverables by department' } ] },
-            { title: 'Planning by department', fit: true, images: [ { src: 'assets/dorothy-production/board-03.jpg', r: 0.75, alt: 'Design and programming timelines in Notion' } ] },
-            { title: 'Sprint tracking', fit: true, images: [ { src: 'assets/dorothy-production/board-04.jpg', r: 1.43, alt: 'Tasks and completion per sprint' } ] },
-            { title: 'Prioritising for the Alpha', fit: true, images: [ { src: 'assets/dorothy-production/board-05.jpg', r: 0.971, alt: 'Feature priorities, core scope and effort points' } ] },
-            { title: 'How the team worked', fit: true, images: [ { src: 'assets/dorothy-production/board-06.jpg', r: 1.635, alt: 'Production system, weekly meetings and onboarding' } ] }
+        facts: [],   // sin franja de datos: el contexto ya lo cuenta todo
+        // blocks: secciones de produccion montadas en la propia pagina (texto y cuadros, sin imagenes).
+        // Tipos: timeline, cards, checklist, gantt, bars, priorities, scope, numbers. Los pinta prodBlock() en index.html
+        blocks: [
+            { title: 'Roadmap', kicker: "Production · Dorothy's Job", sub: 'From idea to Gold', type: 'timeline', items: [
+                // [fecha, hito, nota, 'phase' si es una etapa y no un dia]
+                ['Dec – Mar', 'Concept phase', 'Solo producer', 'phase'],
+                ['Apr 24', 'First Playable'],
+                ['Jun 21', 'Madrid Otaku', 'Our first event, with a pre-alpha build'],
+                ['Jul 10', 'Alpha'],
+                ['Jul 31', 'Alpha 2.0'],
+                ['Aug 28', 'Pre-Beta'],
+                ['Sep 11', 'Beta'],
+                ['Oct 2', 'Gold'],
+                ['Dec 12', 'BIG Conference', 'Bilbao · Finalist, Best University Game']
+            ] },
+            { type: 'cards', items: [
+                { tag: 'December – March', title: 'Solo producer', points: [
+                    'Ran the concept phase on my own: idea selection, pitch and first scope of the game.',
+                    'Prepared the team and the workspace for the First Playable.' ] },
+                { tag: 'From March', title: 'Production team of 4', points: [
+                    'Shared production with three other producers.',
+                    'Together we designed the system: sprints, daily reports, epics and weekly meetings.',
+                    'With the load shared, I could focus more on game design.' ] }
+            ] },
+            { title: 'What each milestone needs', intro: 'Before a milestone we listed what every department had to deliver. This is the checklist for the <b>First Playable</b>.', type: 'checklist', items: [
+                // '!' delante = quedo sin marcar
+                ['Design', ['Core mechanics validated', 'Metrics established', 'Systems documentation', 'Game scope', 'Level design & beat chart plan', 'First Playable blockout']],
+                ['Art', ['Art bible', 'Key art', 'Character, environment & enemy concepts', 'Pipeline test in Unreal', 'Placeholder naming for design', 'Game and studio logo', 'Beauty corner']],
+                ['Programming', ['Dorothy: movement and 2 weapons', 'Enemies: AI and dirt', 'Basic UI, camera, win / lose', 'Research: dirt, saving, procedural', 'Documentation', 'Git and build protocols']],
+                ['Production', ['Mandate and sprints organised', 'Team organised by department', 'Production tools in use', 'Game and studio name chosen', 'Social media plan', '!Events calendar', '!Timeline', '!Pitch articulated']]
+            ] },
+            // gantt: cada persona es [nombre, [filas]]; cada tarea es [primer dia, ultimo dia, texto, tipo]. Tipos: work, check, qa
+            { title: 'Planning by department', intro: 'Every department had its own timeline inside the sprint. This is a <b>simplified recreation of our Gantt chart</b>, showing roughly what a sprint looked like in June, with the names of the team removed.', type: 'gantt', name: 'Design · Sprint 9', month: 'June 2025',
+                days: ['06', '09', '10', '11', '12', '13', '16', '17', '18', '19'], rows: [
+                ['Designer 1', [[[2, 5, 'Enemy buffs from dirt', 'work']], [[2, 5, 'Controls QA', 'qa']]]],
+                ['Me', [[[2, 5, 'Enemy & gimmick metrics', 'work'], [6, 9, 'Beat chart pacing review', 'check']], [[2, 5, 'QA', 'qa']]], 'me'],
+                ['Designer 2', [[[2, 5, 'Cursed rooms documentation', 'work'], [6, 9, 'Game feel check', 'check']], [[2, 5, 'Madrid Otaku level design', 'work'], [6, 9, 'Input check', 'check']]]],
+                ['Designer 3', [[[2, 5, 'Camera check', 'check'], [6, 9, 'Content lock check', 'check']], [[2, 5, 'QA', 'qa'], [6, 9, 'Save system', 'work']]]],
+                ['Designer 4', [[[2, 5, 'Narrative pacing check', 'check'], [6, 9, 'Alpha content check', 'check']], [[2, 5, 'Narrative reasons for systems', 'work'], [6, 9, 'Gameplay blockout review', 'check']]]],
+                ['Designer 5', [[[2, 5, 'QA pages and reports', 'work'], [6, 9, 'Layout 1 QA', 'qa']], [[2, 5, 'Madrid Otaku level design', 'work'], [6, 9, 'Art blockout review', 'check']]]]
+            ] },
+            { type: 'gantt', name: 'Programming · Sprint 10', month: 'June – July 2025', legend: true,
+                days: ['23', '24', '25', '26', '27', '30', '01', '02', '03', '04', '07', '08', '09'], rows: [
+                ['Programmer 1', [[[1, 5, 'Procedural rules review', 'check'], [6, 10, 'Room collision improvements', 'work'], [11, 13, 'QA', 'qa']], [[1, 5, 'Enemy buffs from dirt', 'work'], [6, 8, 'Dirt models', 'work']]]],
+                ['Programmer 2', [[[1, 5, 'UI and focus review', 'check'], [6, 10, 'Consumables review', 'check'], [11, 13, 'QA', 'qa']], [[1, 5, 'SFX implementation', 'work'], [6, 10, 'Consumable models', 'work'], [11, 13, 'SFX implementation', 'work']]]],
+                ['Programmer 3', [[[1, 5, 'State system', 'work'], [6, 10, 'Visual feedback', 'work'], [11, 13, 'QA', 'qa']], [[6, 8, 'VFX models', 'work']]]],
+                ['Programmer 4', [[[1, 5, 'Procedural rules review', 'check'], [6, 8, 'Melee special ability', 'work'], [9, 10, 'QA', 'qa'], [11, 13, 'Menu manager review', 'check']], [[4, 5, 'Build', 'work'], [6, 8, 'Moppressor update', 'work'], [9, 10, 'Build', 'work'], [11, 13, 'Build', 'work']]]],
+                ['Programmer 5', [[[1, 5, 'Dorothy animations', 'work'], [6, 10, 'Dorothy animations', 'work'], [11, 13, 'QA', 'qa']], [[6, 10, 'Dialogues between levels', 'work'], [11, 13, 'Weapon models', 'work']]]],
+                ['Programmer 6', [[[1, 5, 'Washee & Flashee update', 'work'], [6, 8, 'Special attack charge', 'work'], [9, 10, 'QA', 'qa'], [11, 13, 'QA', 'qa']]]],
+                ['Programmer 7', [[[1, 5, 'Camera and fog of war fix', 'work'], [6, 10, 'Minimap review', 'check'], [11, 13, 'QA', 'qa']]]],
+                ['Programmer 8', [[[1, 5, 'Damage type system', 'work'], [6, 10, 'Visual feedback', 'work'], [11, 13, 'QA', 'qa']], [[6, 10, 'Hygiene stations', 'work']]]]
+            ] },
+            { title: 'Sprint tracking', intro: 'Tasks planned in each sprint and how many of them we closed. The first ones carried up to 81 tasks; the last one before the Alpha had 23 and closed at 100%.', type: 'bars', items: [
+                // [sprint, tareas, % completado]
+                ['S02', 81, 84], ['S03', 68, 88], ['S04', 66, 95], ['S05', 41, 63], ['S06', 39, 56], ['S07', 42, 64], ['S08', 42, 60], ['S09', 19, 68], ['S10', 23, 100]
+            ] },
+            { title: 'Prioritising for the Alpha', intro: 'Every feature got a priority and a sub-priority (a, b, c), so each department knew what to do first. Tasks were estimated in <b>effort points</b>, with 20 points a week as the reference.', type: 'priorities', items: [
+                ['ASAP', [['Feather duster', 'a'], ['Flush Flush', 'a'], ['Beauty corner', 'a'], ['Dorothy', 'a'], ['Dust Bunny', 'a'], ['Slime', 'a'], ['Dirt', 'a'], ['Interaction', 'a'], ['Layout', 'a'], ['Vacuum cleaner', 'b'], ['Mop', 'b'], ['Camera', 'b'], ['Goblin', 'b'], ['Living room', 'b'], ['Victory / defeat', 'b'], ['Controls', 'c'], ['Hall / hub', 'c']]],
+                ['Soon', [['Kitchen', 'a'], ['Special abilities', 'a'], ['Spawn', 'a'], ['Shop', 'a'], ['Consumables', 'b'], ['HUD', 'b'], ['Modules', 'b'], ['Enemy variations', 'b'], ['Bathroom', 'c'], ['Gimmicks', 'c']]],
+                ['Not in a hurry', [['Dialogues', 'a'], ['Bedroom', 'a'], ['Menus', 'a'], ['Gorch', 'b'], ['Dark Lord', 'b'], ['Save system', 'c']]],
+                ['Any time', [['Dining room', 'a'], ['Library', 'b'], ['Attic', 'c']]]
+            ] },
+            { type: 'scope', items: [
+                ['Core', 'What the Alpha had to have', ['Weapons', 'Enemies', 'Consumables', 'Hub', 'Procedural generation', 'Camera', 'Dash', 'Dialogues between levels', 'Liquid dirt and dust', 'Fog of war', 'Enemy buffs from dirt', 'Fourth room']],
+                ['A', 'Next in line', ['Special attacks', 'Oozer variation', 'Dust Bunny variation', 'Specific gimmicks', 'Elites', 'Minimap', 'End-of-level grade']]
+            ] },
+            { title: 'How the team worked', intro: 'Everything lived in Notion: big features were split into tasks, tasks went into sprints, and each department reported its progress.', type: 'numbers', items: [
+                ['41', 'epics'], ['441', 'tasks'], ['9', 'sprints tracked'], ['120', 'daily reports']
+            ] },
+            { type: 'cards', items: [
+                { tag: 'Meetings', title: 'Weekly rhythm', points: [
+                    '<b>Monday:</b> department spokespeople with the project coordinator, then the general meeting with the whole team.',
+                    '<b>Wednesday:</b> check-in with the coordinator, task review and upcoming events.',
+                    '<b>Every two weeks:</b> game review with external reviewers.' ] },
+                { tag: 'New members', title: 'Onboarding', points: [
+                    'A welcome document with how the team was organised, the tools and the meetings.',
+                    'A spokesperson per department, rotating every two weeks.',
+                    'Production as the contact point for any general question.' ] }
+            ] }
         ]
     },
     {

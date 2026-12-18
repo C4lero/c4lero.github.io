@@ -626,6 +626,78 @@
         .d-h:first-child { margin-top: 0; }
         .d-h::after { content: ''; flex: 1; height: 4px; background: linear-gradient(90deg, var(--accent), transparent); transform: skewX(-30deg); }
         .d-main video { width: 100%; border: 4px solid var(--paper); box-shadow: 8px 8px 0 var(--accent); margin: 10px 0 6px; }
+        /* ================= BLOQUES DE PRODUCCION (Dorothy's Job · Production) =================
+           Cuadros oscuros y discretos: el rojo y el cian solo marcan lo importante */
+        .pb-wrap { container-type: inline-size; margin: 0 0 14px; }
+        .pb-box { background: #15161c; border: 1px solid #2c2e39; padding: 16px 18px; min-width: 0; }
+        .pb-box h4 { font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.15; margin: 0 0 10px; }
+        .pb-box h4 small { font-family: var(--ui); font-weight: 700; font-size: 14px; color: #a6aabb; margin-left: 6px; }
+        .pb-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; }
+        .pb-kicker > b { font-family: var(--ui); font-weight: 800; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
+        .pb-tag { display: block; font-family: var(--ui); font-weight: 800; font-size: 13.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--pop); margin-bottom: 4px; }
+        .pb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+        .pb-cards.small { grid-template-columns:  1fr; }
+        @container (min-width: 460px) { .pb-cards.small { grid-template-columns: 1fr 1fr; } }
+        @container (min-width: 780px) { .pb-cards.small { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pb-cards.small .pb-box { padding: 14px 13px; } }
+        .pb-list, .pb-check, .pb-prio, .pb-time { list-style: none; margin: 0; padding: 0; }
+        .pb-list { display: grid; gap: 8px; font-size: 15px; line-height: 1.5; }
+        .pb-list li { position: relative; padding-left: 18px; }
+        .pb-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+        .pb-check, .pb-prio { display: grid; gap: 7px; font-size: 14px; line-height: 1.4; }
+        .pb-check li, .pb-prio li { display: flex; gap: 9px; align-items: baseline; }
+        .pb-check i { color: var(--pop); flex: 0 0 auto; }
+        .pb-check .open, .pb-check .open i { color: #9a9eae; }
+        .pb-prio em { flex: 0 0 18px; text-align: center; font-family: var(--ui); font-weight: 800; font-style: normal; font-size: 13px; line-height: 18px; background: #2c2e39; color: #c3c6d2; }
+        .pb-prio em.a { background: var(--accent); color: var(--ink); }
+        .pb-prio em.b { background: var(--hl); color: var(--ink); }
+        /* linea temporal: en vertical si hay poco sitio, en horizontal si cabe */
+        .pb-box.pb-time { padding: 18px; }
+        .pb-time li { display: grid; grid-template-columns: 74px 14px 1fr; gap: 12px; padding-bottom: 18px; position: relative; }
+        .pb-time li:last-child { padding-bottom: 0; }
+        .pb-date { font-family: var(--ui); font-weight: 800; font-size: 15px; line-height: 20px; color: #c3c6d2; text-align: right; }
+        .pb-dot { width: 12px; height: 12px; margin-top: 4px; background: var(--accent); transform: rotate(45deg); z-index: 1; }
+        .pb-time li:not(:last-child)::before { content: ''; position: absolute; left: 91px; top: 10px; bottom: -10px; width: 2px; background: #454857; }
+        .pb-time .phase .pb-dot { background: var(--pop); }
+        .pb-time b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 20px; }
+        .pb-time small { display: block; font-size: 13px; line-height: 1.35; color: #b9bdcc; margin-top: 3px; }
+        @container (min-width: 780px) {
+            .pb-box.pb-time { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 20px 10px; }
+            .pb-time li { display: block; padding: 0 5px; text-align: center; }
+            .pb-date { display: block; text-align: center; }
+            .pb-dot { display: block; margin: 12px auto 14px; position: relative; }
+            .pb-time li:not(:last-child)::before { left: 50%; right: -50%; top: 37px; bottom: auto; width: auto; height: 2px; }
+            .pb-time .phase .pb-dot { width: 62%; height: 10px; margin: 13px auto 15px; transform: none; }
+            .pb-time b { font-size: 16.5px; }
+        }
+        /* calendario por persona */
+        .pb-scroll { overflow-x: auto; padding-bottom: 6px; }
+        .pb-gantt { min-width: 770px; }
+        .pb-days, .pb-person { display: grid; grid-template-columns: 104px repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+        .pb-days span { font-family: var(--ui); font-weight: 700; font-size: 13px; text-align: center; color: #a6aabb; }
+        .pb-person { border-top: 1px solid #2c2e39; padding: 5px 0; }
+        .pb-person > b { position: sticky; left: 0; z-index: 1; background: #15161c; font-size: 13px; font-weight: 600; align-self: stretch; display: flex; align-items: center; }
+        .pb-person.me > b { color: var(--pop); font-weight: 800; }
+        .pb-task { font-size: 12px; font-weight: 600; line-height: 22px; padding: 0 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #343746; color: var(--paper); }
+        .pb-task.check { background: var(--hl); color: var(--ink); }
+        .pb-task.qa { background: #1d6f94; }
+        .pb-legend { display: flex; gap: 8px; margin-top: 8px; }
+        /* sprints */
+        .pb-bars { display: flex; align-items: flex-end; gap: clamp(5px, 2cqw, 22px); }
+        .pb-col { flex: 1; min-width: 0; text-align: center; font-family: var(--ui); }
+        .pb-n { font-size: 14px; font-weight: 700; color: #b9bdcc; }
+        .pb-bar { display: flex; align-items: flex-end; background: #343746; margin: 4px 0 6px; }
+        .pb-bar i { display: block; width: 100%; background: var(--accent); }
+        .pb-col b { display: block; font-size: 17px; font-weight: 800; line-height: 1.1; }
+        .pb-s { font-size: 13px; font-weight: 700; color: #a6aabb; }
+        .pb-key { display: flex; gap: 18px; margin-top: 14px; font-size: 13px; color: #c3c6d2; }
+        .pb-key i { display: inline-block; width: 12px; height: 12px; margin-right: 7px; background: #343746; }
+        .pb-key i.done { background: var(--accent); }
+        @container (max-width: 600px) { .pb-n small { display: none; } .pb-col b { font-size: 14px; } }
+        .pb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .pb-chips span { font-size: 13.5px; padding: 3px 9px; background: #2c2e39; }
+        .pb-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+        .pb-nums b { display: block; font-family: var(--display); font-weight: 400; font-size: 38px; line-height: 1.1; }
+        .pb-nums span { font-family: var(--ui); font-weight: 700; font-size: 16px; color: #c3c6d2; }
         .contrib { background: #15161c; border-left: 6px solid var(--accent); padding: 16px 18px; margin-bottom: 14px; }
         /* nombre del rol como etiqueta grande, para que cada bloque destaque */
         .contrib h4 { display: inline-block; font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: .03em; line-height: 1; margin: 0 0 14px;
@@ -1761,6 +1833,24 @@
             // roja pequena (proyecto, trabajo hecho, contexto); despues el contexto y las galerias, explicadas con los pies de foto
             const miniCard = p.card ? `<dl class="mini-card">${p.card.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
             const gallery = () => (p.gallery || []).map(g => `${g.title ? `<h3 class="d-h">${g.title}</h3>` : ''}${g.intro ? `<p class="g-intro">${g.intro}</p>` : ''}<div class="c-group g-board">${g.sub ? `<h6>${g.sub}</h6>` : ''}${grpBody(g)}</div>`).join('');
+            // blocks: secciones de produccion (Dorothy's Job · Production) montadas con texto y cuadros en la propia pagina
+            const prodBlock = b => {
+                const head = `${b.title ? `<h3 class="d-h">${b.title}</h3>` : ''}${b.kicker ? `<div class="pb-kicker"><span class="tag tag-accent"><span>${b.kicker}</span></span><b>${b.sub}</b></div>` : ''}${b.intro ? `<p class="g-intro">${b.intro}</p>` : ''}`;
+                const body = {
+                    timeline: () => `<ol class="pb-box pb-time" style="--n: ${b.items.length}">${b.items.map(([d, t, note, phase]) => `<li${phase ? ' class="phase"' : ''}><span class="pb-date">${d}</span><i class="pb-dot" aria-hidden="true"></i><div><b>${t}</b>${note ? `<small>${note}</small>` : ''}</div></li>`).join('')}</ol>`,
+                    cards: () => `<div class="pb-cards">${b.items.map(c => `<div class="pb-box"><span class="pb-tag">${c.tag}</span><h4>${c.title}</h4><ul class="pb-list">${c.points.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+                    checklist: () => `<div class="pb-cards small">${b.items.map(([t, list]) => `<div class="pb-box"><h4>${t}</h4><ul class="pb-check">${list.map(x => x[0] === '!' ? `<li class="open"><i class="fa-regular fa-square" aria-label="Not done"></i>${x.slice(1)}</li>` : `<li><i class="fa-solid fa-square-check" aria-label="Done"></i>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+                    gantt: () => `<div class="pb-box"><h4>${b.name} <small>${b.month}</small></h4><div class="pb-scroll" tabindex="0" role="region" aria-label="${b.name}"><div class="pb-gantt" style="--n: ${b.days.length}">
+                        <div class="pb-days"><span></span>${b.days.map(d => `<span>${d}</span>`).join('')}</div>
+                        ${b.rows.map(([who, lanes, me]) => `<div class="pb-person${me ? ' me' : ''}"><b style="grid-row: 1 / span ${lanes.length}">${who}</b>${lanes.map((l, i) => l.map(([from, to, text, k]) => `<span class="pb-task ${k}" style="grid-row: ${i + 1}; grid-column: ${from + 1} / ${to + 2}" title="${text}">${text}</span>`).join('')).join('')}</div>`).join('')}
+                    </div></div></div>${b.legend ? `<div class="pb-legend"><span class="pb-task work">Work</span><span class="pb-task check">Review</span><span class="pb-task qa">QA</span></div>` : ''}`,
+                    bars: () => { const max = Math.max(...b.items.map(x => x[1])); return `<div class="pb-box"><div class="pb-bars">${b.items.map(([s, n, pct]) => `<div class="pb-col"><span class="pb-n">${n}<small> tasks</small></span><div class="pb-bar" style="height: ${Math.round(n / max * 190)}px"><i style="height: ${pct}%"></i></div><b>${pct}%</b><span class="pb-s">${s}</span></div>`).join('')}</div><div class="pb-key"><span><i class="done"></i>Completed</span><span><i></i>Planned</span></div></div>`; },
+                    priorities: () => `<div class="pb-cards small">${b.items.map(([t, list]) => `<div class="pb-box"><h4>${t}</h4><ul class="pb-prio">${list.map(([x, k]) => `<li><em class="${k}">${k}</em>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+                    scope: () => `<div class="pb-cards">${b.items.map(([t, sub, list]) => `<div class="pb-box"><h4>${t} <small>${sub}</small></h4><div class="pb-chips">${list.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('')}</div>`,
+                    numbers: () => `<div class="pb-nums">${b.items.map(([n, t]) => `<div class="pb-box"><b>${n}</b><span>${t}</span></div>`).join('')}</div>`
+                }[b.type];
+                return `${head}<div class="pb-wrap">${body()}</div>`;
+            };
             // parent: trabajo dentro de otra ficha; boton para volver a ella
             const parent = p.parent && projects.find(x => x.id === p.parent);
             const parentBack = parent ? `<button class="sub-back" onclick="openProject('${parent.id}', event)"><i class="fa-solid fa-arrow-left"></i> ${parent.title}</button>` : '';
@@ -1835,6 +1925,7 @@
                         ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>${p.aboutPoints ? `<ul class="about-points">${p.aboutPoints.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${aboutLinks ? `<div class="about-links">${aboutLinks}</div>` : ''}` : (p.details || '')}
                         ${subMenu ? `<div class="sub-menu">${subMenu}</div>` : ''}
                         ${gallery()}
+                        ${(p.blocks || []).map(prodBlock).join('')}
                         ${contribs}
                         ${shots && !p.shotsFirst ? `<h3 class="d-h">Final game screenshots</h3><div class="shots ${shotsCls}">${shots}</div>` : ''}
                         ${!p.about && !p.details && !contribs ? `<p class="d-soon">A full write-up of this project is coming soon.</p>` : ''}
