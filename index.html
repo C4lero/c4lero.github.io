@@ -370,6 +370,7 @@
         .sections { display: flex; gap: 4px; margin-left: 22px; padding-left: 18px; border-left: 3px solid rgba(255,255,255,.18); margin-right: auto; }
         .sections a.ext .ext-ico { font-size: 10px; color: var(--paper); opacity: .7; }
         .contact { margin-left: auto; padding-left: 18px; }
+        .sections a, .btn-cv { white-space: nowrap; }
         .sections a { font-family: var(--display); font-size: 17px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 13px 4px;
             transform: skewX(-12deg); display: flex; gap: 8px; align-items: center; transition: background .15s, color .15s; }
         .sections a > * { transform: skewX(12deg); }
@@ -595,6 +596,12 @@
         .sub-banner .sb-info { min-width: 0; font-family: var(--ui); font-weight: 800; font-size: 15px; line-height: 1.25; text-transform: uppercase; letter-spacing: .04em; color: var(--hl); }
         .sub-banner .b-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 1; background: var(--paper); color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; font-size: 12px; }
         .sub-banner:hover .b-go { background: var(--accent); }
+        /* bloque "Coming soon": apagado y sin efecto de boton */
+        .sub-banner.soon { cursor: default; padding-right: 18px; }
+        .sub-banner.soon:hover { transform: none; box-shadow: none; }
+        .sub-banner.soon .bg { filter: grayscale(.7) brightness(.7); }
+        .sub-banner.soon:hover .bg { transform: none; }
+        .sub-banner.soon .tag { position: relative; z-index: 1; }
         .sub-back { font-family: var(--ui); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); background: var(--pop);
             border: 2px solid var(--ink); padding: 5px 12px 4px; margin: 0 0 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
         .sub-back:hover { background: var(--hl); }
@@ -975,6 +982,18 @@
         .w-card h4 { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1; margin: 0; }
         .w-card p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #d9dbe4; }
         .w-card .w-read { font-family: var(--ui); font-weight: 800; font-size: 14px; text-transform: uppercase; color: var(--pop); }
+        /* un solo articulo publicado: ocupa todo el bloque en vez de dejar huecos vacios */
+        @media (min-width: 1024px) {
+            #writings:not(.is-open) .w-list:has(> .w-row:only-child) { grid-template-columns: 1fr; grid-auto-rows: 100%; }
+            #writings:not(.is-open) .w-row:only-child b { font-size: 24px; line-height: 1.12; -webkit-line-clamp: 4; }
+            #writings:not(.is-open) .w-row:only-child .w-time { font-size: 14px; }
+            #writings .w-grid:has(> .w-card:only-child) { grid-template-columns: 1fr; }
+            .w-card:only-child { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; }
+            .w-card:only-child img { height: clamp(240px, 44vh, 420px); border-bottom: 0; }
+            .w-card:only-child .w-body { padding: 24px 30px; gap: 14px; }
+            .w-card:only-child h4 { font-size: 34px; line-height: 1.08; }
+            .w-card:only-child p { font-size: 16px; }
+        }
         #writings .card-toggle { box-shadow: 4px 4px 0 var(--ink); }
         /* scroll dentro de Writings: la cabecera se queda fija arriba y la barra se ve clara */
         #writings:not(.is-open) .shelf-title { position: sticky; top: -22px; z-index: 3; background: var(--paper); margin: -22px -20px 8px; padding: 22px 20px 8px; }
@@ -1106,13 +1125,16 @@
         .cv-drop a:hover i { color: var(--ink); }
 
         /* con la navegacion nueva, en portatiles el contacto queda solo con iconos */
-        @media (max-width: 1439px) and (min-width: 1024px) {
+        @media (max-width: 1699px) and (min-width: 1024px) {
             .contact a.link span { display: none; }
             .contact { gap: 12px; }
         }
 
         /* ================= ESCRITORIO ESTRECHO ================= */
         @media (max-width: 1279px) and (min-width: 1024px) {
+            .btn-cv .long { display: none; }
+            .sections { margin-left: 12px; padding-left: 10px; gap: 2px; }
+            .sections a { font-size: 16px; padding: 6px 9px 4px; }
             #goods { width: 74vw; gap: 26px; }
             #panel { width: 74vw; }
             .card-scroll { padding: 4px 18px 18px; }
@@ -1180,15 +1202,20 @@
 
         /* moviles estrechos: en la cabecera solo queda el logo C4, las secciones y el contacto */
         @media (max-width: 480px) {
-            /* cinco iconos en la barra: mas juntos para que el boton CV no se salga */
+            /* seis iconos en la barra: mas juntos y el boton CV sin flecha para que el boton CV no se salga */
             .sections { margin-left: 4px; padding-left: 3px; margin-right: 2px; gap: 0; }
             .sections a { padding: 6px 6px 4px; }
             .contact { padding-left: 2px; }
             .brand > span:not(.brand-mark) { display: none; }
             .brand { flex: 0 0 auto; overflow: visible; }   /* solo queda el C4: que no se encoja hasta desaparecer */
             .sections a { padding: 6px 5px 4px; }
-            .contact { gap: 8px; }   /* un poco menos de hueco entre iconos para que quepa todo con el C4 */
+            .contact { gap: 7px; }   /* un poco menos de hueco entre iconos para que quepa todo con el C4 */
+            .btn-cv { padding: 6px 9px 4px; }
+            .btn-cv .fa-caret-down { display: none; }
         }
+
+        /* moviles muy estrechos (360px): iconos aun mas juntos */
+        @media (max-width: 370px) { .sections a { padding: 6px 3px 4px; } }
 
         /* ================= FORMAS ASIMETRICAS =================
            Capa encima de todo lo anterior: cajas y marcos irregulares (inspirado en Persona, sin copiarlo)
@@ -1265,8 +1292,9 @@
         <nav class="sections" aria-label="Sections">
             <a href="#about" data-nav="cv" onclick="goNav('cv', event)"><i class="fa-solid fa-user"></i><span>About me</span></a>
             <a href="#projects" data-nav="projects" onclick="goNav('projects', event)"><i class="fa-solid fa-gamepad"></i><span>Projects</span></a>
-            <!-- acceso directo a UI/UX & Other Work (ficha 'misc') -->
-            <a href="#misc" data-nav="uiux" onclick="goUiux(event)"><i class="fa-solid fa-pen-ruler"></i><span>UI/UX</span></a>
+            <!-- accesos directos a las zonas Production (ficha 'production') y UI/UX & Other Work (ficha 'misc') -->
+            <a href="#production" data-nav="production" onclick="goZone('production', event)"><i class="fa-solid fa-list-check"></i><span>Production</span></a>
+            <a href="#misc" data-nav="uiux" onclick="goZone('misc', event)"><i class="fa-solid fa-pen-ruler"></i><span>UI/UX</span></a>
             <a href="#writings" data-nav="writings" onclick="goNav('writings', event)"><i class="fa-solid fa-pen-nib"></i><span>Writings</span></a>
             <a href="https://c4lipo.itch.io" target="_blank" rel="noopener" class="ext" title="My jam games on itch.io"><i class="fa-brands fa-itch-io"></i><span>itch.io</span><i class="fa-solid fa-arrow-up-right-from-square ext-ico"></i></a>
         </nav>
@@ -1480,7 +1508,7 @@
         function renderShelf() {
             const feat = projects.find(p => p.featured) || projects[0];
             // los enlaces externos (itch.io) van en la cabecera, no en la estanteria
-            const rest = projects.filter(p => p !== feat && !p.external && !p.parent);   // parent: trabajos que van dentro de otra ficha (submenu de Misc)
+            const rest = projects.filter(p => p !== feat && !p.external && !p.parent && !p.navOnly);   // parent: trabajos que van dentro de otra ficha (submenus); navOnly: zonas que solo salen en la barra
             // en la portada solo se ven los primeros (orden de data.js); el resto, en la vista grande con "More projects"
             const SHELF_SHOWN = 3;
             const stats = (feat.stats || []).map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
@@ -1618,11 +1646,11 @@
         document.addEventListener('click', e => { if (!e.target.closest('#cvDrop')) toggleCvMenu(null, false); });
 
         // ---------- NAVEGACION DE LA CABECERA ----------
-        // boton UI/UX de la barra: abre directamente la ficha de UI/UX & Other Work
-        function goUiux(e) {
+        // botones Production y UI/UX de la barra: abren directamente su ficha
+        function goZone(id, e) {
             if (e) e.preventDefault();
             if (!introDone) endIntro();
-            openProject('misc', e);
+            openProject(id, e);
         }
         function goNav(which, e) {
             if (e) e.preventDefault();
@@ -1826,7 +1854,14 @@
                     <span class="sb-info">${s.subLine || [s.year, ...s.tags.slice(-2)].filter(Boolean).join(' · ')}</span>
                     <i class="fa-solid fa-chevron-right b-go"></i>
                 </a>`;
-            const subMenu = (p.subs || []).map(id => projects.find(x => x.id === id)).filter(Boolean).map(subBanner).join('');
+            const subMenu = (p.subs || []).map(id => projects.find(x => x.id === id)).filter(Boolean).map(subBanner).join('')
+                // soon: bloques "Coming soon", sin enlace
+                + (p.soon || []).map(s => `
+                <div class="sub-banner soon">
+                    <img class="bg" src="${s.banner}" alt=""><div class="shade"></div>
+                    <span class="sb-name"><img src="${s.logo}" alt="${s.title}"><b class="logo-tag">${s.logoTag}</b></span>
+                    <span class="tag tag-pop"><span>${s.text}</span></span>
+                </div>`).join('');
             // page en un rol: tarjeta grande a la ficha con todo ese trabajo (Dorothy: Production y UI/UX)
             const rolePage = id => { const s = projects.find(x => x.id === id); return s ? `<div class="sub-menu role-page">${subBanner(s)}</div>` : ''; };
             // card + gallery: fichas en modo galeria (trabajos de Miscellaneous). En vez de la franja de datos, una tarjeta
@@ -1923,7 +1958,7 @@
                         ${parentBack}
                         ${p.card ? miniCard : factBar}
                         ${p.about ? `<h3 class="d-h">${p.aboutTitle || 'About the game'}</h3><p>${p.about}</p>${p.aboutPoints ? `<ul class="about-points">${p.aboutPoints.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${aboutLinks ? `<div class="about-links">${aboutLinks}</div>` : ''}` : (p.details || '')}
-                        ${subMenu ? `<div class="sub-menu">${subMenu}</div>` : ''}
+                        ${subMenu ? `<div class="sub-menu${p.navOnly ? ' role-page' : ''}">${subMenu}</div>` : ''}
                         ${gallery()}
                         ${(p.blocks || []).map(prodBlock).join('')}
                         ${contribs}

@@ -543,9 +543,25 @@ const projects = [
         subs: ['dorothy-ui', 'nexus-legends', 'nine-tails']
     },
     {
-        // produccion de Dorothy's Job (cuelga de la ficha del juego: parent 'dorothy').
+        // zona Production: se entra desde el boton de la barra. navOnly: no sale como banner en Projects.
+        // Para anadir otro trabajo de produccion: una ficha con parent: 'production' y su id en subs.
+        id: 'production', kind: 'misc', navOnly: true, title: 'Production',
+        tags: ['Production', 'Planning', 'Team management'],
+        banner: 'assets/dorothy/final-3.jpg',
+        heroNoTags: true, funTitle: true,
+        summary: 'My work as a producer: planning, sprints, scope and team coordination.',
+        dialogue: "This is how I get games finished: planning, sprints, scope and a lot of talking to people. Take a look!",
+        aboutTitle: 'About',
+        about: "My work as a game producer: how I plan a project, organise the team, track the progress and keep the scope under control, from the first concept to launch.",
+        subs: ['dorothy-production'],
+        // soon: bloques sin enlace de trabajos que aun no se pueden ensenar (Guard My Hive esta sin anunciar).
+        // Cuando tenga su ficha: borrar de aqui y anadir su id en subs
+        soon: [{ title: 'Guard My Hive', logo: 'assets/guard-my-hive/logo.png', logoTag: 'PRODUCTION', banner: 'assets/images/guard-my-hive-banner.jpg', text: 'Coming soon' }]
+    },
+    {
+        // produccion de Dorothy's Job (cuelga de la zona Production; la ficha del juego enlaza aqui desde su bloque de Game Producer).
         // Hecha a partir del Notion del proyecto (fuera del repo), sin nombres del equipo
-        id: 'dorothy-production', parent: 'dorothy', kind: 'game', year: '2025', title: "Dorothy's Job · Production",
+        id: 'dorothy-production', parent: 'production', kind: 'game', year: '2025', title: "Dorothy's Job · Production",
         banner: 'assets/dorothy/final-2.jpg', logo: 'assets/images/dorothy-logo.png',
         logoTag: 'PRODUCTION',
         tags: ['Producer', 'Roadmap, sprints & scope', 'Out on Steam'],
@@ -884,6 +900,7 @@ const projects = [
 // Articulos: se ven en el bloque Writings y se leen en la propia pagina.
 // - topic: la tematica en UNA palabra (es lo que se ve en la lista corta junto al titulo y el tiempo de lectura).
 // - thumb (opcional): imagen cuadrada para la miniatura de la lista. Si no la pones, se usa un recorte de 'image'.
+// - draft: true = borrador, no sale en la web.
 // - content: el texto del articulo en HTML. Usa <h3> para subtitulos, <p> para parrafos,
 //   <blockquote> para citas y <figure><img src="..."><figcaption>...</figcaption></figure> para imagenes.
 const articles = [
@@ -915,7 +932,8 @@ const articles = [
             <p>Afterwards I searched the web for videos and articles about the game and its ending, and found out that the story doesn't even have an official resolution. That was when I catalogued <em>Her Story</em> as one of the best examples of immersion and nonlinear storytelling I have ever played.</p>`
     },
     {
-        // ARTICULO DE EJEMPLO: cambia el titulo, los datos y el content por tu articulo real
+        // ARTICULO DE EJEMPLO: escribe el content de verdad y borra "draft: true" para publicarlo
+        draft: true,
         title: "Cleaning Meets Combat: Designing Dorothy's Job Core Loop",
         image: 'assets/dorothy/final-1.jpg',
         tag: 'Design Postmortem', topic: 'Design', readTime: '7 min read', date: 'Coming soon',
@@ -931,7 +949,8 @@ const articles = [
             <p>The changes we made, why, and what we learned along the way.</p>`
     },
     {
-        // ARTICULO DE EJEMPLO
+        // ARTICULO DE EJEMPLO: escribe el content de verdad y borra "draft: true" para publicarlo
+        draft: true,
         title: 'Producing a Student Game: From 20 to 40 People',
         image: 'assets/dorothy/final-3.jpg',
         tag: 'Production', topic: 'Production', readTime: '6 min read', date: 'Coming soon',
@@ -947,7 +966,8 @@ const articles = [
             <p>Milestones, scope cuts and the pre-launch campaign.</p>`
     },
     {
-        // ARTICULO DE EJEMPLO
+        // ARTICULO DE EJEMPLO: escribe el content de verdad y borra "draft: true" para publicarlo
+        draft: true,
         title: '48 Hours, One Die: Lessons from GMTK Jam',
         image: 'assets/images/diescend-banner.jpg',
         tag: 'Game Jam', topic: 'Jams', readTime: '4 min read', date: 'Coming soon',
@@ -962,7 +982,7 @@ const articles = [
             <h3>What the ranking taught me</h3>
             <p>Feedback from players and what I would do differently.</p>`
     }
-];
+].filter(a => !a.draft);
 
 // Ficha de personaje (el bloque CV). Edita aqui tus datos.
 // Contenido sacado de tus CV (carpeta pdf/).
@@ -976,7 +996,7 @@ const profile = {
     // lo que digo al pasar el raton por el CV
     dialogue: "So, you need someone to design your game... or to keep your team and your project on track? Well, that's exactly what I do!",
     // presentacion corta: es lo que se ve en el bloque CV sin ampliar
-    pitch: "Hi! I'm a game designer who thrives on designing, prototyping and documenting core mechanics and game concepts for a living, mostly in Unreal Engine 5, Unity and Godot.<br>I'm also a game producer specialized in coordinating development teams and getting games finished, from first concept to launch!",
+    pitch: "Hi! I'm a <b>game designer and producer</b>. I design, prototype and document core mechanics in Unreal Engine 5, Unity and Godot, and I coordinate teams to get games finished, from first concept to launch.<br>I also work as a <b>UI/UX designer and artist</b>, so I can take an idea from paper to the screen.",
     // los CV descargables (boton de la cabecera y CV ampliado)
     cvs: [
         { label: 'Game Designer CV', file: 'pdf/EN_CV_Juan_Antonio_Calero_Game_Designer.pdf' },
