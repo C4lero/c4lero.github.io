@@ -313,13 +313,6 @@
             padding: 7px 14px 6px; transform: skewX(-12deg); display: inline-block; box-shadow: 4px 4px 0 var(--paper); transition: box-shadow .15s, transform .15s; }
         .btn-link:hover { transform: skewX(-12deg) translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pop); }
         .back-mini { font-family: var(--ui); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--hl); margin-bottom: 12px; display: inline-block; }
-        .proj-card { position: relative; display: block; width: 100%; height: 150px; overflow: hidden; border: 3px solid var(--paper); text-align: left; margin-bottom: 14px; transition: transform .2s var(--ease-snap), box-shadow .2s; }
-        .proj-card:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 8px 8px 0 var(--accent); }
-        .proj-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .proj-card .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,12,.95), transparent 70%); }
-        .proj-card .txt { position: absolute; inset: auto 0 0 0; padding: 12px; }
-        .proj-card .txt h3 { font-family: var(--display); font-size: 24px; margin: 0; line-height: 1; }
-        .proj-card .txt p { margin: 4px 0 0; font-size: 13px; color: #d9dbe4; }
 
         /* ================= VERSION CORTA / EXPANDIDA =================
            .less  = lo que se ve de primeras (poca info, mas grande)
@@ -398,7 +391,7 @@
         #writingsBody { display: flex; flex-direction: column; gap: 6px; }
         body.focus-shelf #writings { opacity: 0; pointer-events: none; }
 
-        /* ================= BANNERS DE PROYECTOS (estilo Project Vault) ================= */
+        /* ================= BANNERS DE PROYECTOS ================= */
         .banners { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
         .banner { position: relative; display: block; height: 58px; flex-shrink: 0; overflow: hidden; border: 3px solid var(--ink); background: var(--ink); color: var(--paper);
             transition: transform .2s var(--ease-snap), box-shadow .2s; }
@@ -545,7 +538,7 @@
         .pitch.big { font-size: 15px; margin-bottom: 4px; }
         .less .expand-btn { margin-top: 12px; }
 
-        /* ================= VISTA AMPLIADA (juegos, articulos, vault) =================
+        /* ================= VISTA AMPLIADA (juegos, articulos) =================
            Ocupa el mismo espacio grande que el CV expandido. La barra de dialogo se queda. */
         /* boton grande para volver: fijo arriba a la izquierda, no se va al hacer scroll */
         .panel-back { position: absolute; z-index: 5; top: 16px; right: 22px; display: flex; align-items: center; gap: 10px;
@@ -813,10 +806,6 @@
         .prose code { background: #15161c; padding: 1px 6px; }
         .more-reads { padding-top: 10px; }
         .more-reads .article { width: 100%; text-align: left; margin-bottom: 10px; }
-        .vault-head { padding: 26px 32px 6px; }
-        .vault-head .d-title { margin-top: 10px; }
-        .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 14px 32px 0; }
-        .vault-grid .proj-card { margin: 0; }
         @media (min-width: 1024px) {
             #panel { left: 2.5vw; right: 2.5vw; width: auto !important; top: calc(var(--header-h) + 20px); bottom: calc(var(--dlg-h) + 40px);
                 clip-path: none; border: 5px solid var(--paper); box-shadow: 12px 12px 0 var(--ink);
@@ -846,7 +835,6 @@
             .d-hero:has(.award-stamp) .d-titlerow { gap: 14px; }
             .d-logo { height: 60px; }
             .prose { padding: 22px 18px 0; font-size: 16px; }
-            .vault-grid { padding: 14px 18px 0; }
             .shots { grid-template-columns: 1fr; }
         }
 
@@ -993,7 +981,6 @@
         /* proyecto sin imagen: fondo de trama con los colores de la web */
         .ph-img { position: absolute; inset: 0; width: 100%; height: 100%;
             background: radial-gradient(var(--bg-d) 1.6px, transparent 2px) 0 0 / 11px 11px, repeating-linear-gradient(-45deg, #23252e 0 14px, #1a1c23 14px 28px); }
-        .proj-card .ph-img { position: absolute; }
         .skill-group { margin-bottom: 10px; }
         .skill-label { display: block; font-family: var(--ui); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--hl); margin-bottom: 5px; }
         .cv-downloads { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
@@ -1283,7 +1270,7 @@
         </div>
     </main>
 
-    <!-- VISTA AMPLIADA: juegos, articulos y el vault se leen aqui, sin cambiar de pagina -->
+    <!-- VISTA AMPLIADA: juegos y articulos se leen aqui, sin cambiar de pagina -->
     <aside id="panel" aria-hidden="true" aria-label="Details" inert>
         <button class="panel-back" onclick="closePanel()"><i class="fa-solid fa-arrow-left"></i> Back to main <kbd>Esc</kbd></button>
         <div id="panelBody"></div>
@@ -1441,7 +1428,7 @@
                         ${stats ? `<div class="stats" style="--n:${feat.stats.length}">${stats}</div>` : ''}
                     </div>
                 </a>`;
-            // banner estilo Project Vault: imagen de fondo, degradado y el LOGO del juego
+            // banner: imagen de fondo, degradado y el LOGO del juego
             // (si un juego no tiene logo en data.js, se muestra su titulo en texto)
             const banner = (p, big) => {
                 const name = p.logo ? `<img class="b-logo ${p.squareLogo ? 'square' : ''}" src="${p.logo}" alt="${p.title}"${p.logoZoom ? ` style="--lz:${p.logoZoom}"` : ''}>`
@@ -1602,7 +1589,7 @@
             const art = /^article-(\d+)$/.exec(h);
             if (p) openProject(p.id);
             else if (art && articles[+art[1]]) openArticle(+art[1]);
-            else if (h === 'vault') openVault();
+            else if (h === 'vault') { history.replaceState(null, '', cleanUrl()); goNav('projects'); }   // enlaces antiguos al Project Vault: ahora van a la vista de Projects
             else return false;
             return true;
         }
@@ -1857,7 +1844,7 @@
                         ${p.youtube ? `<div class="d-video">${ytPlayer(p.youtube, p.title)}<span class="cap"><i class="fa-brands fa-youtube"></i> ${p.youtubeLabel || 'Trailer'}</span></div>` : ''}
                         ${links ? `<div class="d-links">${links}</div>` : ''}
                         ${parent ? `<button class="back-mini" onclick="openProject('${parent.id}', event)"><i class="fa-solid fa-arrow-left"></i> Back to ${parent.title}</button>` : ''}
-                        <button class="back-mini" onclick="openVault(event)"><i class="fa-solid fa-grip"></i> All projects</button>
+                        <button class="back-mini" onclick="goNav('projects', event)"><i class="fa-solid fa-grip"></i> All projects</button>
                     </aside>
                 </div>`;
             showPanel(html, p.dialogue || "Take your time, there's plenty to see.", p.id);
@@ -1882,20 +1869,6 @@
                 <article class="prose">${a.content || `<p>${a.summary}</p>`}</article>
                 ${others ? `<div class="prose more-reads"><h3>Keep reading</h3>${others}</div>` : ''}`;
             showPanel(html, a.dialogue, `article-${i}`);
-        }
-
-        function openVault(event) {
-            if (event) { event.preventDefault(); event.stopPropagation(); }
-
-            const html = `
-                <header class="vault-head"><span class="tag tag-accent"><span>All my projects</span></span><h2 class="d-title">Project Vault</h2></header>
-                <div class="vault-grid">${projects.filter(p => !p.parent).map(p => {
-                const open = p.external ? `<a class="proj-card" href="${p.external}" target="_blank" rel="noopener">` : `<button class="proj-card" onclick="openProject('${p.id}', event)">`;
-                return `${open}${bannerImg(p, "")}<div class="shade"></div>
-                    ${p.year ? `<span class="tag tag-paper" style="position:absolute;top:10px;left:10px"><span>${p.year}</span></span>` : ''}
-                    <div class="txt"><h3>${p.title}</h3><p>${p.summary}</p></div>${p.external ? '</a>' : '</button>'}`;
-            }).join('')}</div>`;
-            showPanel(html, vault.dialogue, 'vault');
         }
 
         // ---------- INTRO: el tendero saluda, se aparta y entra la mercancia ----------

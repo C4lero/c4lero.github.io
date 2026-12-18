@@ -979,8 +979,3 @@ const profile = {
         { text: 'Honours (Matrícula de Honor) for my Final Degree Project', note: 'Crisis Sim Game', projectId: 'crisis-sim' }
     ]
 };
-
-// Lo que digo al abrir el Project Vault (todos los proyectos juntos)
-const vault = {
-    dialogue: "Ah yes, the vault. Everything I've worked on is stored here. Start with the first one, it's my favourite!"
-};
