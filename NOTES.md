@@ -28,12 +28,14 @@ Cada push a `main` actualiza la web.
 - Textos de la web en inglés; comentarios del código y commits en español.
 - Las fichas se escriben en primera persona en los `dialogue`.
 
-## Estado / pendiente (a 4 dic 2026)
+## Estado / pendiente (a 18 dic 2026)
 
 - Proyectos en `data.js`: Dorothy's Job (destacado), Diescend, Guard My Hive, Crisis Sim Game,
   Ready, Steadicam!, Serpentina, Walking Time, UI/UX & Other Work (antes Miscellaneous; id 'misc') y el enlace a itch.io.
 - Últimas fichas trabajadas a fondo: Dorothy's Job y Diescend (con visor de imágenes en la página).
 - **UI/UX & Other Work** (id 'misc'): submenú de banners finos (Dorothy's Job · UI/UX, Nexus Legends, Nine Tails). Sus fichas van en modo galería (tarjeta roja `card` + `gallery` con `title`/`sub`/`tiles`/`wide`). Nexus Legends está acabada: láminas en `assets/nexus/board-*.jpg` y piezas sueltas en `assets/nexus/pieces/`. Nine Tails también está acabada: láminas del documento de diseño en `assets/nine-tails/`, montadas a partir del PDF "9 TAILS" (fuera del repo), con el mapa isométrico y las fuentes de poder; logo de Kumiho junto al título (`nameBadge`). El banner de la sección es un collage (`assets/misc/misc-banner.jpg`), con título en Bungee (`funTitle`) y sin etiquetas dentro de la ficha (`heroNoTags`). Dorothy's Job · UI/UX (id 'dorothy-ui') reúne toda la UI del juego (láminas en `assets/dorothy-ui/`, piezas en `assets/dorothy-ui/pieces/`); la ficha del juego enlaza ahí desde su bloque de UI Artist (`link` con `project`). Material original en Proyectos/Dorothy UI: los retratos de diálogo, iconos de armas, logo y el marco Clean Room no son míos. Serpentina tiene ya su ficha de jam (logo sacado del banner de itch.io; página del juego en portaminas.itch.io). Con 7 juegos en More games, el último banner impar ocupa las dos columnas.
+- **Dorothy's Job · Production** (id 'dorothy-production', parent 'dorothy', no sale en Projects): seis láminas en `assets/dorothy-production/` hechas a partir del Notion del juego (fuera del repo), sin nombres del equipo salvo el mío: no subir capturas sin anonimizar. Se entra desde el bloque Game Producer de la ficha (campo `page` del rol, igual que la UI en UI Artist) y desde el CV (`more`).
+- Barra de navegación: botón UI/UX que abre la ficha 'misc'.
 - **Guard My Hive**: proyecto aún sin anunciar. Ficha simplificada a propósito: de qué va el juego,
   datos, una captura del prototipo con marca de agua `wip` y las piezas con el logo (`badge`), y un solo bloque "My work on the project" que solo menciona los tres roles. Nada de
   presupuesto, nombres, calendario ni lista de fichas. Cuando se anuncie, ampliar con la misma

@@ -91,6 +91,8 @@ const projects = [
                     'Built the <b>monthly planning</b> following an Agile methodology: broke every feature down into tasks and pipelines, assigned them and tracked their progress end to end with <b>Notion databases</b>.',
                     'Ran the Steam launch: store page, Steamworks setup and a 4-week pre-launch campaign with <b>550+ wishlists</b>, leading to <b>34,600+ units distributed and 84% positive reviews</b>.'
                 ],
+                // page: tarjeta grande (banner) a la ficha con todo el trabajo de produccion, debajo de los puntos del rol
+                page: 'dorothy-production',
                 highlights: [
                     ['Team scaling', 'Set up communication pipelines so the team could double in size without losing alignment.'],
                     ['Risk mitigation', 'Planned backup solutions for critical technical features, like procedural generation, to protect the deadlines.']
@@ -125,8 +127,8 @@ const projects = [
                         ]
                     }
                 ],
-                // boton a la ficha con toda la UI del juego (dentro de UI/UX & Other Work)
-                link: { text: 'See all my UI/UX work on the game', project: 'dorothy-ui' },
+                // page: tarjeta grande (banner) a la ficha con toda la UI del juego, debajo de los puntos del rol
+                page: 'dorothy-ui',
                 highlights: [
                     ['HUD readability', 'Balanced the cleaning meters, health and timer so they stay clear at high speed.'],
                     ['Style cohesion', "Custom pop-art UI components matching the game's comic-book look."]
@@ -541,6 +543,33 @@ const projects = [
         subs: ['dorothy-ui', 'nexus-legends', 'nine-tails']
     },
     {
+        // produccion de Dorothy's Job en modo galeria (cuelga de la ficha del juego: parent 'dorothy').
+        // Laminas en assets/dorothy-production/ hechas a partir del Notion del proyecto (fuera del repo), sin nombres del equipo
+        id: 'dorothy-production', parent: 'dorothy', kind: 'game', year: '2025', title: "Dorothy's Job · Production",
+        banner: 'assets/dorothy/final-2.jpg', logo: 'assets/images/dorothy-logo.png',
+        logoTag: 'PRODUCTION',
+        tags: ['Producer', 'Roadmap, sprints & scope', 'Out on Steam'],
+        subLine: 'Roadmap, sprints, scope and the team system',
+        summary: "How we produced Dorothy's Job: roadmap, milestones, sprints and scope.",
+        dialogue: "The production side of Dorothy's Job: how we planned it, tracked it and got it to Gold.",
+        card: [
+            ['Project', "Dorothy's Job"],
+            ['Work done', 'Associate Game Producer'],
+            ['Context', 'Commercial game out on Steam (20 to 40-person team)']
+        ],
+        aboutTitle: 'Project context',
+        about: "From December to March I was the <b>only producer</b> on the project: I ran the concept phase, from choosing the idea to the first scope, and set up the team for the First Playable. From March on I shared production with <b>three other producers</b>: together we designed the system the team worked with (roadmap, sprints, daily reports, priorities and meetings), and I could put more of my time into game design. These boards are rebuilt from our Notion workspace, without the names of the team.",
+        links: [ { text: 'See the full game page', project: 'dorothy', inAbout: true } ],
+        gallery: [
+            { title: 'Roadmap', fit: true, images: [ { src: 'assets/dorothy-production/board-01.jpg', r: 1.698, alt: 'Project roadmap from the concept phase to Gold' } ] },
+            { title: 'Milestone deliverables', fit: true, images: [ { src: 'assets/dorothy-production/board-02.jpg', r: 1.164, alt: 'First Playable deliverables by department' } ] },
+            { title: 'Planning by department', fit: true, images: [ { src: 'assets/dorothy-production/board-03.jpg', r: 0.75, alt: 'Design and programming timelines in Notion' } ] },
+            { title: 'Sprint tracking', fit: true, images: [ { src: 'assets/dorothy-production/board-04.jpg', r: 1.43, alt: 'Tasks and completion per sprint' } ] },
+            { title: 'Prioritising for the Alpha', fit: true, images: [ { src: 'assets/dorothy-production/board-05.jpg', r: 0.971, alt: 'Feature priorities, core scope and effort points' } ] },
+            { title: 'How the team worked', fit: true, images: [ { src: 'assets/dorothy-production/board-06.jpg', r: 1.635, alt: 'Production system, weekly meetings and onboarding' } ] }
+        ]
+    },
+    {
         // trabajo de UI/UX & Other Work (parent): toda la UI de Dorothy's Job en modo galeria. La ficha del juego enlaza aqui
         // desde su bloque de UI Artist. Laminas en assets/dorothy-ui/*.jpg y piezas sueltas en assets/dorothy-ui/pieces/
         id: 'dorothy-ui', parent: 'misc', kind: 'misc', year: '2025', title: "Dorothy's Job · UI/UX",
@@ -904,6 +933,7 @@ const profile = {
         {
             role: 'Associate Game Producer & Game / UI/UX Designer', company: 'Bola 13 Studios', logo: 'assets/logos/bola13.png', place: 'Madrid, on-site',
             project: "Dorothy's Job · Unreal Engine 5", projectId: 'dorothy', dates: 'Jan 2025 – Feb 2026',
+            more: [ { text: 'See my production work', projectId: 'dorothy-production' } ],   // enlaces extra junto al del juego
             points: [
                 'Designed and iterated the main game loop around the synergy between simultaneous combat and cleaning.',
                 'Built a progression across 10 procedurally generated levels.',

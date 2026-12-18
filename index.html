@@ -457,6 +457,10 @@
             /* los rayos solo durante la intro: luego se apagan para no tapar la ficha */
             .burst { transition: opacity .6s ease; }
             body.intro-done .burst { opacity: 0; }
+            /* pasada la intro, la silueta y los rayos (invisibles) dejan pasar los clics:
+               su caja cuadrada tapaba la mitad izquierda de los articulos de Writings */
+            .burst { pointer-events: none; }
+            body.intro-done #shopkeeper .keeper-art { pointer-events: none; }
             /* version corta de la estanteria algo mas compacta para que quepa encima de la barra */
             .less .featured { height: 150px; }
             .less .shelf-title { margin: 10px 0 6px; font-size: 20px; }
@@ -573,6 +577,10 @@
         .end-links { margin: 28px 0 6px; }
         /* submenu (Miscellaneous): banners finos, uno por trabajo */
         .sub-menu { display: flex; flex-direction: column; gap: 10px; margin: 26px 0 26px; }
+        /* tarjeta de un rol (page): enlace grande a la ficha con todo ese trabajo, debajo de los puntos del rol */
+        .sub-menu.role-page { margin: 18px 0 22px; }
+        .sub-menu.role-page .sb-name { flex: 0 0 auto; }   /* que la etiqueta (PRODUCTION) no se monte sobre el texto */
+        .sub-menu.role-page .sb-name img { max-width: 120px; }
         .d-main { min-width: 0; }   /* que el texto de una linea del submenu no ensanche la columna en movil */
         .sub-banner { position: relative; display: flex; align-items: center; gap: 18px; height: 78px; padding: 0 56px 0 18px; overflow: hidden;
             border: 3px solid var(--ink); border-left: 10px solid var(--pop); background: var(--ink); color: var(--paper); text-decoration: none;
@@ -614,6 +622,7 @@
             .sub-banner .logo-tag { font-size: 22px; padding: 3px 7px 1px; }
             .logo-tag.big { font-size: 40px; }
             .sub-banner .sb-info { font-size: 12.5px; }
+            .sub-menu.role-page .sub-banner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }   /* tarjeta de rol: el texto debajo del logo */
         }
         /* banner sin logo (Miscellaneous): titulo grande en texto con su subtitulo en una cinta */
         .banner .b-title { display: flex; flex-direction: column; align-items: center; gap: 4px; overflow: visible; white-space: normal; }
@@ -977,6 +986,7 @@
         .timeline .t-game a { color: var(--pop); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color .15s; }
         .timeline .t-game a:hover { color: var(--paper); }
         .timeline .t-game a i { font-size: 11px; margin-left: 2px; }
+        .timeline .t-game a.t-extra { margin-left: 14px; color: var(--hl); }   /* enlace extra (produccion de Dorothy) */
         .awards .aw-link { color: var(--pop); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color .15s; }
         .awards .aw-link:hover { color: var(--paper); }
         .awards .aw-link i { font-size: 10px; margin-left: 2px; }
@@ -1111,6 +1121,10 @@
 
         /* moviles estrechos: en la cabecera solo queda el logo C4, las secciones y el contacto */
         @media (max-width: 480px) {
+            /* cinco iconos en la barra: mas juntos para que el boton CV no se salga */
+            .sections { margin-left: 4px; padding-left: 3px; margin-right: 2px; gap: 0; }
+            .sections a { padding: 6px 6px 4px; }
+            .contact { padding-left: 2px; }
             .brand > span:not(.brand-mark) { display: none; }
             .brand { flex: 0 0 auto; overflow: visible; }   /* solo queda el C4: que no se encoja hasta desaparecer */
             .sections a { padding: 6px 5px 4px; }
@@ -1192,6 +1206,8 @@
         <nav class="sections" aria-label="Sections">
             <a href="#about" data-nav="cv" onclick="goNav('cv', event)"><i class="fa-solid fa-user"></i><span>About me</span></a>
             <a href="#projects" data-nav="projects" onclick="goNav('projects', event)"><i class="fa-solid fa-gamepad"></i><span>Projects</span></a>
+            <!-- acceso directo a UI/UX & Other Work (ficha 'misc') -->
+            <a href="#misc" data-nav="uiux" onclick="goUiux(event)"><i class="fa-solid fa-pen-ruler"></i><span>UI/UX</span></a>
             <a href="#writings" data-nav="writings" onclick="goNav('writings', event)"><i class="fa-solid fa-pen-nib"></i><span>Writings</span></a>
             <a href="https://c4lipo.itch.io" target="_blank" rel="noopener" class="ext" title="My jam games on itch.io"><i class="fa-brands fa-itch-io"></i><span>itch.io</span><i class="fa-solid fa-arrow-up-right-from-square ext-ico"></i></a>
         </nav>
@@ -1328,8 +1344,8 @@
             hoverTimer = setTimeout(() => say(text), 110);
         }
         const IDLE_LINE = () => isDesktop()
-            ? "Here's the merchandise: my CV, my games and my writings. Hover anything and I'll tell you about it!"
-            : "Here's the merchandise: my CV, my games and my writings. Tap anything to see more!";
+            ? "Here's my CV, my games and my writings. Hover anything and I'll tell you about it!"
+            : "Here's my CV, my games and my writings. Tap anything to see more!";
 
         // ---------- FICHA DE PERSONAJE ----------
         function renderSheet() {
@@ -1346,7 +1362,7 @@
                     ${e.project ? `<div class="t-game">${
                         e.projectId ? `<a href="#${e.projectId}" onclick="openProject('${e.projectId}', event)">${e.project} <i class="fa-solid fa-arrow-right"></i></a>`
                         : e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.project} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
-                        : e.project}</div>` : ''}
+                        : e.project}${(e.more || []).map(m => ` <a class="t-extra" href="#${m.projectId}" onclick="openProject('${m.projectId}', event)">${m.text} <i class="fa-solid fa-arrow-right"></i></a>`).join('')}</div>` : ''}
                     <ul>${e.points.map(p => `<li>${p}</li>`).join('')}</ul>
                 </li>`).join('');
             const skills = profile.skills.map(([group, list]) => `
@@ -1543,6 +1559,12 @@
         document.addEventListener('click', e => { if (!e.target.closest('#cvDrop')) toggleCvMenu(null, false); });
 
         // ---------- NAVEGACION DE LA CABECERA ----------
+        // boton UI/UX de la barra: abre directamente la ficha de UI/UX & Other Work
+        function goUiux(e) {
+            if (e) e.preventDefault();
+            if (!introDone) endIntro();
+            openProject('misc', e);
+        }
         function goNav(which, e) {
             if (e) e.preventDefault();
             if (!introDone) endIntro();
@@ -1738,13 +1760,16 @@
             // (con video la franja va sin las cifras grandes: ya salen en los datos de al lado)
             const factBar = facts.length ? `<div class="d-factbar"><dl class="d-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>` : '';
             // subs: submenu de banners finos con los trabajos que van dentro de esta ficha (Miscellaneous)
-            const subMenu = (p.subs || []).map(id => projects.find(x => x.id === id)).filter(Boolean).map(s => `
+            const subBanner = s => `
                 <a class="sub-banner" href="#${s.id}" onclick="openProject('${s.id}', event)" onmouseenter="sayProject('${s.id}')" onfocus="sayProject('${s.id}')">
                     ${bannerImg(s, "bg")}<div class="shade"></div>
                     <span class="sb-name">${s.logo ? `<img src="${s.logo}" alt="${s.title}">` : `<b>${s.title}</b>`}${s.logoTag ? `<b class="logo-tag">${s.logoTag}</b>` : ""}${s.nameBadge ? `<img class="sb-badge" src="${s.nameBadge}" alt="">` : ""}</span>
                     <span class="sb-info">${s.subLine || [s.year, ...s.tags.slice(-2)].filter(Boolean).join(' · ')}</span>
                     <i class="fa-solid fa-chevron-right b-go"></i>
-                </a>`).join('');
+                </a>`;
+            const subMenu = (p.subs || []).map(id => projects.find(x => x.id === id)).filter(Boolean).map(subBanner).join('');
+            // page en un rol: tarjeta grande a la ficha con todo ese trabajo (Dorothy: Production y UI/UX)
+            const rolePage = id => { const s = projects.find(x => x.id === id); return s ? `<div class="sub-menu role-page">${subBanner(s)}</div>` : ''; };
             // card + gallery: fichas en modo galeria (trabajos de Miscellaneous). En vez de la franja de datos, una tarjeta
             // roja pequena (proyecto, trabajo hecho, contexto); despues el contexto y las galerias, explicadas con los pies de foto
             const miniCard = p.card ? `<dl class="mini-card">${p.card.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
@@ -1778,6 +1803,7 @@
                     <h4>${c.role}</h4>
                     ${c.intro ? `<p class="c-intro">${c.intro}</p>` : ''}
                     <ul class="c-bullets">${c.points.map(x => `<li>${x}</li>`).join('')}</ul>
+                    ${c.page ? rolePage(c.page) : ''}
                     ${p.shotsFirst && shots ? `<div class="c-group"><h6>Final game screenshots</h6><div class="shots ${shotsCls}">${shots}</div></div>` : ''}
                     ${c.video ? `<div class="c-group"><h6>${c.video.title || 'Video'}</h6><div class="c-video">${ytLazy(c.video.id, c.video.title || p.title)}${c.video.caption ? `<p class="c-video-cap">${c.video.caption}</p>` : ''}</div></div>` : ''}
                     ${c.images ? shotGrid(c.images) : ''}
@@ -1961,7 +1987,7 @@
                     setTimeout(openFromHash, 450);
                     return;
                 }
-                const hello = "Welcome to my shop! I'm Juan A. Calero, game designer and producer, and everything on display today is about me!";
+                const hello = "Hi, I'm Juan A. Calero. Check out my portfolio!";
                 // la intro sigue hasta que termina de escribirse la frase + un momento para acabar de leerla (clic o tecla la salta)
                 say(hello, () => { if (!introDone) introTimer = setTimeout(endIntro, 1000); });
             }, 700);
