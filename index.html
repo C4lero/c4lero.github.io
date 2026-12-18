@@ -104,6 +104,8 @@
         .sheet-head .tag { vertical-align: middle; margin: 0 6px 4px 0; }
         .tag-accent { background: var(--accent); color: var(--ink); }
         .tag-pop { background: var(--pop); color: var(--ink); }
+        .tag-line { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); }   /* datos sin codigo de color */
+        .d-meta .tag-jam { margin-left: 0; }
 
         /* ================= CARGA ================= */
         #loading { position: fixed; inset: 0; z-index: 200; background: var(--ink); display: grid; place-items: center; transition: clip-path .7s var(--ease-out); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
@@ -1346,6 +1348,31 @@
             .sheet-full .cv-exp .timeline ul { font-size: 14.5px; line-height: 1.5; gap: 7px; }
             .sheet-full .cv-exp .timeline > li::before { top: -8px; width: 14px; height: 14px; }
         }
+
+        /* ================= ROJO CON MEDIDA EN LAS FICHAS =================
+           El rojo se queda en etiquetas, marcos de las imagenes, tarjeta de datos y boton principal. Los titulos de rol van en negro
+           sobre blanco, y lineas, vinetas y bordes en gris. Borrando este bloque, vuelve el rojo en todo. */
+        #panel .contrib { border-left-color: #3a3d4a; }
+        #panel .contrib > h4 { background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 #3a3d4a; }
+        #panel .d-h::after { height: 2px; background: #3a3d4a; }
+        #panel .contrib ul.c-bullets li::before, #panel .about-points li::before, #panel .pb-list li::before { color: #8a8fa3; }
+        #panel .hl b { color: var(--ink); }
+        #panel .cut summary { box-shadow: 4px 4px 0 #3a3d4a; }
+        #panel .cut summary .cut-n { background: var(--ink); color: var(--paper); }
+        #panel .pb-bar i, #panel .pb-key i.done { background: var(--bg); }   /* grafico de sprints en azul */
+        @media (min-width: 1024px) { #panel { box-shadow: 10px 10px 0 var(--ink); } }
+
+        /* ================= PORTADA CON MEDIDA =================
+           El rojo de la portada queda para "juego" (franjas) y el apellido; botones y datos van en blanco y negro.
+           Los bloques van rectos (el marco sigue siendo irregular) para que el texto se lea nitido.
+           Borrando este bloque, la portada vuelve a como estaba. */
+        #sheet, #shelf, #writings { --tilt: 0deg; }
+        .card:not(.is-open) .card-toggle { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 #b9bdcc; }
+        #sheet:not(.is-open) .card-toggle { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 #3a3d4a; }
+        .card:not(.is-open) .card-toggle:hover, .card:not(.is-open):hover .card-toggle { background: var(--accent); color: var(--ink); }
+        .banner.more-projects .mp-n { background: var(--ink); color: var(--paper); }
+        .w-time { color: #5c6070; }
+        @media (min-width: 1024px) and (min-height: 801px) { #sheet:not(.is-open) .pitch.big { font-size: 14.5px; line-height: 1.45; } }
     </style>
 </head>
 <body>
@@ -1661,7 +1688,7 @@
                     <a class="w-card${a.soon ? ' soon' : ''}" ${attrs(i)}>
                         <img src="${a.image}" alt="">
                         <div class="w-body">
-                            <div class="d-meta"><span class="tag tag-accent"><span>${topic(a)}</span></span><span class="tag tag-paper"><span>${a.soon ? 'Coming soon' : (a.date ? a.date + ' · ' : '') + a.readTime}</span></span></div>
+                            <div class="d-meta"><span class="tag tag-pop"><span>${topic(a)}</span></span><span class="tag tag-paper"><span>${a.soon ? 'Coming soon' : (a.date ? a.date + ' · ' : '') + a.readTime}</span></span></div>
                             <h4>${a.title}</h4>
                             <p>${a.summary}</p>
                             ${a.soon ? '' : `<span class="w-read">Read article <i class="fa-solid fa-arrow-right"></i></span>`}
@@ -1907,7 +1934,9 @@
             if (event) { event.preventDefault(); event.stopPropagation(); }
             const p = projects.find(x => x.id === id);
             if (!p) return;
-            const tagCls = ['tag-accent', 'tag-pop', 'tag-paper'];
+            // colores de las etiquetas (los mismos que las franjas de los banners): ano en blanco; la primera, el tipo
+            // (juego rojo, jam amarillo, trabajos sueltos cian); genero, motor y demas, en negro con borde
+            const typeCls = p.parent || p.kind === 'misc' ? 'tag-pop' : p.kind === 'jam' ? 'tag-jam' : 'tag-accent';
             // datos rapidos: los de data.js o, si no hay, se sacan de las etiquetas
             // (mismo orden en todas las fichas: primero los comunes de FACT_ORDER y luego el resto, tal cual)
             const FACT_ORDER = ['Genre', 'Engine', 'Team', 'Platform', 'Development', 'My roles', 'Context'];
@@ -1950,7 +1979,7 @@
             const gallery = () => (p.gallery || []).map(g => `${g.title ? `<h3 class="d-h">${g.title}</h3>` : ''}${g.intro ? `<p class="g-intro">${g.intro}</p>` : ''}<div class="c-group g-board">${g.sub ? `<h6>${g.sub}</h6>` : ''}${grpBody(g)}</div>`).join('');
             // blocks: secciones de produccion (Dorothy's Job · Production) montadas con texto y cuadros en la propia pagina
             const prodBlock = b => {
-                const head = `${b.title ? `<h3 class="d-h">${b.title}</h3>` : ''}${b.kicker ? `<div class="pb-kicker"><span class="tag tag-accent"><span>${b.kicker}</span></span><b>${b.sub}</b></div>` : ''}${b.intro ? `<p class="g-intro">${b.intro}</p>` : ''}`;
+                const head = `${b.title ? `<h3 class="d-h">${b.title}</h3>` : ''}${b.kicker ? `<div class="pb-kicker"><span class="tag tag-pop"><span>${b.kicker}</span></span><b>${b.sub}</b></div>` : ''}${b.intro ? `<p class="g-intro">${b.intro}</p>` : ''}`;
                 const body = {
                     timeline: () => `<ol class="pb-box pb-time" style="--n: ${b.items.length}">${b.items.map(([d, t, note, phase]) => `<li${phase ? ' class="phase"' : ''}><span class="pb-date">${d}</span><i class="pb-dot" aria-hidden="true"></i><div><b>${t}</b>${note ? `<small>${note}</small>` : ''}</div></li>`).join('')}</ol>`,
                     cards: () => `<div class="pb-cards">${b.items.map(c => `<div class="pb-box"><span class="pb-tag">${c.tag}</span><h4>${c.title}</h4><ul class="pb-list">${c.points.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
@@ -2030,7 +2059,7 @@
                             ${p.award ? `<span class="jam-stamp award-stamp"><i class="fa-solid fa-trophy"></i><b>${p.award}</b></span>` : ''}
                             ${p.steam ? `<span class="jam-stamp steam-stamp"><i class="fa-brands fa-steam"></i><span><b>Out on Steam</b>${p.steam}</span></span>` : ''}
                         </div>
-                        <div class="d-meta">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${(p.heroNoTags ? [] : p.tags).map((t, i) => `<span class="tag ${tagCls[i % 2]}"><span>${t}</span></span>`).join('')}</div>
+                        <div class="d-meta">${p.year ? `<span class="tag tag-paper"><span>${p.year}</span></span>` : ''}${(p.heroNoTags ? [] : p.tags).map((t, i) => `<span class="tag ${i ? 'tag-line' : typeCls}"><span>${t}</span></span>`).join('')}</div>
                     </div>
                 </header>
                 <div class="d-grid ${p.youtube ? 'has-video' : 'no-video'}">
@@ -2068,7 +2097,7 @@
                     <img class="bg" src="${a.image}" alt="">
                     <div class="shade"></div>
                     <div class="d-hero-txt">
-                        <div class="d-meta"><span class="tag tag-accent"><span>${a.tag}</span></span><span class="tag tag-paper"><span>${a.date || ''}${a.date ? ' · ' : ''}${a.readTime}</span></span></div>
+                        <div class="d-meta"><span class="tag tag-pop"><span>${a.tag}</span></span><span class="tag tag-paper"><span>${a.date || ''}${a.date ? ' · ' : ''}${a.readTime}</span></span></div>
                         <h2 class="d-title">${a.title}</h2>
                     </div>
                 </header>
